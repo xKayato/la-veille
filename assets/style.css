@@ -147,7 +147,7 @@ body[data-read="1"] .card{box-shadow:none}
    THÈMES
    =================================================================== */
 
-/* 01 · Charte Thomas (fenêtres) */
+/* 01 · Terminal (fenêtres, cyan, titres monospace) */
 body[data-theme="t01"]{--font-body:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-head:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--font-ui:var(--font-body);--radius:8px;--radius-sm:4px;--radius-img:12px;--head-weight:700;--mast-size:64px;--une-size:40px}
 body[data-theme="t01"][data-mode="dark"]{--bg:#09090b;--surface:#1c1c22;--surface2:#27272f;--line:#2e2e36;--ink:#f8fafc;--muted:#94a3b8;--acc:#66ccff;--on-acc:#09090b;--acc-weak:#0e3a52;--crit:#f87171;--on-sev:#09090b;--high:#fbbf24;--watch:#94a3b8;--toolbar-bg:#09090b}
 body[data-theme="t01"][data-mode="light"]{--bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--line:#e2e8f0;--ink:#020817;--muted:#475569;--acc:#1449b8;--on-acc:#f8fafc;--acc-weak:#dcebff;--crit:#dc2626;--high:#d97706;--watch:#94a3b8;--toolbar-bg:#ffffff}

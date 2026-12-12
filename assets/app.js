@@ -3,7 +3,7 @@
   'use strict';
 
   var THEMES = [
-    { id: 't01', nom: '01 · Charte Thomas', fonts: '' },
+    { id: 't01', nom: '01 · Terminal', fonts: '' },
     { id: 't02', nom: '02 · Quotidien', fonts: 'family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,700;1,400' },
     { id: 't05', nom: '05 · Console SOC', fonts: 'family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400' },
     { id: 't08', nom: '08 · Néon nuit', fonts: 'family=Inter:ital,wght@0,400;0,600;1,400&family=Sora:wght@600;800' },
