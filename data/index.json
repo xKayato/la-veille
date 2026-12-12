@@ -1,0 +1,133 @@
+{
+ "mis_a_jour": "2026-12-12T23:35:59",
+ "editions": [
+  {
+   "date": "2026-12-12",
+   "numero": 1,
+   "test": true,
+   "titre_une": "NemesIIS : plus de 3 200 serveurs IIS compromis, Microsoft publie un second correctif d'urgence",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-f5-fortinet",
+      "titre": "F5 BIG-IP APM exploité, Fortinet et TeamCity à 9+ : la liste à patcher du 11 décembre"
+     },
+     {
+      "id": "cyber-cisco-esa",
+      "titre": "Passerelles e-mail Cisco : une faille exploitée donne l'accès root, échéance CISA aujourd'hui"
+     },
+     {
+      "id": "cyber-payroll-usa",
+      "titre": "États-Unis : des attaques assistées par IA perturbent la paie et l'assurance chômage de plusieurs États"
+     },
+     {
+      "id": "cyber-deloitte",
+      "titre": "Deloitte confirme une intrusion dans sa branche américaine"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-linux-skills",
+      "titre": "Le noyau Linux va embarquer des « skills » pour agents IA"
+     },
+     {
+      "id": "ia-openai-retrait",
+      "titre": "OpenAI coupe GPT-5, GPT-5 mini/nano/pro, o3 et o3-pro de son API"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-zword",
+      "titre": "zword : un moteur de rétro-ingénierie pensé pour les agents IA"
+     },
+     {
+      "id": "gh-qwen-svg",
+      "titre": "Qwen-SVG : images, texte et son générés via une même représentation en code"
+     },
+     {
+      "id": "gh-mflashkv",
+      "titre": "MFlashKV : le GPU lit et écrit directement sur le SSD NVMe"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-recomp-switch",
+      "titre": "Les recomp de Zelda Switch trustent le haut de GitHub"
+     },
+     {
+      "id": "jeux-wine-12-rc2",
+      "titre": "Wine 12.0-rc2 est sorti"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-portainer",
+      "titre": "Portainer CE 2.45.5 LTS : correctifs de sécurité… et un piège derrière un proxy"
+     },
+     {
+      "id": "sh-tailremote",
+      "titre": "tailremote : un bureau à distance de 0,5 Mo qui passe par Tailscale"
+     },
+     {
+      "id": "sh-tachyon",
+      "titre": "tachyon : un géocodeur mondial dans un seul binaire Rust"
+     },
+     {
+      "id": "sh-keystone",
+      "titre": "Keystone : une « AI Key » open source pour UniFi Protect"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-huang",
+      "titre": "Puces NVIDIA vers la Chine : Jensen Huang de nouveau devant le Congrès"
+     },
+     {
+      "id": "tech-linux-io",
+      "titre": "Linux 7.3, futur noyau LTS : les gains en entrées/sorties ressortent sur l'année"
+     },
+     {
+      "id": "tech-vulkan-intel",
+      "titre": "Vulkan 1.4.371 et compression neuronale de textures open source chez Intel"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-cnil-dgfip",
+      "titre": "La CNIL met publiquement en demeure la DGFiP"
+     },
+     {
+      "id": "regle-cra-j365",
+      "titre": "Cyber Resilience Act : plus qu'un an avant l'application complète"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-epic-skull",
+      "titre": "Gratuit sur Epic : Skull and Bones Édition Deluxe, jusqu'au 17 décembre"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "lazydocker"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "3 247 — serveurs compromis par NemesIIS au 10 décembre au soir, dans environ 2 945 organisations — et ce n'est que le périmètre surveillé par Huntress."
+     }
+    ]
+   }
+  }
+ ],
+ "recaps": [
+  {
+   "semaine": "2026-W50",
+   "debut": "2026-12-07",
+   "fin": "2026-12-13",
+   "test": true
+  }
+ ]
+}

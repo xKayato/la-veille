@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-12",
+  "numero": 1,
+  "test": true,
+  "note_test": "Vraies infos du 11 décembre et de la nuit, rassemblées à la main pour tester le site. Les éditions automatiques commencent demain à 8 h 30.",
+  "periode": { "debut": "2026-12-11T00:00:00+01:00", "fin": "2026-12-12T08:30:00+01:00" },
+  "genere_le": "2026-12-12T23:45:00+01:00",
+  "tldr": [
+    { "texte": "**NemesIIS** : plus de 3 200 serveurs IIS compromis via une faille .NET critique ; un 2e correctif d'urgence est sorti pour IIS.", "rubrique": "cyber" },
+    { "texte": "F5 BIG-IP APM exploité, Fortinet et TeamCity à 9+ : la liste à patcher s'allonge.", "rubrique": "cyber" },
+    { "texte": "**Portainer 2.45.5 LTS** corrige des failles, mais peut casser les consoles derrière un proxy.", "rubrique": "selfhosted" },
+    { "texte": "La CNIL met publiquement en demeure la DGFiP après le vol de données de plus d'un million de contribuables.", "rubrique": "regle" },
+    { "texte": "Le noyau Linux va embarquer des *skills* pour agents IA ; OpenAI coupe GPT-5 et o3 de son API.", "rubrique": "ia" },
+    { "texte": "Gratuit sur Epic jusqu'au 17/12 : *Skull and Bones* Édition Deluxe.", "rubrique": "bonsplans" }
+  ],
+  "une": {
+    "id": "une-nemesiis",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "tags": ["CVE-2026-142748", "CVSS 9.8", "Exploitée", "Rançongiciel"],
+    "titre": "NemesIIS : plus de 3 200 serveurs IIS compromis, Microsoft publie un second correctif d'urgence",
+    "chapo": "La faille critique de .NET Framework (CVE-2026-142748) est exploitée en masse, et une autre faille d'IIS (CVE-2026-105519) a reçu un correctif hors calendrier.",
+    "texte": [
+      "Corrigée le 8 décembre, la faille surnommée *NemesIIS* vise la compilation dynamique d'ASP.NET sur IIS et permet d'exécuter du code à distance. D'après les relevés de Huntress, 3 247 serveurs répartis dans environ 2 945 organisations étaient touchés au soir du 10 décembre, soit environ 44 % de plus en moins de 19 heures — et seulement chez ses propres clients.",
+      "Sur les machines compromises, les attaquants volent des identifiants, tentent d'accéder au cloud, déposent des *webshells* persistants, des mineurs XMRig, Cobalt Strike et le rançongiciel Mallox. La CISA l'a ajoutée à son catalogue des failles activement exploitées.",
+      "En parallèle, Microsoft a publié le 10 décembre une mise à jour Windows hors cycle pour **CVE-2026-105519**, une faille d'IIS qui permet, selon la configuration (authentification par formulaires ASP.NET), de contourner des restrictions d'accès. Microsoft la dit exploitée ; la mise à jour .NET du 8 décembre ne la corrige pas."
+    ],
+    "pourquoi": "Beaucoup d'applications métier tournent encore sur IIS + ASP.NET. Un serveur exposé et non corrigé doit être considéré comme compromis tant qu'une analyse n'a pas montré le contraire.",
+    "action": "installer la mise à jour .NET du 8/12 **et** la mise à jour Windows du 10/12, redémarrer, vérifier l'installation, puis changer les *machine keys* ASP.NET et les identifiants exposés.",
+    "source": { "nom": "Beinsure", "url": "https://beinsure.com/news/microsoft-emergency-security-update-windows-vulnerability-cve-2026-105519/", "date": "11 déc. 2026" },
+    "image": { "url": "https://beinsure.com/wp-content/uploads/2026/12/2-2-15.jpg", "credit": "Image : Beinsure", "alt": "Illustration de l'article sur la mise à jour d'urgence de Microsoft" }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-f5-fortinet",
+        "criticite": "critique",
+        "tags": ["F5", "Fortinet", "TeamCity"],
+        "titre": "F5 BIG-IP APM exploité, Fortinet et TeamCity à 9+ : la liste à patcher du 11 décembre",
+        "chapo": "Plusieurs équipements d'accès et outils de dev affichent des failles notées 9 ou plus.",
+        "texte": [
+          "La faille **CVE-2026-145717** (exécution de code à distance dans F5 BIG-IP *Access Policy Manager*, CVSS 9.8) est déjà exploitée et figure au catalogue KEV de la CISA. Côté Fortinet, **CVE-2026-147577** permet de contourner l'authentification de FortiAnalyzer et FortiManager (9.8). JetBrains TeamCity est concerné par un contournement d'authentification noté 9.1 (CVE-2026-136858)."
+        ],
+        "pourquoi": "Ce sont des portes d'entrée réseau ou des outils CI qui détiennent des secrets : prioritaires dès qu'ils sont exposés.",
+        "source": { "nom": "KRP — Today's vulnerabilities", "url": "https://krp.hk/news/2026/12/11/today-s-vulnerabilities-11-december-2026/", "date": "11 déc. 2026" }
+      },
+      {
+        "id": "cyber-cisco-esa",
+        "criticite": "elevee",
+        "tags": ["Cisco", "CVE-2026-131530"],
+        "titre": "Passerelles e-mail Cisco : une faille exploitée donne l'accès root, échéance CISA aujourd'hui",
+        "chapo": "Cisco confirme l'exploitation d'une injection de code dans Secure Email Gateway ; la mise à jour du moteur antispam corrige le problème.",
+        "texte": [
+          "Ajoutée au catalogue KEV le 9 décembre, la faille doit être corrigée par les agences fédérales américaines avant le 12 décembre. Cisco ne donne ni date, ni attaquant, ni nombre de victimes ; la CISA demande une analyse forensique des équipements concernés."
+        ],
+        "source": { "nom": "Rescana", "url": "https://rescana.com/post/cisco-secure-email-gateway-cve-2026-131530-flaw-exploited-for-root-access-update-anti-spam-engine-now", "date": "9 déc. 2026" }
+      },
+      {
+        "id": "cyber-payroll-usa",
+        "criticite": "surveiller",
+        "tags": ["Secteur public", "IA offensive"],
+        "titre": "États-Unis : des attaques assistées par IA perturbent la paie et l'assurance chômage de plusieurs États",
+        "chapo": "Au moins 17 États ont vu leurs sites d'assurance chômage visés ; certaines paies de fonctionnaires pourraient être retardées.",
+        "texte": [
+          "L'inspection générale du ministère du Travail enquête. Le prestataire CGI a coupé des sites par précaution, la paie du Wyoming est à l'arrêt depuis lundi et l'Arizona relance une ancienne paie, avec des montants parfois faux. Des données partielles de quelque 2 400 agents ont été exposées dans un des États."
+        ],
+        "source": { "nom": "Associated Press (via Dakota News Now)", "url": "https://www.dakotanewsnow.com/2026/12/10/officials-multiple-states-say-employee-paychecks-might-be-delayed-because-cyberattacks/", "date": "10 déc. 2026" }
+      },
+      {
+        "id": "cyber-deloitte",
+        "criticite": "surveiller",
+        "tags": ["Fuite de données"],
+        "titre": "Deloitte confirme une intrusion dans sa branche américaine",
+        "chapo": "Des données personnelles liées aux fiches de paie internes ont été compromises.",
+        "texte": [
+          "Le cabinet a confirmé l'incident le 11 décembre. Le nombre de personnes touchées et le mode d'intrusion restent à préciser."
+        ],
+        "source": { "nom": "CyberPress", "url": "https://cyberpress.org/deloitte-confirms-cyberattack/", "date": "12 déc. 2026" }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-linux-skills",
+        "tags": ["Linux 7.5", "Agents"],
+        "titre": "Le noyau Linux va embarquer des « skills » pour agents IA",
+        "chapo": "Une *pull request* propose d'intégrer à Linux 7.5 des consignes pour guider les agents IA sur les tâches courantes du noyau.",
+        "texte": [
+          "Envoyées à Linus Torvalds par Sasha Levin (NVIDIA), ces *skills* expliquent par exemple comment générer la balise `Fixes:` d'un patch, écrire des tests KUnit ou rédiger des messages concis. La fenêtre de fusion de Linux 7.5 ouvre fin décembre ; Torvalds a demandé les demandes en avance à cause des fêtes."
+        ],
+        "pourquoi": "C'est un signe fort : le projet open source le plus exigeant accepte d'organiser officiellement le travail avec des agents IA.",
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/news/AI-Agent-Skills-For-Linux-7.5", "date": "11 déc. 2026" }
+      },
+      {
+        "id": "ia-openai-retrait",
+        "criticite": "surveiller",
+        "tags": ["API", "Dépréciation"],
+        "titre": "OpenAI coupe GPT-5, GPT-5 mini/nano/pro, o3 et o3-pro de son API",
+        "chapo": "L'arrêt, annoncé en juin, est effectif depuis le 11 décembre ; OpenAI renvoie vers la famille GPT-6.2.",
+        "texte": [
+          "Tout script, *cron* ou intégration qui appelle encore ces identifiants de modèle renvoie désormais une erreur. Il faut mettre à jour le nom du modèle et revérifier les prompts, les coûts et les limites."
+        ],
+        "source": { "nom": "QCode — sorties de modèles de décembre 2026", "url": "https://qcode.cc/en/ai-model-releases-december-2026", "date": "mis à jour le 10 déc. 2026" }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-zword",
+        "tags": ["Rétro-ingénierie", "MCP"],
+        "titre": "zword : un moteur de rétro-ingénierie pensé pour les agents IA",
+        "github": { "repo": "sai2fast/zword", "etoiles": 2659, "langage": "Rust", "licence": "Apache-2.0", "cree_le": "07/12/2026" },
+        "chapo": "Il lit exécutables, bibliothèques, firmwares et paquets d'applis, puis décompile le code machine en C typé.",
+        "texte": ["Chaque réponse renvoie aux octets d'origine, et l'outil s'utilise depuis le terminal ou comme serveur MCP pour un agent. Linux, macOS et Windows."],
+        "attention": "Dépôt créé il y a 5 jours : lis le code avant d'exécuter quoi que ce soit.",
+        "source": { "nom": "GitHub", "url": "https://github.com/sai2fast/zword" }
+      },
+      {
+        "id": "gh-qwen-svg",
+        "tags": ["IA", "Multimodal"],
+        "titre": "Qwen-SVG : images, texte et son générés via une même représentation en code",
+        "github": { "repo": "QwenLM/Qwen-SVG", "etoiles": 2913, "cree_le": "08/12/2026" },
+        "chapo": "L'équipe Qwen propose de passer par du code explicite (SVG) pour aligner les modalités, avec un article de recherche associé.",
+        "texte": ["L'idée : rendre la représentation interne lisible et modifiable plutôt que cachée dans un espace latent."],
+        "source": { "nom": "GitHub", "url": "https://github.com/QwenLM/Qwen-SVG" }
+      },
+      {
+        "id": "gh-mflashkv",
+        "tags": ["GPU", "NVMe"],
+        "titre": "MFlashKV : le GPU lit et écrit directement sur le SSD NVMe",
+        "github": { "repo": "MiniMax-AI/MFlashKV", "etoiles": 3064, "langage": "C++", "licence": "MIT", "cree_le": "05/12/2026" },
+        "chapo": "MiniMax publie une bibliothèque qui laisse les noyaux CUDA (et Ascend) piloter des files NVMe en blocs de 4 Kio.",
+        "texte": ["Utile pour stocker le cache KV des grands modèles sur SSD sans repasser par le CPU. Un article technique est fourni."],
+        "source": { "nom": "GitHub", "url": "https://github.com/MiniMax-AI/MFlashKV" }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-recomp-switch",
+        "tags": ["Recompilation statique", "Switch"],
+        "titre": "Les recomp de Zelda Switch trustent le haut de GitHub",
+        "chapo": "*Tears of the Kingdom* et *Breath of the Wild* ont chacun leur projet de recompilation statique vers Windows et Linux, avec un lanceur dédié.",
+        "texte": [
+          "**totk-pc-recomp** (9 089 ★) vise un exécutable natif x86-64 avec un rendu Vulkan ; **SavageWindRecomp** (5 897 ★) fait de même pour BotW 1.9.0, en travail en cours. **RecompLauncher** (5 817 ★, Rust) regroupe les recomp PC pour les trouver, installer et mettre à jour. Aucun fichier de jeu n'est fourni : il faut son propre *dump*."
+        ],
+        "attention": "Nintendo attaque régulièrement ce type de projet : évite les binaires tout faits trouvés ailleurs que sur les dépôts officiels.",
+        "source": { "nom": "GitHub — totk-pc-recomp", "url": "https://github.com/valentderah/totk-pc-recomp" },
+        "image": { "url": "https://opengraph.githubassets.com/1/valentderah/totk-pc-recomp", "credit": "Aperçu GitHub", "alt": "Aperçu du dépôt totk-pc-recomp", "contain": true }
+      },
+      {
+        "id": "jeux-wine-12-rc2",
+        "tags": ["Linux", "Wine"],
+        "titre": "Wine 12.0-rc2 est sorti",
+        "chapo": "Deuxième version candidate de Wine 12, la couche qui fait tourner les jeux et logiciels Windows sous Linux.",
+        "texte": ["Wine est en phase de stabilisation : c'est le moment de tester ses jeux et de signaler les régressions."],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/", "date": "11 déc. 2026" }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-portainer",
+        "criticite": "elevee",
+        "tags": ["Portainer", "Mise à jour"],
+        "titre": "Portainer CE 2.45.5 LTS : correctifs de sécurité… et un piège derrière un proxy",
+        "chapo": "La 5e mise à jour de la branche LTS renforce les consoles et met à jour kubectl, Helm et plusieurs bibliothèques vulnérables.",
+        "texte": [
+          "Ajouts : vérification de l'origine des connexions console, *exec* et *shell* ; identifiants Edge et IDs de *webhooks* de stack masqués aux utilisateurs non autorisés ; correction d'un crash lors de récupérations Git simultanées.",
+          "**Changements cassants** : les consoles peuvent ne plus s'ouvrir dans les navigateurs Chromium derrière un proxy qui réécrit l'en-tête `Host` ; les modèles personnalisés respectent désormais les droits, même pour leur créateur."
+        ],
+        "pourquoi": "Si tu passes par un reverse proxy (Traefik), teste la console d'un conteneur juste après la mise à jour.",
+        "source": { "nom": "Marius Hosting", "url": "https://mariushosting.com/portainer-ce-2-45-5-lts-released-security-fixes-how-to-update/", "date": "10 déc. 2026" },
+        "image": { "url": "https://mariushosting.com/wp-content/uploads/2026/12/Portainer-CE-2.45.5-LTS-Released-Security-Fixes-How-to-Update.png", "credit": "Image : Marius Hosting", "alt": "Visuel de l'annonce Portainer 2.45.5 LTS" }
+      },
+      {
+        "id": "sh-tailremote",
+        "tags": ["Bureau à distance", "Tailscale"],
+        "titre": "tailremote : un bureau à distance de 0,5 Mo qui passe par Tailscale",
+        "github": { "repo": "LewisOrton/tailremote", "etoiles": 700, "langage": "C", "licence": "AGPL-3.0", "cree_le": "02/12/2026" },
+        "chapo": "Client natif macOS, Windows et Linux, très faible latence, sans exposer de port sur Internet.",
+        "texte": ["Une alternative légère à RustDesk ou Parsec pour accéder à ses machines du réseau Tailscale."],
+        "attention": "Projet très récent : à tester d'abord sur une machine non critique.",
+        "source": { "nom": "GitHub", "url": "https://github.com/LewisOrton/tailremote" }
+      },
+      {
+        "id": "sh-tachyon",
+        "tags": ["Cartographie", "API"],
+        "titre": "tachyon : un géocodeur mondial dans un seul binaire Rust",
+        "github": { "repo": "marselnenaj/tachyon", "etoiles": 372, "langage": "Rust", "licence": "MIT", "cree_le": "09/12/2026" },
+        "chapo": "Compatible avec l'API de Photon, environ 10 fois plus petit, et annoncé à 625 requêtes/s avec 2 Go de RAM.",
+        "texte": ["Pratique pour géocoder des adresses chez soi (Home Assistant, cartes, Grafana) sans dépendre d'un service externe."],
+        "source": { "nom": "GitHub", "url": "https://github.com/marselnenaj/tachyon" }
+      },
+      {
+        "id": "sh-keystone",
+        "tags": ["UniFi Protect", "Vidéosurveillance"],
+        "titre": "Keystone : une « AI Key » open source pour UniFi Protect",
+        "github": { "repo": "seeARMS/keystone", "etoiles": 1482, "langage": "Python", "licence": "Apache-2.0", "cree_le": "01/12/2026" },
+        "chapo": "Recherche en langage naturel, descriptions d'événements et détections pour caméras tierces, sur ton propre matériel.",
+        "texte": ["Il remplace le boîtier payant d'Ubiquiti par un service auto-hébergé."],
+        "source": { "nom": "GitHub", "url": "https://github.com/seeARMS/keystone" }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-huang",
+        "tags": ["NVIDIA", "Puces IA"],
+        "titre": "Puces NVIDIA vers la Chine : Jensen Huang de nouveau devant le Congrès",
+        "chapo": "Le patron de NVIDIA a été entendu jeudi par la commission du renseignement de la Chambre sur le détournement présumé de puces IA vers la Chine.",
+        "texte": ["Le même jour, la justice américaine a inculpé le dirigeant chinois d'une entreprise pour avoir fait passer en contrebande des puces NVIDIA au profit de la société de cloud singapourienne Megaspeed."],
+        "source": { "nom": "NPR — 1A", "url": "https://www.npr.org/2026/12/11/nx-s1-6075896/the-news-roundup-for-december-11-2026", "date": "11 déc. 2026" }
+      },
+      {
+        "id": "tech-linux-io",
+        "tags": ["Linux 7.3", "Benchmarks"],
+        "titre": "Linux 7.3, futur noyau LTS : les gains en entrées/sorties ressortent sur l'année",
+        "chapo": "Phoronix compare Linux 7.3 à Linux 6.18 LTS, la version longue durée de l'an dernier.",
+        "texte": ["Linux 7.3 devrait être le noyau LTS de 2026. Un comparatif sur plusieurs années de LTS est annoncé pour les prochains jours."],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/review/linux-io-2026", "date": "11 déc. 2026" }
+      },
+      {
+        "id": "tech-vulkan-intel",
+        "tags": ["Vulkan", "Intel"],
+        "titre": "Vulkan 1.4.371 et compression neuronale de textures open source chez Intel",
+        "chapo": "La nouvelle révision de Vulkan ajoute trois extensions NVIDIA ; Intel publie en open source sa *Texture Set Neural Compression* (TSNC).",
+        "texte": ["La TSNC compresse les ensembles de textures des jeux à l'aide d'un réseau de neurones, pour économiser de la mémoire vidéo."],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/", "date": "11 déc. 2026" }
+      }
+    ],
+    "regle": [
+      {
+        "id": "regle-cnil-dgfip",
+        "criticite": "elevee",
+        "tags": ["CNIL", "RGPD", "Secteur public"],
+        "titre": "La CNIL met publiquement en demeure la DGFiP",
+        "chapo": "Après le vol des données fiscales et cadastrales de plus d'un million de personnes via l'application e-contacts, l'administration fiscale a six mois pour se mettre en conformité.",
+        "texte": [
+          "La CNIL relève l'absence d'authentification multifacteur sur deux portails d'accès à distance, des connexions depuis des ordinateurs personnels infectés par des logiciels espions, des droits d'accès trop larges, une journalisation incomplète et une conservation illimitée de données prévues pour deux ans.",
+          "Sans correction, la présidente de la CNIL pourra saisir la formation restreinte, qui peut prononcer une sanction."
+        ],
+        "pourquoi": "Parfait cas d'école pour un audit SI : chaque manquement correspond à une mesure de base (MFA, moindre privilège, journalisation, durée de conservation).",
+        "source": { "nom": "Next", "url": "https://next.ink/273425/vol-de-donnees-la-cnil-met-en-demeure-la-dgfip-pour-ses-nombreux-manquements/", "date": "10 déc. 2026" },
+        "image": { "url": "https://next.ink/wp-content/uploads/2026/09/Securite-faille-fort-1024x495.webp", "credit": "Image : Next", "alt": "Illustration sécurité de Next" }
+      },
+      {
+        "id": "regle-cra-j365",
+        "tags": ["Cyber Resilience Act", "UE"],
+        "titre": "Cyber Resilience Act : plus qu'un an avant l'application complète",
+        "chapo": "Le règlement européen s'appliquera entièrement le 11 décembre 2027 ; depuis septembre, les fabricants doivent déjà signaler les failles activement exploitées.",
+        "texte": ["Les signalements passent par la plateforme unique de l'ENISA. L'ENISA recommande aussi de s'appuyer sur NIS2, le CRA et l'AI Act pour couvrir les risques cyber liés à l'IA."],
+        "source": { "nom": "Cloud Security Alliance — note sur le rapport ENISA", "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-state-of-cybersecurity-union-2026-20/", "date": "16 nov. 2026" }
+      }
+    ],
+    "bonsplans": [
+      {
+        "id": "bp-epic-skull",
+        "tags": ["Epic Games Store", "Gratuit"],
+        "titre": "Gratuit sur Epic : Skull and Bones Édition Deluxe, jusqu'au 17 décembre",
+        "chapo": "Premier « jeu mystère » des soldes de fin d'année, à garder pour toujours (normalement 39,99 $).",
+        "texte": [
+          "À récupérer avant le jeudi 17 décembre à 17 h (heure de Paris) ; le jeu mystère suivant se dévoile au même moment. Les soldes durent jusqu'au 7 janvier, avec jusqu'à -75 % (dont Battlefield 6)."
+        ],
+        "source": { "nom": "Neon Lights Media", "url": "https://www.neonlightsmedia.com/blog/epic-holiday-sale-2026-free-mystery-games", "date": "10 déc. 2026" }
+      }
+    ]
+  },
+  "outil": {
+    "nom": "lazydocker",
+    "github": { "repo": "jesseduffield/lazydocker", "etoiles": 53627, "langage": "Go", "licence": "MIT" },
+    "description": "Une interface en terminal pour voir et gérer conteneurs, images, volumes et stacks Compose : logs en direct, stats, redémarrage, suppression, le tout au clavier. Idéal en SSH sur le NAS quand l'interface web ne suffit pas.",
+    "commande": "docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock lazyteam/lazydocker",
+    "astuce": "Ajoute un alias `lzd` dans ton `.bashrc` pour l'ouvrir en deux lettres.",
+    "lien": "https://github.com/jesseduffield/lazydocker"
+  },
+  "chiffre": {
+    "valeur": "3 247",
+    "legende": "serveurs compromis par NemesIIS au 10 décembre au soir, dans environ 2 945 organisations — et ce n'est que le périmètre surveillé par Huntress.",
+    "source": { "nom": "Beinsure, d'après Huntress", "url": "https://beinsure.com/news/microsoft-emergency-security-update-windows-vulnerability-cve-2026-105519/" }
+  }
+}
