@@ -1,6 +1,122 @@
 {
- "mis_a_jour": "2026-12-12T23:35:59",
+ "mis_a_jour": "2026-12-13T13:11:51",
  "editions": [
+  {
+   "date": "2026-12-13",
+   "numero": 2,
+   "test": false,
+   "titre_une": "Ledger : des nonces biaisés permettent de récupérer les clés privées dans huit applications crypto",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-hashicorp-hcp",
+      "titre": "HashiCorp confirme une intrusion dans HCP Terraform, des clients touchés"
+     },
+     {
+      "id": "cyber-tresor",
+      "titre": "La direction générale du Trésor victime d'une cyberattaque via une faille Microsoft"
+     },
+     {
+      "id": "cyber-apexx",
+      "titre": "Prestataire de paiement Apexx : Wizz Air et Jet2 confirment une fuite, après Ryanair"
+     },
+     {
+      "id": "cyber-tchequie",
+      "titre": "République tchèque : le ministère de l'Intérieur coupe ses systèmes après une cyberattaque « grave »"
+     },
+     {
+      "id": "cyber-shadowwraith",
+      "titre": "ShadowWraith : Microsoft détaille une porte dérobée Windows liée à Turla"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-gemini-enterprise",
+      "titre": "L'agent Gemini Enterprise de Google s'ouvre aux modèles d'Anthropic, puis d'OpenAI"
+     },
+     {
+      "id": "ia-encode-sb27",
+      "titre": "D'anciens responsables sécurité d'OpenAI et d'Anthropic poussent une loi pour freiner l'IA de pointe"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-idroid",
+      "titre": "iDroid : faire tourner iOS dans une simple appli Android"
+     },
+     {
+      "id": "gh-ace-music",
+      "titre": "ACE Music V1 Flash : générer des chansons complètes en local"
+     },
+     {
+      "id": "gh-blood",
+      "titre": "Blood : un langage système « zéro unsafe » et ses remplaçants de grep, fd, jq…"
+     },
+     {
+      "id": "gh-game-anything",
+      "titre": "Game-Anything : transformer n'importe quel sujet en jeu pour apprendre"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-proton-exp",
+      "titre": "Proton Experimental corrige Hogwarts Legacy sur ARM64 et la démo d'A.O.T. 3"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-cve-dockhand-homelab",
+      "titre": "Dockhand, Homarr, Wiki.js, Hestia : une salve de CVE pour les outils du homelab"
+     },
+     {
+      "id": "sh-incus-770",
+      "titre": "Incus : une vingtaine de CVE, dont des évasions de conteneur vers root, corrigées en 7.7.0"
+     },
+     {
+      "id": "sh-kernix",
+      "titre": "Kernix : une console web auto-hébergée qui prévisualise chaque action root"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-bcachefs-rust",
+      "titre": "Bcachefs est désormais écrit à 100 % en Rust"
+     },
+     {
+      "id": "tech-wsl-31",
+      "titre": "WSL 3.1.0 en préversion : noyau 6.18, wslc et nombreux correctifs réseau"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-loi-resilience",
+      "titre": "Loi « Résilience » : accord en commission mixte paritaire pour transposer NIS 2"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-steam-weekend",
+      "titre": "Steam : Palworld et quatre autres jeux gratuits jusqu'à lundi 19 h, ARK toute la semaine"
+     },
+     {
+      "id": "bp-prime-gaming",
+      "titre": "Prime Gaming : Space Marine Master Crafted et Abriss à récupérer"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "dive"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "500 000 — passagers de Ryanair touchés par la fuite chez le prestataire de paiement Apexx — sans compter Wizz Air, Jet2 (environ 75 000 clients) et d'autres enseignes."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-12",
    "numero": 1,
@@ -127,7 +243,7 @@
    "semaine": "2026-W50",
    "debut": "2026-12-07",
    "fin": "2026-12-13",
-   "test": true
+   "test": false
   }
  ]
 }

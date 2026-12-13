@@ -2,55 +2,326 @@
   "semaine": "2026-W50",
   "debut": "2026-12-07",
   "fin": "2026-12-13",
-  "test": true,
-  "note_test": "Construit à partir de l'édition de test du 12 décembre et de quelques infos du début de semaine. Le vrai récap sera généré chaque dimanche à partir des éditions de la semaine.",
-  "genere_le": "2026-12-12T23:45:00+01:00",
-  "intro": "Semaine chargée côté Microsoft : un Patch Tuesday géant, puis **NemesIIS**, une faille .NET exploitée sur des milliers de serveurs IIS, suivie d'un second correctif d'urgence. Côté France, la CNIL a mis la DGFiP en demeure publiquement. Et pour se détendre, Epic a lancé ses jeux mystères de fin d'année.",
+  "genere_le": "2026-12-13T13:20:00+01:00",
+  "intro": "Semaine dominée par **NemesIIS**, une faille .NET exploitée sur des milliers de serveurs IIS, et par une série de correctifs urgents chez F5, Fortinet et Cisco. En fin de semaine, la cryptographie a fait parler d'elle avec la faille des applications **Ledger**, pendant que HashiCorp et le prestataire de paiement Apexx confirmaient des intrusions. Côté France, la CNIL a mis la DGFiP en demeure et la loi « Résilience » qui transpose NIS 2 a franchi l'étape de la commission mixte paritaire.",
   "top": [
-    { "titre": "NemesIIS : plus de 3 200 serveurs IIS compromis", "resume": "Faille critique de .NET Framework (CVSS 9.8) exploitée en masse, liée à des rançongiciels ; second correctif d'urgence pour IIS le 10/12.", "date": "2026-12-11", "rubrique": "cyber", "criticite": "critique", "ref": { "date": "2026-12-12", "id": "une-nemesiis" } },
-    { "titre": "Patch Tuesday de décembre : 1 541 failles et 4 zero-days", "resume": "Énorme mise à jour mensuelle de Microsoft, à appliquer en priorité sur les serveurs exposés.", "date": "2026-12-08", "rubrique": "cyber", "criticite": "elevee", "source": { "nom": "MaxwellCTI Digest", "url": "https://buttondown.com/WiseGuru/archive/maxwellcti-digest-daily-december-9-2026/" } },
-    { "titre": "La CISA ajoute .NET, Cisco, F5, WhatsApp et le noyau Linux à son catalogue KEV", "resume": "Six failles activement exploitées ajoutées en deux jours, dont la passerelle e-mail Cisco (accès root).", "date": "2026-12-10", "rubrique": "cyber", "criticite": "elevee", "ref": { "date": "2026-12-12", "id": "cyber-cisco-esa" } },
-    { "titre": "La CNIL met publiquement en demeure la DGFiP", "resume": "Plus d'un million de contribuables touchés par des vols de données ; six mois pour corriger.", "date": "2026-12-10", "rubrique": "regle", "criticite": "elevee", "ref": { "date": "2026-12-12", "id": "regle-cnil-dgfip" } },
-    { "titre": "Portainer 2.45.5 LTS", "resume": "Correctifs de sécurité, avec un changement cassant pour les consoles derrière un reverse proxy.", "date": "2026-12-10", "rubrique": "selfhosted", "ref": { "date": "2026-12-12", "id": "sh-portainer" } }
+    {
+      "titre": "NemesIIS : plus de 3 200 serveurs IIS compromis",
+      "resume": "Faille .NET critique (CVSS 9.8) exploitée en masse, rançongiciel Mallox à la clé ; second correctif d'urgence pour IIS le 10/12.",
+      "date": "2026-12-11",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-12",
+        "id": "une-nemesiis"
+      }
+    },
+    {
+      "titre": "Ledger : des clés privées récupérables dans 8 applis crypto",
+      "resume": "Un aléa biaisé du SDK expose notamment les comptes Bitcoin Taproot ; il faut mettre à jour puis déplacer les fonds.",
+      "date": "2026-12-12",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-13",
+        "id": "une-ledger-nonces"
+      }
+    },
+    {
+      "titre": "F5 BIG-IP APM exploité, Fortinet et TeamCity à 9+",
+      "resume": "Plusieurs portes d'entrée réseau et outils CI à corriger en priorité.",
+      "date": "2026-12-11",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-12",
+        "id": "cyber-f5-fortinet"
+      }
+    },
+    {
+      "titre": "HashiCorp confirme une intrusion dans HCP Terraform",
+      "resume": "Service cloud suspendu, clients notifiés ; les versions auto-hébergées ne sont pas touchées.",
+      "date": "2026-12-12",
+      "rubrique": "cyber",
+      "criticite": "elevee",
+      "ref": {
+        "date": "2026-12-13",
+        "id": "cyber-hashicorp-hcp"
+      }
+    },
+    {
+      "titre": "La CNIL met publiquement en demeure la DGFiP",
+      "resume": "Après le vol de données de plus d'un million de contribuables, l'administration fiscale a six mois pour se mettre en conformité.",
+      "date": "2026-12-11",
+      "rubrique": "regle",
+      "ref": {
+        "date": "2026-12-12",
+        "id": "regle-cnil-dgfip"
+      }
+    }
   ],
   "rubriques": {
     "cyber": [
-      { "date": "2026-12-11", "titre": "F5 BIG-IP APM exploité, Fortinet et TeamCity à 9+", "ref": { "date": "2026-12-12", "id": "cyber-f5-fortinet" } },
-      { "date": "2026-12-10", "titre": "Attaques assistées par IA contre la paie de plusieurs États américains", "ref": { "date": "2026-12-12", "id": "cyber-payroll-usa" } },
-      { "date": "2026-12-11", "titre": "Deloitte confirme une intrusion aux États-Unis", "ref": { "date": "2026-12-12", "id": "cyber-deloitte" } }
+      {
+        "date": "2026-12-10",
+        "titre": "Cisco Secure Email Gateway : faille exploitée, accès root",
+        "resume": "Correctif via la mise à jour du moteur antispam ; ajoutée au catalogue KEV.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "cyber-cisco-esa"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Cyberattaque contre la direction générale du Trésor",
+        "resume": "Une faille critique d'un produit Microsoft exploitée dans la nuit du 9 au 10/12.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "cyber-tresor"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Apexx : Wizz Air et Jet2 confirment une fuite après Ryanair",
+        "resume": "Un même prestataire de paiement à l'origine de plusieurs fuites.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "cyber-apexx"
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "titre": "Deloitte confirme une intrusion aux États-Unis",
+        "resume": "Des données liées aux fiches de paie internes compromises.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "cyber-deloitte"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "ShadowWraith, porte dérobée Windows liée à Turla",
+        "resume": "Microsoft détaille un implant qui exécute du C# en mémoire.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "cyber-shadowwraith"
+        }
+      }
     ],
     "ia": [
-      { "date": "2026-12-11", "titre": "Des « skills » pour agents IA proposées pour Linux 7.5", "ref": { "date": "2026-12-12", "id": "ia-linux-skills" } },
-      { "date": "2026-12-11", "titre": "OpenAI retire GPT-5 et o3 de son API", "ref": { "date": "2026-12-12", "id": "ia-openai-retrait" } }
+      {
+        "date": "2026-12-11",
+        "titre": "Des « skills » pour agents IA proposées pour Linux 7.5",
+        "resume": "Des consignes pour guider les agents sur les tâches courantes du noyau.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "ia-linux-skills"
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "titre": "OpenAI retire GPT-5 et o3 de son API",
+        "resume": "Bascule nécessaire vers la famille GPT-6.2.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "ia-openai-retrait"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Gemini Enterprise s'ouvre à Claude et aux modèles OpenAI",
+        "resume": "Les administrateurs choisissent le modèle de l'agent.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "ia-gemini-enterprise"
+        }
+      }
     ],
     "github": [
-      { "date": "2026-12-07", "titre": "zword, rétro-ingénierie pour agents IA", "resume": "2 659 ★ en 5 jours.", "ref": { "date": "2026-12-12", "id": "gh-zword" } },
-      { "date": "2026-12-05", "titre": "MFlashKV, le GPU parle directement au SSD", "ref": { "date": "2026-12-12", "id": "gh-mflashkv" } }
+      {
+        "date": "2026-12-09",
+        "titre": "iDroid : iOS dans une appli Android",
+        "resume": "Plus de 10 000 étoiles en quatre jours, sans émulation CPU.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "gh-idroid"
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "titre": "zword, rétro-ingénierie pour agents IA",
+        "resume": "Décompilation vers du C typé, utilisable comme serveur MCP.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "gh-zword"
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "titre": "ACE Music V1 Flash",
+        "resume": "Génération de chansons complètes en local.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "gh-ace-music"
+        }
+      }
     ],
     "jeux": [
-      { "date": "2026-12-11", "titre": "Les recomp de Zelda Switch en tête de GitHub", "ref": { "date": "2026-12-12", "id": "jeux-recomp-switch" } }
+      {
+        "date": "2026-12-11",
+        "titre": "Les recomp de Zelda Switch en tête de GitHub",
+        "resume": "Tears of the Kingdom et Breath of the Wild recompilés vers Windows et Linux (copie du jeu requise).",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "jeux-recomp-switch"
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "titre": "Wine 12.0-rc2",
+        "resume": "Deuxième version candidate de Wine 12.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "jeux-wine-12-rc2"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Proton Experimental",
+        "resume": "Correctifs pour Hogwarts Legacy sur ARM64 et la démo d'A.O.T. 3.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "jeux-proton-exp"
+        }
+      }
     ],
     "selfhosted": [
-      { "date": "2026-12-02", "titre": "tailremote, bureau à distance de 0,5 Mo via Tailscale", "ref": { "date": "2026-12-12", "id": "sh-tailremote" } }
+      {
+        "date": "2026-12-11",
+        "titre": "Portainer CE 2.45.5 LTS",
+        "resume": "Correctifs de sécurité, mais attention aux consoles derrière un proxy.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "sh-portainer"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Dockhand, Homarr, Wiki.js, Hestia : salve de CVE",
+        "resume": "Dockhand ≤ 1.0.58 concerné par la CVE-2026-149408.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "sh-cve-dockhand-homelab"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Incus : évasions de conteneur corrigées en 7.7.0",
+        "resume": "Une vingtaine de CVE, plusieurs notées 9.9.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "sh-incus-770"
+        }
+      }
     ],
     "tech": [
-      { "date": "2026-12-10", "titre": "Jensen Huang auditionné sur les puces NVIDIA en Chine", "ref": { "date": "2026-12-12", "id": "tech-huang" } }
+      {
+        "date": "2026-12-11",
+        "titre": "Jensen Huang de nouveau devant le Congrès",
+        "resume": "Le détournement présumé de puces IA vers la Chine en question.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "tech-huang"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Bcachefs passe à 100 % Rust",
+        "resume": "Conversion terminée avec la version 1.40.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "tech-bcachefs-rust"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "WSL 3.1.0 en préversion",
+        "resume": "Noyau 6.18 et nombreux correctifs réseau.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "tech-wsl-31"
+        }
+      }
     ],
     "regle": [
-      { "date": "2026-12-11", "titre": "Cyber Resilience Act : J-365", "ref": { "date": "2026-12-12", "id": "regle-cra-j365" } }
+      {
+        "date": "2026-12-11",
+        "titre": "La CNIL met publiquement en demeure la DGFiP",
+        "resume": "Six mois pour se mettre en conformité.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "regle-cnil-dgfip"
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "titre": "Cyber Resilience Act : J-365",
+        "resume": "Application complète le 11 décembre 2027.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "regle-cra-j365"
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "titre": "Loi « Résilience » : accord en CMP",
+        "resume": "Transposition de NIS 2, DORA et REC ; votes les 14 et 15/12.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "regle-loi-resilience"
+        }
+      }
     ],
     "bonsplans": [
-      { "date": "2026-12-10", "titre": "Skull and Bones Deluxe gratuit sur Epic jusqu'au 17/12", "ref": { "date": "2026-12-12", "id": "bp-epic-skull" } }
+      {
+        "date": "2026-12-10",
+        "titre": "Skull and Bones gratuit sur Epic",
+        "resume": "Jusqu'au 17 décembre à 17 h.",
+        "ref": {
+          "date": "2026-12-12",
+          "id": "bp-epic-skull"
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "titre": "Week-end gratuit Steam",
+        "resume": "Palworld et quatre autres jeux jusqu'au lundi 14/12 à 19 h.",
+        "ref": {
+          "date": "2026-12-13",
+          "id": "bp-steam-weekend"
+        }
+      }
     ]
   },
   "chiffres": [
-    { "valeur": "1 541", "legende": "failles corrigées par le Patch Tuesday de décembre." },
-    { "valeur": "3 247", "legende": "serveurs compromis par NemesIIS (périmètre Huntress)." },
-    { "valeur": "17", "legende": "États américains dont les sites d'assurance chômage ont été visés." }
+    {
+      "valeur": "3 247",
+      "legende": "serveurs IIS compromis par NemesIIS au 10 décembre (périmètre Huntress)."
+    },
+    {
+      "valeur": "1 211 à 1 646 BTC",
+      "legende": "exposition théorique estimée de la faille des applications Ledger."
+    },
+    {
+      "valeur": "500 000",
+      "legende": "passagers de Ryanair touchés par la fuite chez Apexx."
+    }
   ],
   "a_suivre": [
-    "17 décembre, 17 h : deuxième jeu mystère gratuit sur Epic.",
-    "Fin décembre : ouverture de la fenêtre de fusion de Linux 7.5.",
-    "Suite de NemesIIS : nouveaux chiffres d'infection et éventuels correctifs complémentaires."
+    "Lundi 14 et mardi 15 décembre : votes de la loi « Résilience » (NIS 2) à l'Assemblée puis au Sénat.",
+    "Jeudi 17 décembre, 17 h : fin de Skull and Bones gratuit et deuxième jeu mystère sur Epic.",
+    "HashiCorp : retour de HCP Terraform et détail des données consultées.",
+    "Ledger : bilan des fonds effectivement volés.",
+    "Suite de NemesIIS et lien éventuel avec l'attaque contre le Trésor."
   ]
 }

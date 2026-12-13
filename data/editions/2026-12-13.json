@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-13",
+  "numero": 2,
+  "periode": { "debut": "2026-12-12T00:00:00+01:00", "fin": "2026-12-13T08:30:00+01:00" },
+  "genere_le": "2026-12-13T13:15:00+01:00",
+  "tldr": [
+    { "texte": "**Ledger** : un aléa biaisé permet de retrouver des clés privées dans 8 applis crypto ; mettre à jour ne suffit pas, il faut déplacer les fonds.", "rubrique": "cyber" },
+    { "texte": "**HashiCorp** confirme une intrusion dans HCP Terraform touchant des clients ; le service est coupé, l'auto-hébergé n'est pas concerné.", "rubrique": "cyber" },
+    { "texte": "Fuite chez le prestataire de paiement Apexx : après Ryanair, Wizz Air et Jet2 confirment à leur tour.", "rubrique": "cyber" },
+    { "texte": "**Dockhand ≤ 1.0.58** et **Incus < 7.7.0** : nouvelles CVE à corriger côté homelab.", "rubrique": "selfhosted" },
+    { "texte": "Loi « Résilience » (NIS 2, DORA, REC) : accord en CMP, votes prévus les 14 et 15 décembre.", "rubrique": "regle" },
+    { "texte": "Steam : Palworld et quatre autres jeux jouables gratuitement jusqu'à lundi 19 h.", "rubrique": "bonsplans" }
+  ],
+  "une": {
+    "id": "une-ledger-nonces",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "tags": ["Ledger", "Cryptographie", "Bitcoin Taproot", "Clés privées"],
+    "titre": "Ledger : des nonces biaisés permettent de récupérer les clés privées dans huit applications crypto",
+    "chapo": "Une API d'aléa du SDK Ledger produisait des signatures exploitables ; Ledger demande aux utilisateurs concernés de mettre à jour puis de déplacer leurs fonds.",
+    "texte": [
+      "Le défaut se trouve dans une fonction de génération d'aléa du SDK utilisée par certaines applications embarquées. Les *nonces* produits n'étaient pas parfaitement uniformes : avec suffisamment de signatures émises par une même clé, un attaquant peut reconstruire la **clé privée** par calcul. Aucune CVE ni score CVSS n'a été attribué à ce stade.",
+      "Côté Bitcoin, seuls les comptes **Taproot** (adresses `bc1p`) ayant déjà *envoyé* des fonds avec l'application Bitcoin antérieure à la **2.6.0** sont exposés ; les comptes SegWit, legacy et les comptes Taproot qui n'ont fait que recevoir ne le sont pas. Sept autres applications sont touchées : Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi et Solar.",
+      "L'exploitation reste suspectée plutôt que prouvée : Ledger évoque environ 1 BTC dont les mouvements sont compatibles avec une attaque, Galaxy Research compte 25 retraits (5,67 BTC) et Bitquery plusieurs centaines d'adresses vidées pour environ 2 BTC. L'exposition théorique est estimée entre **1 211 et 1 646 BTC**."
+    ],
+    "pourquoi": "C'est un cas d'école de cryptographie cassée par une mauvaise source d'aléa : le matériel n'est pas en cause, et une simple mise à jour ne répare pas une clé dont les signatures ont déjà fuité.",
+    "action": "mettre à jour l'OS du Ledger et les applis (Bitcoin ≥ 2.6.0), puis **transférer les fonds vers un nouveau compte** si un compte concerné a déjà signé des transactions.",
+    "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html", "date": "12 déc. 2026" },
+    "image": { "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhB0c1n3jza7Gj12G5r3LvSPBre5oa2CVFKTGzkEe7tDQuS7UsL5MNZgBqtm8NO4sOHS2X7QEF-Qm7SxsLS3rnVnHaMKzKS48C5kWrVzbWetJiVyBmlIFJayWiK_VeaZphL7jfJ7UOKjRq3yg3WCiSqNaO8SZpqlAQZx9je-q9eD2BvfVhroKo8i7t3DB3o/s1600/leger.png", "credit": "Image : The Hacker News", "alt": "Illustration de l'article sur la faille des applications Ledger" }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-hashicorp-hcp",
+        "criticite": "elevee",
+        "tags": ["HashiCorp", "Terraform", "Supply chain"],
+        "titre": "HashiCorp confirme une intrusion dans HCP Terraform, des clients touchés",
+        "chapo": "Le service cloud HCP Terraform et HCP Waypoint sont suspendus sans date de retour ; un « petit sous-ensemble » de clients a été prévenu.",
+        "texte": [
+          "HCP Terraform peut contenir des *state files*, des variables, des identifiants de providers et des jetons : HashiCorp n'a pas précisé si ces données ont été consultées, ni combien de clients sont concernés. Les produits auto-hébergés (Terraform, Vault, Consul, Nomad…) ne sont pas touchés selon l'éditeur.",
+          "Incident distinct dans la CI : deux comptes d'automatisation ont poussé du code voleur de secrets dans 12 dépôts GitHub, sans atteindre de branche par défaut ni de release. Aucun indice de compromission de la clé de signature, et aucun lien établi entre les deux affaires."
+        ],
+        "pourquoi": "Un état Terraform, c'est souvent la carte complète d'une infra avec ses secrets : en cas de doute, il faut faire tourner les identifiants.",
+        "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html", "date": "12 déc. 2026" },
+        "image": { "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIWHRolW6VYP-ASE7_1pX5zTQyBV2aJUtmoYZudzBBODqG1Y9Bk53Z23jiwKmXiP9UN_Ax_Lj6Ip1268nELmrbKNtWurMzW-TDS97NdfVciOVgIMYvqeRBZM7h_WwUT-37iZr1d5Ewozw7zQqvUeGQUTKvfbZwmqPopbnog7m-RzCtJHLFVpQ2K-i-T3Y/s1600/hash-corp.jpg", "credit": "Image : The Hacker News", "alt": "Illustration de l'article sur l'intrusion chez HashiCorp" }
+      },
+      {
+        "id": "cyber-tresor",
+        "criticite": "elevee",
+        "tags": ["France", "Secteur public", "Microsoft"],
+        "titre": "La direction générale du Trésor victime d'une cyberattaque via une faille Microsoft",
+        "chapo": "Une faille critique d'un produit Microsoft servant à accéder au système d'information a été exploitée dans la nuit du 9 au 10 décembre.",
+        "texte": [
+          "Certains services sont suspendus le temps de l'enquête et des mesures défensives ont été prises. Le produit exact n'est pas nommé. **Fait nouveau** par rapport à hier : c'est la première victime française publiquement connue d'une faille Microsoft exploitée cette semaine, alors que le correctif d'urgence pour IIS (CVE-2026-105519) est sorti juste après — le lien n'est toutefois pas confirmé."
+        ],
+        "source": { "nom": "Next", "url": "https://next.ink/brief-article/cyberattaque-a-la-direction-generale-du-tresor/", "date": "12 déc. 2026" },
+        "image": { "url": "https://next.ink/wp-content/uploads/2026/08/Piratage-administration-1024x495.webp", "credit": "Image : Next", "alt": "Illustration dessinée sur le piratage d'une administration" }
+      },
+      {
+        "id": "cyber-apexx",
+        "criticite": "elevee",
+        "tags": ["Fuite de données", "Aérien", "Prestataire"],
+        "titre": "Prestataire de paiement Apexx : Wizz Air et Jet2 confirment une fuite, après Ryanair",
+        "chapo": "Un même sous-traitant est à l'origine de fuites chez plusieurs compagnies et enseignes britanniques.",
+        "texte": [
+          "Ryanair avait annoncé 500 000 passagers touchés (noms, coordonnées, références de réservation, sans données de paiement). Wizz Air indique qu'un tiers a accédé le 10 décembre aux e-mails et aux **hachés de mots de passe** de clients, invités à changer leur mot de passe. Jet2 parle d'environ 75 000 clients, dont 23 avec des données de paiement consultées. Gumtree et Premier Inn signalent aussi un incident lié à Apexx, selon la BBC."
+        ],
+        "pourquoi": "Attendez-vous à des e-mails d'hameçonnage très crédibles citant une vraie réservation.",
+        "source": { "nom": "Security Affairs", "url": "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html", "date": "12 déc. 2026" },
+        "image": { "url": "https://securityaffairs.com/wp-content/uploads/2026/12/image-20.png", "credit": "Image : Security Affairs", "alt": "Illustration de l'article sur les fuites chez Wizz Air et Jet2" }
+      },
+      {
+        "id": "cyber-tchequie",
+        "criticite": "surveiller",
+        "tags": ["Europe", "Secteur public"],
+        "titre": "République tchèque : le ministère de l'Intérieur coupe ses systèmes après une cyberattaque « grave »",
+        "chapo": "Cartes d'identité, passeports, permis, sites de la police et application eDoklady ont été mis hors ligne le 10 décembre.",
+        "texte": [
+          "Au 12 décembre, les registres, les systèmes de documents d'identité, les guichets Czech POINT et les systèmes judiciaires étaient rétablis ; le portail citoyen et eDoklady étaient encore en cours de remise en route. Le ministre estime qu'aucune donnée personnelle n'a été volée, mais l'analyse forensique continue. Ni attribution ni type d'attaque communiqués ; la Banque nationale tchèque a restreint par précaution l'accès depuis l'étranger."
+        ],
+        "source": { "nom": "Security Affairs", "url": "https://securityaffairs.com/205379/hacking/czech-interior-ministry-shuts-down-systems-after-serious-cyberattack.html", "date": "13 déc. 2026" },
+        "image": { "url": "https://securityaffairs.com/wp-content/uploads/2019/08/Czech-Republic.jpg", "credit": "Image : Security Affairs", "alt": "Illustration aux couleurs de la République tchèque" }
+      },
+      {
+        "id": "cyber-shadowwraith",
+        "criticite": "surveiller",
+        "tags": ["APT", "Turla", "Windows"],
+        "titre": "ShadowWraith : Microsoft détaille une porte dérobée Windows liée à Turla",
+        "chapo": "L'implant compile et exécute en mémoire du code C# envoyé par ses opérateurs.",
+        "texte": [
+          "Microsoft attribue l'outil à **Storm-2453**, un sous-groupe de Secret Blizzard (Turla, Russie). Les cibles sont des ministères des Affaires étrangères, ambassades, administrations et acteurs de la défense en Asie et au Moyen-Orient, ainsi que l'Ukraine. Pas de CVE, vecteur d'infection non précisé ; Defender le détecte sous `Backdoor:Win64/ShadowWraith.A!dha`."
+        ],
+        "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html", "date": "12 déc. 2026" },
+        "image": { "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPT7k8yS5OMgvCluVBPZJyngig97R_Z7IQBp7TV4i8pq1LoHTn9Sst6xjhFaZ8lqbCwiy8Ah3qoGB6RgSa-x1-clzr2LQXrRvuyBncnhVIGZ0d7aS0-oGKa3IVGI2zo4astoLdbOk1Zx7yaiwvm0gNmrZ7zG_ufNNT1HyhwNvRzAKBI29Y8UBOmruDiJA/s1600/windows-csharp.jpg", "credit": "Image : The Hacker News", "alt": "Illustration de l'article sur la porte dérobée ShadowWraith" }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-gemini-enterprise",
+        "tags": ["Google", "Agents", "Claude", "OpenAI"],
+        "titre": "L'agent Gemini Enterprise de Google s'ouvre aux modèles d'Anthropic, puis d'OpenAI",
+        "chapo": "Déployé mondialement, l'agent d'entreprise de Google permet désormais d'activer Claude Opus 5.5 et Sonnet 5.5 ; les modèles OpenAI arrivent en préversion la semaine prochaine.",
+        "texte": [
+          "L'agent fonctionne dans Gmail et se connecte à Microsoft 365, Salesforce, Jira et Slack. Google ajoute des « Minis », des agents spécialisés créés sans code et attribuables à une personne ou une équipe (en préversion). Le choix du modèle revient aux administrateurs ; aucun tarif n'a été communiqué."
+        ],
+        "source": { "nom": "Journal du Geek", "url": "https://journaldugeek.com/2026/12/12/google-invite-les-ia-dopenai-et-danthropic-dans-son-agent-gemini", "date": "12 déc. 2026" },
+        "image": { "url": "https://www.journaldugeek.com/app/uploads/2026/12/application-gemini-intelligence-artificielle-1600x900.jpg", "credit": "Image : Journal du Geek", "alt": "L'application Gemini sur un smartphone" }
+      },
+      {
+        "id": "ia-encode-sb27",
+        "tags": ["Régulation", "Californie", "Sécurité de l'IA"],
+        "titre": "D'anciens responsables sécurité d'OpenAI et d'Anthropic poussent une loi pour freiner l'IA de pointe",
+        "chapo": "Ils rejoignent l'ONG Encode, qui co-porte le projet de loi californien SB 27 sur le contrôle humain de l'IA.",
+        "texte": [
+          "Le texte permettrait de plafonner le calcul alloué à la R&D d'IA de pointe — y compris l'auto-amélioration récursive — et imposerait un délai après toute modification des poids d'un modèle. Argument avancé : l'IA prend une part croissante dans sa propre recherche ; un rapport de METR lui attribue l'essentiel de l'accélération récente, avec une forte incertitude. OpenAI conteste et met en avant deux pauses de ses entraînements."
+        ],
+        "source": { "nom": "TechCrunch", "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/", "date": "12 déc. 2026" },
+        "image": { "url": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861", "credit": "Image : TechCrunch", "alt": "Dôme du Capitole de Californie" }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-idroid",
+        "tags": ["Android", "iOS", "Virtualisation"],
+        "titre": "iDroid : faire tourner iOS dans une simple appli Android",
+        "github": { "repo": "tiann/iDroid", "etoiles": 10886, "langage": "C++", "licence": "GPL-3.0", "cree_le": "09/12/2026" },
+        "chapo": "Pas de root, pas de flash, pas d'émulation CPU : un petit noyau maison, `ikernel`, remplace XNU.",
+        "texte": [
+          "Le code iOS s'exécute directement sur le processeur arm64 du téléphone, et Metal est traduit vers Vulkan pour une accélération graphique jusqu'à 120 i/s. Le projet ne contient aucun logiciel Apple : l'appli télécharge le firmware depuis les serveurs d'Apple. Encore en chantier, avec une liste de problèmes connus. Plus de 10 000 étoiles en quatre jours, par l'auteur de KernelSU."
+        ],
+        "source": { "nom": "GitHub", "url": "https://github.com/tiann/iDroid" }
+      },
+      {
+        "id": "gh-ace-music",
+        "tags": ["IA", "Musique", "Local"],
+        "titre": "ACE Music V1 Flash : générer des chansons complètes en local",
+        "github": { "repo": "ACE-Music/ACE-Music-V1-Flash", "etoiles": 1645, "langage": "Python", "licence": "Apache-2.0", "cree_le": "11/12/2026" },
+        "chapo": "Un modèle texte → chanson open source, pensé pour tourner sur sa propre machine plus vite que la lecture.",
+        "texte": [
+          "Il repose sur Qwen3.5 2B transformé en *looped transformer*, et l'équipe revendique les meilleurs scores de qualité et de respect du prompt parmi les modèles ouverts qu'elle a comparés. Poids sur Hugging Face et ModelScope, démo en ligne."
+        ],
+        "source": { "nom": "GitHub", "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash" }
+      },
+      {
+        "id": "gh-blood",
+        "tags": ["Langage", "CLI"],
+        "titre": "Blood : un langage système « zéro unsafe » et ses remplaçants de grep, fd, jq…",
+        "github": { "repo": "anomalyco/blood", "etoiles": 1316, "langage": "", "licence": "MIT", "cree_le": "12/12/2026" },
+        "chapo": "Effets typés, sémantique par valeur, compilateur auto-hébergé : le code source du compilateur est annoncé pour la semaine prochaine.",
+        "texte": [
+          "En attendant, cinq outils écrits en Blood sont disponibles (`bgrep`, `bfd`, `bdu`, `bjq`, `bawk`), avec des gains de vitesse et de mémoire revendiqués face à ripgrep, fd ou jq — des chiffres de l'auteur, à vérifier. Le dépôt ne contient pas encore le compilateur."
+        ],
+        "attention": "Dépôt créé hier et compilateur pas encore publié : les installations proposées passent par `curl | sh`, lis les scripts avant.",
+        "source": { "nom": "GitHub", "url": "https://github.com/anomalyco/blood" }
+      },
+      {
+        "id": "gh-game-anything",
+        "tags": ["IA", "Éducation", "Jeux"],
+        "titre": "Game-Anything : transformer n'importe quel sujet en jeu pour apprendre",
+        "github": { "repo": "HKUDS/Game-Anything", "etoiles": 6794, "langage": "JavaScript", "licence": "MIT", "cree_le": "06/12/2026" },
+        "chapo": "Un outil du labo HKUDS (université de Hong Kong) qui génère avec l'IA des jeux interactifs à partir d'une notion à apprendre.",
+        "texte": [
+          "L'idée : apprendre en prenant des décisions et en voyant leurs conséquences plutôt qu'avec des quiz. Les jeux créés peuvent être partagés sur une « GameHub » par pull request. Node.js 20.10+ et Python 3.10+ requis."
+        ],
+        "source": { "nom": "GitHub", "url": "https://github.com/HKUDS/Game-Anything" }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-proton-exp",
+        "tags": ["Proton", "Linux", "Steam Deck"],
+        "titre": "Proton Experimental corrige Hogwarts Legacy sur ARM64 et la démo d'A.O.T. 3",
+        "chapo": "La mise à jour du 11 décembre règle aussi deux régressions.",
+        "texte": [
+          "Hogwarts Legacy se lance de nouveau sur ARM64, la démo d'*Attack on Titan 3* ne reste plus sur un écran noir, Lumberjack Dynasty retrouve l'affichage du chinois simplifié (régression de Proton 11) et Surgeon Simulator: Experience Reality ne bloque plus au démarrage. À activer dans les propriétés du jeu sur Steam, onglet Compatibilité."
+        ],
+        "source": { "nom": "GamingOnLinux", "url": "https://www.gamingonlinux.com/2026/12/proton-experimental-updated-with-fixes-for-attack-on-titan-3-hogwarts-legacy-and-others/", "date": "12 déc. 2026" },
+        "image": { "url": "https://www.gamingonlinux.com/uploads/articles/tagline_images/1009161854id30400gol_og.jpg", "credit": "Image : GamingOnLinux", "alt": "Visuel de l'article sur Proton Experimental" }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-cve-dockhand-homelab",
+        "criticite": "elevee",
+        "tags": ["Dockhand", "CVE-2026-149408", "Homarr", "Wiki.js", "Hestia"],
+        "titre": "Dockhand, Homarr, Wiki.js, Hestia : une salve de CVE pour les outils du homelab",
+        "chapo": "Dockhand 1.0.58 et antérieures sont concernées par la CVE-2026-149408 (8.5) ; Hestia Control Panel cumule neuf failles dont une exécution de code non authentifiée.",
+        "texte": [
+          "Le relevé du 12 décembre liste **CVE-2026-149408** (Dockhand ≤ 1.0.58, 8.5), une CSRF sur l'endpoint OAuth MCP de **Homarr** (CVE-2026-72002, 8.8), une RCE par lien symbolique dans **Wiki.js** 3.0.0 à 3.3.0 (CVE-2026-150511, 8.8), ainsi que des failles dans Seafile, AzuraCast, Cockpit CMS (corrigée en 2.14.2) et Receipt-Wrangler (9.8, corrigée en 7.1.0).",
+          "Pour **Hestia Control Panel**, CVE-2026-84976 (9.8) permet à un attaquant non authentifié d'injecter des données dans les fichiers de session via des en-têtes HTTP et d'obtenir un shell root ; quatre injections de commandes sont notées 9.9. Les versions corrigées ne sont pas toujours précisées."
+        ],
+        "pourquoi": "Dockhand gère tes stacks Docker sur le NAS : c'est la mise à jour à vérifier en premier.",
+        "source": { "nom": "CVE Brief", "url": "https://cvebrief.com/archive/2026/12/12/", "date": "12 déc. 2026" }
+      },
+      {
+        "id": "sh-incus-770",
+        "criticite": "critique",
+        "tags": ["Incus", "Conteneurs", "CVSS 9.9"],
+        "titre": "Incus : une vingtaine de CVE, dont des évasions de conteneur vers root, corrigées en 7.7.0",
+        "chapo": "Toutes les versions antérieures à 7.7.0 sont concernées.",
+        "texte": [
+          "Plusieurs failles notées 9.9 permettent de sortir d'un conteneur jusqu'à root sur l'hôte : via l'API de fichiers et le helper SFTP (CVE-2026-150336), via des variables d'environnement d'une image OCI (CVE-2026-150314) ou par *path traversal* dans le stockage (CVE-2026-150339 et -150340). D'autres contournent les restrictions de projet (montage sur des chemins de l'hôte, confiance TLS, création de volumes)."
+        ],
+        "pourquoi": "Si tu testes Incus comme alternative à Proxmox ou Docker sur le homelab, passe en 7.7.0 avant d'exposer quoi que ce soit.",
+        "source": { "nom": "CVE Brief", "url": "https://cvebrief.com/archive/2026/12/12/", "date": "12 déc. 2026" }
+      },
+      {
+        "id": "sh-kernix",
+        "tags": ["Linux", "systemd", "Docker", "Nouveau projet"],
+        "titre": "Kernix : une console web auto-hébergée qui prévisualise chaque action root",
+        "github": { "repo": "AlexHash847/kernix", "etoiles": 88, "langage": "Go", "licence": "Apache-2.0", "cree_le": "13/12/2026" },
+        "chapo": "Gestion de services systemd, de conteneurs Docker et de paramètres noyau, avec aperçu avant/après et journal d'audit chaîné.",
+        "texte": [
+          "Un plan de contrôle en Go (SQLite) envoie des ordres signés à un agent root sur chaque machine. Chaque opération est prévisualisée, hachée, revérifiée au moment de l'exécution puis contrôlée après coup ; un retour arrière n'est proposé que lorsqu'il a un sens. Vise les VPS et serveurs maison, pas Kubernetes."
+        ],
+        "attention": "Dépôt créé aujourd'hui par un auteur inconnu, avec un agent qui tourne en root : à tester dans une VM, pas sur le NAS de production.",
+        "source": { "nom": "GitHub", "url": "https://github.com/AlexHash847/kernix" }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-bcachefs-rust",
+        "tags": ["Linux", "Rust", "Système de fichiers"],
+        "titre": "Bcachefs est désormais écrit à 100 % en Rust",
+        "chapo": "Avec la version 1.40, la conversion depuis le C est terminée.",
+        "texte": [
+          "Il ne reste plus de C dans le code, hormis une couche d'adaptation dans le support Rust du noyau embarqué. La version apporte aussi une évolution du format disque, des améliorations de l'*erasure coding*, une option `journal_replicas` et moins de dépendances de compilation. Kent Overstreet dit n'avoir trouvé aucun bug mémoire actif pendant la conversion."
+        ],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/news/Bcachefs-100p-Rust", "date": "12 déc. 2026" },
+        "image": { "url": "https://www.phoronix.net/image.php?id=bcachefs-1386&image=bcachefs_1386_2", "credit": "Image : Phoronix", "alt": "Visuel Phoronix sur Bcachefs" }
+      },
+      {
+        "id": "tech-wsl-31",
+        "tags": ["Windows", "WSL", "Linux"],
+        "titre": "WSL 3.1.0 en préversion : noyau 6.18, wslc et nombreux correctifs réseau",
+        "chapo": "Le sous-système Linux de Windows passe au noyau 6.18.64.2 et ajoute des politiques de redémarrage à son outil de conteneurs.",
+        "texte": [
+          "`wslc` gagne les événements d'images et les politiques `on-failure` / `unless-stopped`. Nouveaux réglages : `memoryPageSize`, une option pour garder la VM active, et une distribution AzureLinux. `wsl --update` bascule sur Windows Update quand GitHub limite les requêtes. Beaucoup de corrections réseau/DNS (NAT, localhost) et de sécurité (use-after-free, situations de concurrence)."
+        ],
+        "source": { "nom": "NewReleases (notes de version GitHub)", "url": "https://newreleases.io/project/github/microsoft/WSL/release/3.1.0", "date": "12 déc. 2026" }
+      }
+    ],
+    "regle": [
+      {
+        "id": "regle-loi-resilience",
+        "tags": ["NIS 2", "DORA", "ANSSI"],
+        "titre": "Loi « Résilience » : accord en commission mixte paritaire pour transposer NIS 2",
+        "chapo": "Députés et sénateurs se sont mis d'accord le 10 décembre ; le texte doit être voté à l'Assemblée lundi 14 et au Sénat mardi 15 décembre.",
+        "texte": [
+          "Le texte transpose NIS 2, DORA et la directive REC. Les dirigeants deviennent responsables de la cybersécurité de leur structure, et les incidents significatifs devront être déclarés à l'ANSSI. Une commission des sanctions de trois personnalités qualifiées sera créée.",
+          "Les ajouts de l'Assemblée allant au-delà de NIS 2 sont retirés, et l'article sur l'affaiblissement du chiffrement des messageries reste supprimé. Le nombre d'entités concernées passerait d'environ 500 à plusieurs milliers, alors que la date limite de transposition (octobre 2024) est dépassée depuis longtemps."
+        ],
+        "pourquoi": "En alternance, ton entreprise a de bonnes chances d'entrer dans le périmètre : gouvernance, déclaration d'incidents et sanctions vont devenir concrètes en 2027.",
+        "source": { "nom": "Informatique Consult", "url": "https://www.informatique-consult.fr/accord-cybersecurite-nis2-dora-rec/", "date": "12 déc. 2026" },
+        "image": { "url": "https://www.informatique-consult.fr/wp-content/uploads/2026/12/Cybersecurite-la-CMP-trouve-un-accord-pour-integrer-NIS-2-DORA-et-REC-dans-le-droit-francais.jpg", "credit": "Image : Informatique Consult", "alt": "Illustration sur l'accord en commission mixte paritaire" }
+      }
+    ],
+    "bonsplans": [
+      {
+        "id": "bp-steam-weekend",
+        "tags": ["Steam", "Week-end gratuit"],
+        "titre": "Steam : Palworld et quatre autres jeux gratuits jusqu'à lundi 19 h, ARK toute la semaine",
+        "chapo": "Plusieurs jeux sont jouables sans les acheter le temps d'un week-end ou d'une semaine.",
+        "texte": [
+          "Jusqu'au **lundi 14 décembre à 19 h** (heure de Paris) : Palworld, Wizard with a Gun, Abyssus, Real VR Fishing et Descenders Next. *ARK: Survival Ascended* est jouable gratuitement jusqu'au **jeudi 17 décembre à 19 h**. Côté DLC à garder, le pack de départ Ishizuchi de World of Warships est offert jusqu'au 25 décembre à 19 h."
+        ],
+        "source": { "nom": "PCGuide", "url": "https://www.pcguide.com/news/steam-has-7-games-on-a-free-weekend-right-now-plus-3-more-free-to-keep-forever-if-you-claim-in-time/", "date": "11 déc. 2026" },
+        "image": { "url": "https://www.pcguide.com/wp-content/uploads/2026/12/Palworld-screenshot-with-two-Pals.jpg", "credit": "Image : PCGuide", "alt": "Capture de Palworld" }
+      },
+      {
+        "id": "bp-prime-gaming",
+        "tags": ["Prime Gaming", "Epic"],
+        "titre": "Prime Gaming : Space Marine Master Crafted et Abriss à récupérer",
+        "chapo": "Avec un abonnement Amazon Prime, plusieurs jeux sont offerts sous forme de codes Epic.",
+        "texte": [
+          "Déjà disponibles : *Bloodshed*, *Warhammer 40,000: Space Marine Master Crafted Edition* et *Abriss: Build to Destroy*. Suivront *The Coma 2B: Catacomb* le 17 décembre, *Unrailed!* le 22 et *Construction Simulator 3* (code GOG) le 29."
+        ],
+        "source": { "nom": "GGRecon", "url": "https://www.ggrecon.com/articles/amazon-prime-free-games-december-2026/", "date": "4 déc. 2026" }
+      }
+    ]
+  },
+  "vides": [],
+  "outil": {
+    "nom": "dive",
+    "description": "Explore une image Docker couche par couche : ce que chaque instruction du Dockerfile a ajouté, les fichiers dupliqués et l'espace gaspillé. Pratique pour alléger les images que tu construis pour le NAS.",
+    "commande": "docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive nginx:alpine",
+    "astuce": "En CI, `CI=true dive mon-image` saute l'interface et renvoie un code de sortie réussite/échec selon l'efficacité de l'image.",
+    "lien": "https://github.com/wagoodman/dive"
+  },
+  "chiffre": {
+    "valeur": "500 000",
+    "legende": "passagers de Ryanair touchés par la fuite chez le prestataire de paiement Apexx — sans compter Wizz Air, Jet2 (environ 75 000 clients) et d'autres enseignes.",
+    "source": { "nom": "Security Affairs", "url": "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html" }
+  }
+}
