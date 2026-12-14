@@ -1,6 +1,87 @@
 {
- "mis_a_jour": "2026-12-13T13:11:51",
+ "mis_a_jour": "2026-12-14T08:24:42",
  "editions": [
+  {
+   "date": "2026-12-14",
+   "numero": 3,
+   "test": false,
+   "titre_une": "NemesIIS : 81 serveurs de l'administration américaine compromis en moins de 13 heures par un attaquant épaulé par l'IA",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-origin-1bill",
+      "titre": "Australie : Origin Energy coupe son service 1Bill après un accès non autorisé"
+     },
+     {
+      "id": "cyber-stormbamboo",
+      "titre": "StormBamboo exploite les inondations Népal-Tibet pour piéger plus de 200 cibles"
+     },
+     {
+      "id": "cyber-groupib-agent",
+      "titre": "Un agent IA a fouillé 15,6 millions d'enregistrements chez un acteur financier pendant 54 heures"
+     }
+    ],
+    "ia": [],
+    "github": [
+     {
+      "id": "gh-tear",
+      "titre": "tear : traquer les bugs de concurrence avec des tests déterministes et rejouables"
+     },
+     {
+      "id": "gh-universal-brain",
+      "titre": "Universal Brain Model : un seul modèle de fondation pour l'EEG, la MEG, l'IRMf et le fNIRS"
+     },
+     {
+      "id": "gh-theta",
+      "titre": "Theta : un modèle qui apprend… à partir d'autres réseaux de neurones"
+     },
+     {
+      "id": "gh-underlay",
+      "titre": "Underlay : Arch Linux en plein écran sur un Mac Apple silicon, en une seule appli"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-servera",
+      "titre": "Servera : un « Railway » auto-hébergé pour déployer applis et bases sur ses propres serveurs"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-azure-panne",
+      "titre": "Azure : une panne de stockage d'une dizaine d'heures paralyse VM, bases et registres"
+     },
+     {
+      "id": "tech-meta-panne",
+      "titre": "Instagram, Facebook et WhatsApp en panne ce matin, Meta invoque une maintenance"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-steam-dernier-jour",
+      "titre": "Dernier jour : Palworld et quatre autres jeux jouables gratuitement sur Steam jusqu'à 19 h"
+     },
+     {
+      "id": "bp-epic-rappel",
+      "titre": "Rappel Epic : Skull and Bones Édition Deluxe à garder jusqu'à jeudi 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Trivy"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "15,6 millions — d'enregistrements consultés en 54 heures par un agent IA lâché dans le réseau d'une entreprise financière, selon Group-IB."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-13",
    "numero": 2,

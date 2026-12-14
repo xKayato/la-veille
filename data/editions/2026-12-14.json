@@ -1,0 +1,384 @@
+{
+  "date": "2026-12-14",
+  "numero": 3,
+  "periode": {
+    "debut": "2026-12-13T00:00:00+01:00",
+    "fin": "2026-12-14T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-14T08:40:00+01:00",
+  "tldr": [
+    {
+      "texte": "**NemesIIS** : un acteur outillé par l'IA ARTEX a pris pied sur **81 serveurs** de l'administration américaine en moins de 13 h ; corriger ne suffit pas, il faut changer les clés ASP.NET.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Australie : **Origin Energy** coupe son service 1Bill après un accès non autorisé, nouvelle victime d'une série noire.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Group-IB : un agent IA a fouillé **15,6 millions** d'enregistrements d'un acteur financier pendant 54 h.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Azure** : une panne de stockage d'une dizaine d'heures a touché VM, bases de données et registres de conteneurs ; Meta a aussi flanché ce matin.",
+      "rubrique": "tech"
+    },
+    {
+      "texte": "GitHub : **tear** (tests déterministes) et le *Universal Brain Model* de Meta montent fort.",
+      "rubrique": "github"
+    },
+    {
+      "texte": "Dernier jour pour jouer gratuitement à **Palworld** sur Steam, jusqu'à 19 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-nemesiis-artex",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "tags": [
+      "CVE-2026-142748",
+      "NemesIIS",
+      "ASP.NET",
+      "ARTEX",
+      "KEV"
+    ],
+    "titre": "NemesIIS : 81 serveurs de l'administration américaine compromis en moins de 13 heures par un attaquant épaulé par l'IA",
+    "chapo": "Fait nouveau depuis vendredi : Infrawatch reconstitue une campagne éclair menée avec le framework d'attaque ARTEX, web shells à la clé.",
+    "texte": [
+      "La faille **CVE-2026-142748** (« NemesIIS ») touche l'ASP.NET classique sur .NET Framework, donc les serveurs IIS qui l'hébergent. Microsoft l'a corrigée le **8 décembre** et la CISA l'a ajoutée au catalogue KEV dès le 9. Selon les chercheurs d'Infrawatch, un acteur sinophone a obtenu un accès fonctionnel à **81 serveurs** gouvernementaux américains entre 13 h 24 UTC le 9 décembre et 2 h 09 UTC le lendemain, soit environ 12 h 45.",
+      "Le bilan : **31 serveurs** contrôlés avec les droits SYSTEM, 65 organismes touchés (11 serveurs fédéraux dans sept agences et trois tribunaux, des agences d'État et 45 collectivités locales) et **144 web shells** recensés sur 92 machines. Les tentatives contre au moins 1 386 serveurs militaires ont en revanche échoué.",
+      "Infrawatch estime que l'attaquant a « presque certainement » utilisé **ARTEX**, le framework d'attaque agentique déjà signalé par Microsoft et le FBI, en s'appuyant sur la terminologie, l'arborescence et les scripts retrouvés dans ses journaux. Les notes en chinois ne permettent pas, à elles seules, d'établir une nationalité ou un lien étatique."
+    ],
+    "pourquoi": "C'est la démonstration concrète de ce que change l'IA offensive : une faille corrigée la veille est industrialisée en quelques heures sur des dizaines de cibles. Et les clés volées survivent au correctif.",
+    "action": "appliquer le correctif .NET Framework du 8 décembre, rechercher des web shells dans les répertoires des sites IIS, puis **régénérer les clés `machineKey`** ASP.NET de tout serveur exposé avant le correctif.",
+    "source": {
+      "nom": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/nemesiis-exploit",
+      "date": "14 déc. 2026"
+    },
+    "image": {
+      "url": "https://cybersecuritynews.com/wp-content/uploads/2026/12/NemesIIS-exploit.webp",
+      "credit": "Image : Cyber Security News",
+      "alt": "Illustration de l'article sur l'exploitation de NemesIIS"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-origin-1bill",
+        "criticite": "elevee",
+        "tags": [
+          "Australie",
+          "Fuite",
+          "Énergie"
+        ],
+        "titre": "Australie : Origin Energy coupe son service 1Bill après un accès non autorisé",
+        "chapo": "La filiale de gestion de factures du fournisseur d'énergie a été mise hors ligne par précaution.",
+        "texte": [
+          "Origin Energy a déclaré lundi 14 décembre à la Bourse australienne enquêter sur une cyberattaque visant **1Bill**, sa filiale qui gère les factures et les raccordements des foyers. L'intrusion a été repérée lors de tests de sécurité ; l'application et les systèmes clients sont coupés, sans date de retour. Le groupe dit n'avoir trouvé aucune menace visant ses propres systèmes et a prévenu l'ACSC.",
+          "Ni l'auteur, ni la méthode, ni le nombre de clients concernés ne sont connus. L'incident s'ajoute à une série noire en Australie : Woolworths, à nouveau hors ligne, et le courtier AFG, dont la plateforme BrokerEngine a été coupée le 12 décembre."
+        ],
+        "pourquoi": "Les données de facturation (adresses, contrats, coordonnées) sont du pain bénit pour l'hameçonnage ciblé : les clients doivent se méfier des messages « Origin » ou « 1Bill » dans les prochains jours.",
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/origin-energy-confirms-cyberattack",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://gbhackers.com/wp-content/uploads/2026/12/357dc234-dd14-4c8b-a97f-4e986198dc61-1.webp",
+          "credit": "Image : GBHackers",
+          "alt": "Illustration de l'article sur la cyberattaque contre 1Bill"
+        }
+      },
+      {
+        "id": "cyber-stormbamboo",
+        "criticite": "surveiller",
+        "tags": [
+          "APT",
+          "Chine",
+          "Sliver",
+          "Hameçonnage"
+        ],
+        "titre": "StormBamboo exploite les inondations Népal-Tibet pour piéger plus de 200 cibles",
+        "chapo": "Volexity détaille une campagne d'hameçonnage ciblé qui dépose l'implant Sliver via un chargeur DLL.",
+        "texte": [
+          "Une semaine après les inondations du 26 août, des e-mails demandaient à des organisations tibétaines d'aider à vérifier des listes de victimes ; certains partaient du compte compromis d'un gouvernement provincial népalais. Le lien menait à une archive `.tar.gz` contenant un ZIP : ce double emballage sert probablement à contourner la *Mark of the Web* et SmartScreen.",
+          "Le chargeur **HEADACHE** (alias Roxwrapper) récupère ensuite **Sliver**, un framework de post-exploitation open source. StormBamboo, lié à Evasive Panda et Daggerfly, a aussi utilisé cette année un faux site du VPN Lantern et un site d'info tibétain compromis."
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+          "date": "13 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPC6u4vOwsk9BhT2hvoh4709QHIc6_3io-JyRkAC2jgL2SgbXHGyzpOmmYV9e674P6GvMgKS5hY5bG3_j0TQkniuNxtSRUXvAMao0lLf_cYgRsVPU2Es62YgvqTdPO-F03UBXqmROOOHXo1XstJC5rznpR4U2B3Yg6gBGUWnJGakuu_8ExGgSOJczbMMdJ/s1600/chinese-nepal.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur la campagne StormBamboo"
+        }
+      },
+      {
+        "id": "cyber-groupib-agent",
+        "criticite": "elevee",
+        "tags": [
+          "IA offensive",
+          "Finance",
+          "Group-IB"
+        ],
+        "titre": "Un agent IA a fouillé 15,6 millions d'enregistrements chez un acteur financier pendant 54 heures",
+        "chapo": "Group-IB a récupéré les journaux de l'agent sur un serveur de l'attaquant : plus de 2 000 modèles d'attaque et environ 400 scripts.",
+        "texte": [
+          "L'entreprise victime n'est pas nommée, et rien ne confirme que les 15,6 millions d'enregistrements consultés aient tous été exfiltrés. Group-IB compte **54 organisations financières** touchées par des intrusions pilotées par IA entre août et début décembre, dont six banques et neuf sociétés de paiement confirmées compromises.",
+          "L'éditeur observe aussi **12 491 adresses IPv4** exposées liées à neuf frameworks d'IA au 6 décembre, contre 6 728 un mois plus tôt (+86 %), en précisant que toutes ne sont pas des serveurs d'attaquants."
+        ],
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/ai-powered-cyberattack-exposes-15-6-million-financial-records",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://gbhackers.com/wp-content/uploads/2026/12/e38f9a32-923a-4219-ab6c-7176744d55aa-1.webp",
+          "credit": "Image : GBHackers",
+          "alt": "Illustration de l'article sur l'attaque menée par un agent IA"
+        }
+      }
+    ],
+    "ia": [],
+    "github": [
+      {
+        "id": "gh-tear",
+        "tags": [
+          "Tests",
+          "TypeScript",
+          "Rust",
+          "Swift"
+        ],
+        "titre": "tear : traquer les bugs de concurrence avec des tests déterministes et rejouables",
+        "chapo": "Des milliers d'ordres d'exécution testés contre le vrai code, puis réduits au plus petit scénario qui casse.",
+        "github": {
+          "repo": "anomalyco/tear",
+          "etoiles": 1753,
+          "langage": "TypeScript",
+          "licence": "MIT",
+          "cree_le": "10/12/2026"
+        },
+        "texte": [
+          "Tu décris les actions possibles d'un utilisateur ; tear les rejoue dans tous les ordres, contrôle l'horloge, le réseau et l'ordonnancement des tâches asynchrones, et vérifie tes invariants à chaque pas. Les courses « vérifier puis agir » et les mises à jour perdues sortent en test plutôt qu'en production. Chaque échec fournit un jeton de rejeu identique sur toutes les machines. Tests de propriétés en TypeScript, Rust et Swift, dans Vitest, Jest, `cargo test` ou XCTest. Même organisation que le langage Blood vu hier."
+        ],
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/anomalyco/tear"
+        }
+      },
+      {
+        "id": "gh-universal-brain",
+        "tags": [
+          "Meta",
+          "Neurosciences",
+          "Modèle ouvert"
+        ],
+        "titre": "Universal Brain Model : un seul modèle de fondation pour l'EEG, la MEG, l'IRMf et le fNIRS",
+        "chapo": "Meta FAIR publie un modèle qui lit les enregistrements cérébraux de cinq types d'appareils.",
+        "github": {
+          "repo": "facebookresearch/universal-brain",
+          "etoiles": 1567,
+          "langage": "Jupyter Notebook",
+          "licence": "MIT",
+          "cree_le": "09/12/2026"
+        },
+        "texte": [
+          "Les signaux sont découpés en jetons lus par un même modèle, puis adaptés aux **74 tâches** du banc NeuralBench, où il se classe premier pour chaque type d'appareil selon ses auteurs. Code sous MIT, mais **poids sous CC BY-NC 4.0** : usage non commercial uniquement. Article, démo et tutoriels Colab fournis."
+        ],
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/facebookresearch/universal-brain"
+        }
+      },
+      {
+        "id": "gh-theta",
+        "tags": [
+          "IA",
+          "Recherche",
+          "Poids"
+        ],
+        "titre": "Theta : un modèle qui apprend… à partir d'autres réseaux de neurones",
+        "chapo": "Il encode les poids d'un modèle dans un espace latent compact, puis les redécode en réseau fonctionnel.",
+        "github": {
+          "repo": "weightspacelabs/theta",
+          "etoiles": 743,
+          "langage": "Python",
+          "licence": "MIT",
+          "cree_le": "08/12/2026"
+        },
+        "texte": [
+          "La plus grosse version (3 milliards de paramètres) a été entraînée sur **50 000 modèles ouverts** sélectionnés parmi plus de 3,2 millions sur Hugging Face. Exemple donné : un ResNet-50 reconstruit retrouve 60,4 % de précision top-1 sur ImageNet, 67,4 % après dix étapes d'affinage, contre 76,3 % pour l'original. Paquet `wsl-theta` sur PyPI."
+        ],
+        "attention": "Dépôt de moins d'une semaine publié par un laboratoire peu connu : chiffres non vérifiés de façon indépendante.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/weightspacelabs/theta"
+        }
+      },
+      {
+        "id": "gh-underlay",
+        "tags": [
+          "Linux",
+          "macOS",
+          "Apple silicon",
+          "Rust"
+        ],
+        "titre": "Underlay : Arch Linux en plein écran sur un Mac Apple silicon, en une seule appli",
+        "chapo": "Une VM qui prend tout l'écran, le clavier et le trackpad, avec accélération GPU.",
+        "github": {
+          "repo": "seg6/underlay",
+          "etoiles": 165,
+          "langage": "Rust",
+          "licence": "GPL-3.0",
+          "cree_le": "11/12/2026"
+        },
+        "texte": [
+          "Au premier lancement, l'appli télécharge Arch Linux ARM depuis ses miroirs et construit le disque. Bureau Wayland à 120 Hz, **Vulkan 1.4** via Venus et KosmicKrisp, OpenGL 4.6 via Zink, son, réseau, veille, presse-papiers partagé et `sudo` par Touch ID. Limites : pas de caméra ni de décodage vidéo matériel."
+        ],
+        "attention": "Projet de quelques jours d'un auteur peu connu : à tester sur une machine sans données sensibles.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/seg6/underlay"
+        }
+      }
+    ],
+    "jeux": [],
+    "selfhosted": [
+      {
+        "id": "sh-servera",
+        "tags": [
+          "PaaS",
+          "Docker",
+          "Go"
+        ],
+        "titre": "Servera : un « Railway » auto-hébergé pour déployer applis et bases sur ses propres serveurs",
+        "chapo": "Déploiement depuis un dépôt ou une image, bases en un clic, domaines avec TLS automatique.",
+        "github": {
+          "repo": "tayfunerbilen/servera",
+          "etoiles": 49,
+          "langage": "Go",
+          "licence": "Apache-2.0",
+          "cree_le": "07/12/2026"
+        },
+        "texte": [
+          "Builds Railpack ou Dockerfile, déploiements sans interruption, tâches cron, PostgreSQL 16 à 18 (pgvector, PostGIS, TimescaleDB…), MySQL/MariaDB, Valkey et MongoDB, avec sauvegardes quotidiennes hors site et restaurations testées chaque semaine. L'argument : garder le confort d'un PaaS sans payer à la minute."
+        ],
+        "attention": "En « préversion publique » selon son auteur : lis les notes de mise à jour avant chaque montée de version et garde des sauvegardes externes.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/tayfunerbilen/servera"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-azure-panne",
+        "criticite": "surveiller",
+        "tags": [
+          "Azure",
+          "Cloud",
+          "Panne"
+        ],
+        "titre": "Azure : une panne de stockage d'une dizaine d'heures paralyse VM, bases et registres",
+        "chapo": "L'agent hôte qui gère les serveurs de stockage plantait ; Microsoft exclut une cyberattaque.",
+        "texte": [
+          "Détecté dimanche vers 17 h 30 UTC, l'incident venait du **Host Agent (RDAgent)**, qui s'arrêtait ou ne démarrait plus ; des signes de corruption mémoire ont été observés, et la suspension des déploiements a ralenti les nouvelles pannes. Lundi à 4 h 21 UTC, plus de 99,99 % des VM touchées étaient rétablies, mais certains « stamps » de stockage demandaient encore une intervention manuelle.",
+          "Services concernés : PostgreSQL et MySQL managés, Cosmos DB, Azure SQL, Container Registry, Data Explorer, comptes de stockage et groupes de VM identiques. Microsoft ne signale aucune perte de données ; la cause exacte reste à établir."
+        ],
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/massive-azure-outage",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://gbhackers.com/wp-content/uploads/2026/12/d18d091f-8dee-4dbd-b97e-3287cf00a1fc-1.webp",
+          "credit": "Image : GBHackers",
+          "alt": "Illustration de l'article sur la panne Azure"
+        }
+      },
+      {
+        "id": "tech-meta-panne",
+        "tags": [
+          "Meta",
+          "Panne",
+          "WhatsApp"
+        ],
+        "titre": "Instagram, Facebook et WhatsApp en panne ce matin, Meta invoque une maintenance",
+        "chapo": "Les envois de photos, vidéos et fichiers échouaient, alors que les fils et les messages texte fonctionnaient.",
+        "texte": [
+          "L'incident a débuté vers 4 h 22 UTC lundi et touchait aussi Messenger, Threads et WhatsApp Business en Europe et aux États-Unis ; Downdetector a enregistré plus de 14 000 signalements pour Instagram. Meta parle d'une opération de maintenance de routine et indiquait que le correctif était presque entièrement déployé, sans analyse détaillée publiée à ce stade."
+        ],
+        "source": {
+          "nom": "The CyberSec Guru",
+          "url": "https://thecybersecguru.com/news/meta-outage-december-14-2026-instagram-whatsapp-facebook/",
+          "date": "14 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-steam-dernier-jour",
+        "tags": [
+          "Steam",
+          "Week-end gratuit"
+        ],
+        "titre": "Dernier jour : Palworld et quatre autres jeux jouables gratuitement sur Steam jusqu'à 19 h",
+        "chapo": "Le week-end gratuit se termine ce lundi 14 décembre à 19 h (heure de Paris).",
+        "texte": [
+          "Concernés : *Palworld*, *Wizard with a Gun*, *Abyssus*, *Real VR Fishing* et *Descenders Next*. *ARK: Survival Ascended* reste jouable gratuitement jusqu'au jeudi 17 décembre à 19 h. Ta progression est en général conservée si tu achètes le jeu ensuite."
+        ],
+        "source": {
+          "nom": "PCGuide",
+          "url": "https://www.pcguide.com/news/steam-has-7-games-on-a-free-weekend-right-now-plus-3-more-free-to-keep-forever-if-you-claim-in-time/",
+          "date": "11 déc. 2026"
+        }
+      },
+      {
+        "id": "bp-epic-rappel",
+        "tags": [
+          "Epic Games Store",
+          "Gratuit"
+        ],
+        "titre": "Rappel Epic : Skull and Bones Édition Deluxe à garder jusqu'à jeudi 17 h",
+        "chapo": "Le prochain jeu mystère des soldes de fin d'année sera dévoilé au même moment.",
+        "texte": [
+          "À récupérer avant le **jeudi 17 décembre à 17 h** (heure de Paris). Les soldes d'hiver d'Epic durent jusqu'au 7 janvier."
+        ],
+        "source": {
+          "nom": "Neon Lights Media",
+          "url": "https://www.neonlightsmedia.com/blog/epic-holiday-sale-2026-free-mystery-games",
+          "date": "10 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "ia",
+    "jeux",
+    "regle"
+  ],
+  "outil": {
+    "nom": "Trivy",
+    "description": "Scanner de sécurité open source d'Aqua Security : il cherche les CVE connues, les secrets oubliés et les erreurs de configuration dans une image Docker, un dossier, un dépôt Git ou un cluster Kubernetes. Idéal pour vérifier les images qui tournent sur le NAS.",
+    "commande": "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image nginx:alpine",
+    "astuce": "Ajoute `--severity HIGH,CRITICAL` pour ne garder que l'essentiel, et `--ignore-unfixed` pour masquer les failles qui n'ont pas encore de correctif.",
+    "lien": "https://github.com/aquasecurity/trivy",
+    "github": {
+      "repo": "aquasecurity/trivy",
+      "etoiles": 40192
+    }
+  },
+  "chiffre": {
+    "valeur": "15,6 millions",
+    "legende": "d'enregistrements consultés en 54 heures par un agent IA lâché dans le réseau d'une entreprise financière, selon Group-IB.",
+    "source": {
+      "nom": "GBHackers",
+      "url": "https://gbhackers.com/ai-powered-cyberattack-exposes-15-6-million-financial-records"
+    }
+  }
+}
