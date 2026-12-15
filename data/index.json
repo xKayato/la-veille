@@ -1,6 +1,121 @@
 {
- "mis_a_jour": "2026-12-14T08:24:48",
+ "mis_a_jour": "2026-12-15T08:21:50",
  "editions": [
+  {
+   "date": "2026-12-15",
+   "numero": 4,
+   "test": false,
+   "titre_une": "Vite : la faille exploitée sert désormais à voler les accès Claude Code et Codex des développeurs",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-cerballiance",
+      "titre": "Cerballiance : numéros de Sécurité sociale de patients franciliens exposés"
+     },
+     {
+      "id": "cyber-mailbird",
+      "titre": "Mailbird : l'installeur officiel Windows distribuait un logiciel malveillant"
+     },
+     {
+      "id": "cyber-github-mai",
+      "titre": "GitHub confirme, sept mois après, que des données de clients ont été exfiltrées"
+     },
+     {
+      "id": "cyber-nemesiis-nasa",
+      "titre": "NemesIIS, suite : la NASA et le département de l'Énergie parmi les victimes"
+     },
+     {
+      "id": "cyber-akira",
+      "titre": "Akira : plus de 300 serveurs et domaines du rançongiciel neutralisés"
+     },
+     {
+      "id": "cyber-eve-online",
+      "titre": "EVE Online : une fuite pourrait démasquer les espions du jeu"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-openai-maths",
+      "titre": "OpenAI publie 12 manuscrits de maths, dont une preuve annoncée de l'hypothèse de Riemann étendue"
+     },
+     {
+      "id": "ia-deepseek-1214",
+      "titre": "DeepSeek V4.1 Flash 1214 : meilleur en agent, même prix, poids sous licence MIT"
+     },
+     {
+      "id": "ia-gpt-63-astra",
+      "titre": "GPT-6.3 Astra peut raisonner jusqu'à 24 heures sur un même objectif"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-data-brokers",
+      "titre": "f*ck_data_brokers : un script Python pour exiger l'effacement de ses données"
+     },
+     {
+      "id": "gh-hyscribe",
+      "titre": "HyScribe : WordPress réécrit en Rust, branché sur ta base existante"
+     },
+     {
+      "id": "gh-go-linux",
+      "titre": "go-linux : un vrai noyau Linux qui tourne dans un processus Go"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-home-assistant",
+      "titre": "Home Assistant : passe en 2026.12.2 si ce n'est pas déjà fait"
+     },
+     {
+      "id": "sh-rustxng",
+      "titre": "RustXNG : un métamoteur auto-hébergé en un seul binaire"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-discord-phoenix",
+      "titre": "Discord teste Phoenix, son client natif réécrit en Rust"
+     },
+     {
+      "id": "tech-vramshare",
+      "titre": "VRAMShare fait partager leur mémoire à une GeForce et une Radeon"
+     },
+     {
+      "id": "tech-linux-75-drbd",
+      "titre": "Linux 7.5 se prépare : DRBD ressuscité, trames jumbo sur Raspberry Pi 4"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-nis2-vote",
+      "titre": "NIS 2 : le projet de loi « Résilience » dans ses derniers votes"
+     },
+     {
+      "id": "regle-meta-livres",
+      "titre": "Meta accusée d'avoir acheté, numérisé puis détruit des livres pour ses IA"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-bloodshed",
+      "titre": "Bloodshed à récupérer avec Amazon Prime jusqu'au 7 janvier"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "OSV-Scanner"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "4 300 — dépôts internes privés de GitHub copiés lors de l'incident de mai, à partir d'une seule extension VS Code piégée."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-14",
    "numero": 3,

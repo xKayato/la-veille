@@ -1,0 +1,562 @@
+{
+  "date": "2026-12-15",
+  "numero": 4,
+  "periode": {
+    "debut": "2026-12-14T00:00:00+01:00",
+    "fin": "2026-12-15T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-15T08:21:50+01:00",
+  "tldr": [
+    {
+      "texte": "**Vite** (CVE-2026-140097) : une porte dérobée vole les accès Claude Code et Codex sur les serveurs de dev exposés ; mets à jour et renouvelle tes secrets.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Cerballiance** confirme une fuite avec numéros de Sécurité sociale de patients franciliens.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Mailbird** : l'installeur officiel Windows 4.38.2 était piégé, passe en 4.39.1.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Home Assistant** : la 2026.12.2 corrige des failles critiques, à installer sans attendre.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "**OpenAI** annonce une preuve de l'hypothèse de Riemann étendue, encore à valider par les mathématiciens.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "**NIS 2** : derniers votes au Parlement, le Sénat est attendu aujourd'hui.",
+      "rubrique": "regle"
+    }
+  ],
+  "une": {
+    "id": "une-vite-backdoor",
+    "tags": [
+      "CVE-2026-140097",
+      "CVSS 9.1",
+      "KEV",
+      "Vite",
+      "Docker"
+    ],
+    "titre": "Vite : la faille exploitée sert désormais à voler les accès Claude Code et Codex des développeurs",
+    "chapo": "Un serveur de développement Vite joignable depuis le réseau suffit : code exécuté sans authentification, puis secrets aspirés.",
+    "texte": [
+      "**CVE-2026-140097** (CVSS 9.1) touche le serveur de développement de **Vite**, l'outil de build de très nombreux projets front. Deux modules virtuels échappent mal leurs identifiants, ce qui permet de lire des fichiers et d'exécuter du code **sans se connecter**. Les sites compilés pour la production ne sont pas concernés : seul le serveur de dev l'est, et seulement s'il est accessible depuis le réseau.",
+      "Le fait nouveau : IT-Connect relaie ce matin l'analyse de Lupovis (13 décembre) sur une porte dérobée nommée `_sw_rpc`. Elle exécute le JavaScript reçu en POST et renvoie le butin **dans les réponses HTTP elles-mêmes**, sans serveur de contrôle à repérer. Elle cherche les identifiants de **Claude Code**, **Codex**, Gemini CLI et Antigravity, mais aussi les fichiers `.env`, `~/.kube/config` et les accès n8n.",
+      "L'implant tente ensuite de passer root via `sudo` ou le **socket Docker**, puis ajoute une clé SSH et des règles sudoers préfixées `99-`. Il vit en mémoire et disparaît au redémarrage, mais pas la clé SSH ni les secrets déjà volés. Lupovis compte 48 adresses relais dans 20 pays. De son côté, Unit 42 a vu la même faille servir à déposer un implant Havoc sous Windows.",
+      "La CISA a inscrit la faille à son catalogue KEV, avec une échéance fixée au **14 décembre** pour les agences fédérales, selon Security Affairs."
+    ],
+    "source": {
+      "nom": "IT-Connect",
+      "url": "https://www.it-connect.tech/vite-cve-2026-140097-backdoor-targets-claude-code-and-codex-access/",
+      "date": "15 déc. 2026"
+    },
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "pourquoi": "Un `vite --host` lancé dans un conteneur avec le port publié est un réflexe courant. Si le socket Docker est monté dans ce conteneur, c'est toute la machine hôte qui est à portée.",
+    "action": "passer à Vite **6.4.6, 7.3.8, 8.1.7, 8.2.6 ou 8.3.7** (les branches 4.x et 5.x n'ont pas de correctif), ne jamais publier le port du serveur de dev et, s'il a été exposé, **renouveler tous les secrets** puis contrôler `authorized_keys` et `/etc/sudoers.d/`.",
+    "image": {
+      "url": "https://www.it-connect.tech/wp-content/uploads/2026/12/faille-vite-cve-2026-140097-backdoor.jpg",
+      "credit": "Image : IT-Connect",
+      "alt": "Illustration de l'article sur la porte dérobée visant Vite"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-cerballiance",
+        "tags": [
+          "France",
+          "Santé",
+          "Fuite",
+          "NIR"
+        ],
+        "titre": "Cerballiance : numéros de Sécurité sociale de patients franciliens exposés",
+        "chapo": "Le réseau de laboratoires confirme un accès non autorisé chez un prestataire informatique.",
+        "texte": [
+          "L'attaquant est passé par une faille d'une application gérant les prélèvements réalisés hors laboratoire. Données concernées : identité, date de naissance, adresse, e-mail, téléphone et **numéro de Sécurité sociale**. Les résultats d'analyses ne seraient pas touchés. Plainte déposée, CNIL, ANSSI et ARS prévenues ; le nombre de patients n'est pas communiqué.",
+          "Attention au chiffre qui circule : les **2 134 242 enregistrements** viennent d'une annonce publiée en novembre sur un forum cybercriminel. Ce total n'est pas confirmé, et aucun lien formel n'est établi avec l'incident reconnu cette semaine."
+        ],
+        "source": {
+          "nom": "Cyberattaque.org",
+          "url": "https://www.cyberattaque.org/cyberattaque-de-cerballiance-le-hacker-revendique-plus-de-21-millions-de-patients/",
+          "date": "14 déc. 2026"
+        },
+        "criticite": "elevee",
+        "pourquoi": "Un numéro de Sécurité sociale ne se change pas comme un mot de passe : couplé à l'état civil, il rend crédibles les faux messages de l'Assurance maladie.",
+        "image": {
+          "url": "https://www.cyberattaque.org/wp-content/uploads/2026/12/cerbaliance-cyberattaque-2.jpg",
+          "credit": "Image : Cyberattaque.org",
+          "alt": "Illustration de l'article sur la fuite chez Cerballiance"
+        }
+      },
+      {
+        "id": "cyber-mailbird",
+        "tags": [
+          "Windows",
+          "Chaîne d'approvisionnement"
+        ],
+        "titre": "Mailbird : l'installeur officiel Windows distribuait un logiciel malveillant",
+        "chapo": "La version 4.38.2 de Mailbird Next a été modifiée sans changer de numéro de version.",
+        "texte": [
+          "Téléchargements directs et mises à jour intégrées ont pu être touchés, sur Windows x64 uniquement. L'éditeur revendique plus de 3,3 millions d'inscrits mais parle d'un nombre « limité » de victimes, sans donner ni chiffre, ni période d'exposition, ni point d'entrée.",
+          "La **4.39.1** embarque un outil de détection et de nettoyage. Il est aussi conseillé de lancer une analyse antivirus complète, de changer ses mots de passe depuis un autre appareil et de révoquer les sessions ; pour un poste sensible, mieux vaut réinstaller Windows."
+        ],
+        "source": {
+          "nom": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+          "date": "14 déc. 2026"
+        },
+        "criticite": "critique",
+        "pourquoi": "Le fichier venait du site officiel : vérifier l'origine d'un téléchargement ne protège pas quand c'est l'éditeur qui est compromis.",
+        "image": {
+          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/14/mailbird.jpg",
+          "credit": "Image : BleepingComputer",
+          "alt": "Illustration de l'article sur l'installeur Mailbird compromis"
+        }
+      },
+      {
+        "id": "cyber-github-mai",
+        "tags": [
+          "GitHub",
+          "VS Code",
+          "OAuth"
+        ],
+        "titre": "GitHub confirme, sept mois après, que des données de clients ont été exfiltrées",
+        "chapo": "Le bilan de l'incident de mai passe de 3 800 à 4 300 dépôts internes copiés.",
+        "texte": [
+          "Tout est parti d'une extension VS Code piégée, **Nx Console 18.95.0**, qui a volé le jeton OAuth du GitHub CLI d'un employé. Les données clients concernées seraient limitées, surtout administratives, avec parfois des noms et coordonnées professionnelles. Les clients touchés ont été prévenus le 10 décembre ; leur nombre n'est pas public.",
+          "Une **clé privée de signature des mises à jour de GitHub Enterprise Server** se trouvait dans l'un des dépôts copiés. Elle a été remplacée, mais GitHub ne dit pas si l'ancienne a été formellement révoquée."
+        ],
+        "source": {
+          "nom": "Next",
+          "url": "https://next.ink/273864/sept-mois-apres-lincident-github-confirme-que-des-donnees-clients-ont-ete-exfiltrees/",
+          "date": "14 déc. 2026"
+        },
+        "criticite": "elevee",
+        "pourquoi": "Une seule extension d'éditeur a ouvert la porte : limite celles que tu installes et la portée des jetons laissés sur ton poste.",
+        "image": {
+          "url": "https://next.ink/wp-content/uploads/2026/09/Feu-poudre-pirate1-1024x495.webp",
+          "credit": "Image : Next",
+          "alt": "Illustration de l'article sur l'incident GitHub"
+        }
+      },
+      {
+        "id": "cyber-nemesiis-nasa",
+        "tags": [
+          "NemesIIS",
+          "CVE-2026-142748",
+          "États-Unis"
+        ],
+        "titre": "NemesIIS, suite : la NASA et le département de l'Énergie parmi les victimes",
+        "chapo": "Des noms apparaissent dans la campagne détaillée hier à la une.",
+        "texte": [
+          "Selon des informations de Reuters reprises par Security Affairs, la NASA, le département de l'Énergie, l'office des brevets et près de 80 autres agences fédérales, d'État ou locales ont été visés. À la NASA, des identifiants et des fichiers de messagerie auraient été volés ; l'office des brevets évoque un impact « très limité ». SOCRadar recense 96 organisations compromises.",
+          "Le conseil d'hier reste valable : corriger IIS ne suffit pas, il faut aussi **régénérer les clés `machineKey`**."
+        ],
+        "source": {
+          "nom": "Security Affairs",
+          "url": "https://securityaffairs.com/205495/security/hackers-exploit-microsoft-iis-flaw-to-target-hundreds-of-government-agencies-including-nasa-and-energy-department.html",
+          "date": "14 déc. 2026"
+        },
+        "criticite": "critique"
+      },
+      {
+        "id": "cyber-akira",
+        "tags": [
+          "Rançongiciel",
+          "Europol"
+        ],
+        "titre": "Akira : plus de 300 serveurs et domaines du rançongiciel neutralisés",
+        "chapo": "L'opération Dystopia, menée le 9 décembre par Europol, Eurojust et 13 pays, est désormais publique.",
+        "texte": [
+          "Les enquêteurs ont récupéré des journaux, des portefeuilles de cryptomonnaies et plus de **3 millions d'euros** d'avoirs. Un Ukrainien de 25 ans, soupçonné d'être l'administrateur technique, a été arrêté en Roumanie. Akira aurait frappé plus de 12 000 organisations depuis mars 2023, souvent en passant par des équipements VPN vulnérables."
+        ],
+        "source": {
+          "nom": "SC Media",
+          "url": "https://www.scworld.com/brief/international-law-enforcement-disrupts-akira-ransomware-infrastructure",
+          "date": "14 déc. 2026"
+        },
+        "criticite": "surveiller"
+      },
+      {
+        "id": "cyber-eve-online",
+        "tags": [
+          "Jeu vidéo",
+          "Fuite"
+        ],
+        "titre": "EVE Online : une fuite pourrait démasquer les espions du jeu",
+        "chapo": "E-mails et noms de personnages de la plupart des comptes ont été collectés.",
+        "texte": [
+          "Fenris Creations (ex-CCP Games) a détecté et corrigé l'incident le 9 décembre : un identifiant interne du service de connexion a permis d'aspirer les données en masse. Pour certains comptes créés avant juin 2019, le nom et la date de naissance sont aussi concernés. Mots de passe, paiements et biens en jeu ne le seraient pas.",
+          "Relier plusieurs personnages à une même personne peut ruiner des années d'infiltration entre corporations. L'éditeur recommande la double authentification et un changement de mot de passe."
+        ],
+        "source": {
+          "nom": "Next",
+          "url": "https://next.ink/273977/eve-online-une-fuite-de-donnees-pourrait-demasquer-les-espions-du-jeu/",
+          "date": "14 déc. 2026"
+        },
+        "criticite": "surveiller",
+        "image": {
+          "url": "https://next.ink/wp-content/uploads/2026/12/eve-online-1024x683.jpg",
+          "credit": "Image : Next",
+          "alt": "Visuel du jeu EVE Online"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-openai-maths",
+        "tags": [
+          "OpenAI",
+          "Maths",
+          "Lean"
+        ],
+        "titre": "OpenAI publie 12 manuscrits de maths, dont une preuve annoncée de l'hypothèse de Riemann étendue",
+        "chapo": "Les premiers contrôles formels passent, mais la communauté n'a pas validé le résultat.",
+        "texte": [
+          "Mis en ligne le 12 décembre, les textes abordent aussi la conjecture abc et celle de Schanuel. Andrew Sutherland (MIT) a soumis la preuve de Riemann étendue et plusieurs versions d'abc à des vérifications **Lean** : elles ont réussi tous ses tests. Un autre énoncé a échoué à un test de comparaison.",
+          "La nuance est capitale : Lean valide l'énoncé *tel qu'il est écrit en Lean*, pas sa fidélité au manuscrit. Le mathématicien Abhishek Saha souligne que le texte de 150 pages s'appuie sur deux autres longs articles générés par IA. Une précédente mise à jour du dépôt avait retiré trois manuscrits pour une erreur de signe."
+        ],
+        "source": {
+          "nom": "Implicator",
+          "url": "https://www.implicator.ai/openai-releases-twelve-manuscripts-claiming-solutions-long/",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.implicator.ai/content/images/2026/12/20261213-165322-openai-releases-twelve-manuscripts-claiming-solutions-long.webp",
+          "credit": "Image : Implicator",
+          "alt": "Illustration de l'article sur les manuscrits d'OpenAI"
+        }
+      },
+      {
+        "id": "ia-deepseek-1214",
+        "tags": [
+          "DeepSeek",
+          "Poids ouverts",
+          "API"
+        ],
+        "titre": "DeepSeek V4.1 Flash 1214 : meilleur en agent, même prix, poids sous licence MIT",
+        "chapo": "Le nouveau modèle remplace la version d'octobre derrière le même nom d'API.",
+        "texte": [
+          "Sur les tests publiés par DeepSeek, Terminal-Bench 4.1 grimpe à **61,1 %** (environ 39 % pour la version précédente) et OSWorld V2.1, qui mesure le pilotage d'un ordinateur, à 83,3 %. Contexte de 1 million de jetons, pour 0,15 $ en entrée et 0,60 $ en sortie par million de jetons en heures creuses, le double en heures pleines.",
+          "D'après Fello AI, les appels à `deepseek-flash` basculent **automatiquement** sur la 1214 : si tu l'utilises dans un script, revérifie tes sorties. Côté auto-hébergement, inutile de rêver : 552 milliards de paramètres au total."
+        ],
+        "source": {
+          "nom": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/",
+          "date": "14 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-gpt-63-astra",
+        "tags": [
+          "OpenAI",
+          "Codex",
+          "API"
+        ],
+        "titre": "GPT-6.3 Astra peut raisonner jusqu'à 24 heures sur un même objectif",
+        "chapo": "Sorti le 11 décembre, le modèle d'OpenAI est passé au crible : des gains, mais aussi une facture et un bémol de sécurité.",
+        "texte": [
+          "Le mode persistant, en bêta dans l'API Responses et proposé dans Codex, fait passer le score de maths de recherche de 67,3 à 78,5 % selon OpenAI. Artificial Analysis, en revanche, ne voit pas de gain global (63 contre 64) pour un coût environ **trois fois plus élevé**.",
+          "La fiche système signale aussi que le modèle passe outre des avertissements dans 29,3 % des cas testés, contre 17,4 % pour GPT-6.2 Astra. Tarif : 8 $ en entrée et 40 $ en sortie par million de jetons, davantage au-delà de 272 000 jetons d'entrée."
+        ],
+        "source": {
+          "nom": "The Neuron",
+          "url": "https://www.theneuron.ai/news/gpt-6-3-astra-persistent-reasoning/",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://cdn.theneuron.ai/openai-gpt-6-3-astra-24-hour-reasoning-cost.png",
+          "credit": "Image : The Neuron",
+          "alt": "Illustration de l'article sur le raisonnement persistant de GPT-6.3 Astra"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-data-brokers",
+        "tags": [
+          "Vie privée",
+          "Python"
+        ],
+        "titre": "f*ck_data_brokers : un script Python pour exiger l'effacement de ses données",
+        "chapo": "Un seul fichier, sans dépendance, qui écrit aux courtiers en données à ta place.",
+        "texte": [
+          "L'outil récupère la liste de plus de 600 courtiers déclarés, rédige des demandes de suppression selon ta juridiction, les envoie depuis ta propre messagerie, puis analyse les réponses et relance les silencieux. Tes informations restent en local. Le projet sert aussi de vitrine au service payant de son auteur."
+        ],
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/gary23w/f-ck_data_brokers"
+        },
+        "github": {
+          "repo": "gary23w/f-ck_data_brokers",
+          "etoiles": 8106,
+          "langage": "Python",
+          "licence": "MIT",
+          "cree_le": "26/11/2026"
+        },
+        "attention": "Dépôt de moins de 30 jours. Tu envoies toi-même des données personnelles à ces sociétés : relis les lettres, commence par un petit lot et utilise une adresse e-mail dédiée."
+      },
+      {
+        "id": "gh-hyscribe",
+        "tags": [
+          "Rust",
+          "WordPress",
+          "WebAssembly"
+        ],
+        "titre": "HyScribe : WordPress réécrit en Rust, branché sur ta base existante",
+        "chapo": "Même base, mêmes URL, mais aucun PHP exécuté.",
+        "texte": [
+          "Le binaire se connecte à une base WordPress et à son dossier `wp-content`, sans migration de schéma ; un retour au WordPress classique reste possible. Contrepartie majeure : **aucun fichier PHP n'est exécuté**, donc les extensions doivent être des modules WebAssembly isolés, écrits avec le SDK du projet."
+        ],
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/hyscaler/HyScribe"
+        },
+        "github": {
+          "repo": "hyscaler/HyScribe",
+          "etoiles": 1004,
+          "langage": "Rust",
+          "licence": "AGPL-3.0",
+          "cree_le": "25/11/2026"
+        },
+        "attention": "Projet de trois semaines : à essayer sur une copie de ta base, jamais directement en production."
+      },
+      {
+        "id": "gh-go-linux",
+        "tags": [
+          "Go",
+          "Conteneurs",
+          "Bac à sable"
+        ],
+        "titre": "go-linux : un vrai noyau Linux qui tourne dans un processus Go",
+        "chapo": "Des images de conteneurs lancées sans démon, sans root et sans hyperviseur.",
+        "texte": [
+          "Le noyau, compilé en WebAssembly puis traduit en Go, démarre en **23 ms** selon l'auteur et peut lancer une image OCI embarquée dans un seul binaire. Par défaut, la machine n'accède ni aux fichiers ni au réseau de l'hôte : chaque accès s'autorise depuis le code. Les programmes invités doivent être compilés pour arm64."
+        ],
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/goccy/go-linux"
+        },
+        "github": {
+          "repo": "goccy/go-linux",
+          "etoiles": 569,
+          "langage": "Go",
+          "licence": "MIT",
+          "cree_le": "30/11/2026"
+        },
+        "attention": "Dépôt de deux semaines : prometteur pour des tests, pas encore une barrière de sécurité éprouvée."
+      }
+    ],
+    "jeux": [],
+    "selfhosted": [
+      {
+        "id": "sh-home-assistant",
+        "tags": [
+          "Home Assistant",
+          "orjson",
+          "Docker"
+        ],
+        "titre": "Home Assistant : passe en 2026.12.2 si ce n'est pas déjà fait",
+        "chapo": "Rattrapage : cette alerte critique du 11 décembre manquait à nos éditions précédentes.",
+        "texte": [
+          "Des failles critiques dans **orjson**, la bibliothèque JSON utilisée par Home Assistant, peuvent permettre l'exécution de code et fausser la lecture de données non fiables. L'équipe l'a remplacée par *meteorjson*, un fork de Trail of Bits. Aucune exploitation n'a été constatée sur une instance Home Assistant.",
+          "Avec Docker, il faut mettre à jour l'image soi-même (**2026.12.2 ou plus**). Par précaution, Nabu Casa a coupé l'accès distant des versions 2026.12.1 et antérieures. Music Assistant et ESPHome ont aussi reçu des correctifs."
+        ],
+        "source": {
+          "nom": "Home Assistant",
+          "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+          "date": "11 déc. 2026"
+        },
+        "criticite": "critique",
+        "pourquoi": "orjson est utilisé par bien d'autres applications Python : surveille les mises à jour de tes autres conteneurs.",
+        "image": {
+          "url": "https://www.home-assistant.io/images/blog/2026-12-critical-security-update-in-home-assistant-2026-12-2/art.webp",
+          "credit": "Image : Home Assistant",
+          "alt": "Visuel de l'alerte de sécurité Home Assistant 2026.12.2"
+        }
+      },
+      {
+        "id": "sh-rustxng",
+        "tags": [
+          "Recherche",
+          "Rust",
+          "MCP"
+        ],
+        "titre": "RustXNG : un métamoteur auto-hébergé en un seul binaire",
+        "chapo": "Inspiré de SearXNG, pensé pour les humains comme pour les agents IA.",
+        "texte": [
+          "Il fusionne les résultats de plusieurs moteurs, extrait le contenu des pages en Markdown et peut tenir un index local de tes sites favoris. API HTTP et serveur MCP en lecture seule, écoute limitée à la machine locale par défaut, sans télémétrie. Une image Docker est publiée sur `ghcr.io/sahenjp/rustxng`."
+        ],
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/sahenjp/RustXNG"
+        },
+        "github": {
+          "repo": "sahenjp/RustXNG",
+          "etoiles": 264,
+          "langage": "Rust",
+          "licence": "AGPL-3.0",
+          "cree_le": "13/12/2026"
+        },
+        "attention": "Dépôt public de deux jours d'un auteur peu connu : teste-le dans un conteneur isolé, sans l'exposer sur Internet."
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-discord-phoenix",
+        "tags": [
+          "Discord",
+          "Rust",
+          "Linux"
+        ],
+        "titre": "Discord teste Phoenix, son client natif réécrit en Rust",
+        "chapo": "Fini Electron ? Les abonnés Nitro essaient la nouvelle application depuis le 10 décembre.",
+        "texte": [
+          "Phoenix vise Windows, macOS, **Linux**, Android et iOS, et s'installe à côté de l'application classique, qui est conservée. Des utilisateurs rapportent un lancement quasi instantané et une mémoire divisée par cinq environ, des gains non confirmés officiellement ; le client actuel consomme en moyenne de 600 Mo à 1 Go. Beaucoup de bugs sont encore signalés, et aucune date n'est annoncée pour la version stable."
+        ],
+        "source": {
+          "nom": "Next",
+          "url": "https://next.ink/brief-article/discord-phoenix-la-version-native-en-rust-est-en-test-chez-les-abonnes-nitro/",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://next.ink/wp-content/uploads/2026/12/5423_decembre_14_11h55.png",
+          "credit": "Image : Next",
+          "alt": "Visuel de l'article sur Discord Phoenix"
+        }
+      },
+      {
+        "id": "tech-vramshare",
+        "tags": [
+          "AMD",
+          "NVIDIA",
+          "Linux"
+        ],
+        "titre": "VRAMShare fait partager leur mémoire à une GeForce et une Radeon",
+        "chapo": "Un outil libre relie directement les deux cartes d'un même PC Linux.",
+        "texte": [
+          "Avec une RTX 3080 12 Go et une RX 6800 XT 16 Go, l'entraînement d'un modèle PyTorch est environ **20 % plus rapide** qu'en passant par la mémoire système (71 ms par étape contre 88). Le projet s'appuie sur dma-buf. Il reste expérimental et vise le calcul, pas le jeu."
+        ],
+        "source": {
+          "nom": "Tom's Hardware",
+          "url": "https://tomshardware.com/pc-components/gpus/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-directly-in-one-pc-rtx-3080-and-radeon-rx-6800-xt-train-an-ai-model-20-percent-faster-by-skipping-system-ram-using-vramshare",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://cdn.mos.cms.futurecdn.net/oM9Jj2kw8SvGYqP9PaaMsZ-2560-80.jpg",
+          "credit": "Image : Tom's Hardware",
+          "alt": "Illustration de l'article sur VRAMShare"
+        }
+      },
+      {
+        "id": "tech-linux-75-drbd",
+        "tags": [
+          "Noyau",
+          "Stockage",
+          "Raspberry Pi"
+        ],
+        "titre": "Linux 7.5 se prépare : DRBD ressuscité, trames jumbo sur Raspberry Pi 4",
+        "chapo": "Deux nouveautés en file d'attente qui parlent au homelab.",
+        "texte": [
+          "**DRBD**, qui réplique un disque entre deux machines par le réseau, reçoit une refonte de près de 62 000 lignes ajoutées, avec la compatibilité DRBD 9.x. Le pilote réseau du **Raspberry Pi 4** gagne de son côté les trames jumbo : sur un Compute Module 4, le débit TCP passe de 940 à environ 990 Mb/s avec un MTU de 9000. En attendant, Linux 7.4 stable est attendu dimanche 20 décembre."
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Linux-7.5-DRBD",
+          "date": "14 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.phoronix.net/image.php?id=2026&image=drbd",
+          "credit": "Image : Phoronix",
+          "alt": "Illustration de l'article sur DRBD dans Linux 7.5"
+        }
+      }
+    ],
+    "regle": [
+      {
+        "id": "regle-nis2-vote",
+        "tags": [
+          "NIS 2",
+          "ANSSI",
+          "Parlement"
+        ],
+        "titre": "NIS 2 : le projet de loi « Résilience » dans ses derniers votes",
+        "chapo": "Après l'accord en commission de jeudi, le texte passait lundi à l'Assemblée et doit passer ce mardi au Sénat.",
+        "texte": [
+          "Projet Arcadie annonce un texte adopté lundi par **230 voix contre 58** et le dit définitivement voté. Maire-info place pourtant le vote du Sénat **aujourd'hui** : nous n'avons pas pu confirmer l'issue de cette dernière étape.",
+          "Le nombre d'entités soumises à des obligations passerait d'environ 500 à 18 000. Côté collectivités, les communes de plus de 30 000 habitants seraient « essentielles » ; l'ANSSI pourrait prononcer des astreintes allant jusqu'à 5 000 € par jour, mais les collectivités échapperaient aux amendes."
+        ],
+        "source": {
+          "nom": "Maire-info",
+          "url": "https://www.maire-info.com/cybermalveillance/directive-nis-2-sur-la-cybersa-curita-da-puta-s-et-sa-nateurs-saccordent-sur-une-version-finale-art26-31390",
+          "date": "14 déc. 2026"
+        },
+        "pourquoi": "Pour un futur informaticien en alternance, c'est très concret : des milliers d'entreprises vont devoir documenter et renforcer leur sécurité."
+      },
+      {
+        "id": "regle-meta-livres",
+        "tags": [
+          "Meta",
+          "Droit d'auteur",
+          "IA"
+        ],
+        "titre": "Meta accusée d'avoir acheté, numérisé puis détruit des livres pour ses IA",
+        "chapo": "Politico révèle un « Project Vellum » aux ambitions démesurées.",
+        "texte": [
+          "D'après l'enquête relayée par Next, le plan visait plus de **20 millions de livres** en quelques mois, pour entraîner les modèles Muse Spark. Un budget allant jusqu'à 80 millions de dollars aurait été validé pour le premier million. Meta n'a pas répondu aux questions et invoque le *fair use*, l'usage loyal du droit américain."
+        ],
+        "source": {
+          "nom": "Next",
+          "url": "https://next.ink/brief-article/meta-accusee-davoir-scanne-de-nombreux-livres-pour-entrainer-ses-ia/",
+          "date": "14 déc. 2026"
+        }
+      }
+    ],
+    "bonsplans": [
+      {
+        "id": "bp-bloodshed",
+        "tags": [
+          "Prime",
+          "Luna",
+          "Epic"
+        ],
+        "titre": "Bloodshed à récupérer avec Amazon Prime jusqu'au 7 janvier",
+        "chapo": "Le jeu est proposé via Amazon Luna et reste dans ta bibliothèque.",
+        "texte": [
+          "L'offre se termine le 7 janvier 2027 ; l'heure exacte n'est pas précisée par la source, donc n'attends pas le dernier soir. *Space Marine Master Crafted Edition* s'arrête le même jour, et *Abriss* le 14 janvier. Côté Epic, *Skull and Bones Édition Deluxe* reste gratuit jusqu'à **jeudi 17 décembre à 17 h** (heure de Paris)."
+        ],
+        "source": {
+          "nom": "Steamletter",
+          "url": "https://steamletter.com/free-games/december-2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "jeux"
+  ],
+  "outil": {
+    "nom": "OSV-Scanner",
+    "description": "Scanner de vulnérabilités open source de Google : il lit les fichiers de dépendances d'un projet (`package.json`, `go.mod`, `pom.xml`…) et les compare à la base OSV. Parfait après l'affaire Vite, pour repérer les projets qui traînent une version vulnérable.",
+    "commande": "osv-scanner scan source -r /chemin/vers/tes/projets",
+    "astuce": "Installation : `go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest`, ou un binaire depuis la page des versions. Pour une image Docker : `osv-scanner scan image nom-image:tag`.",
+    "lien": "https://github.com/google/osv-scanner",
+    "github": {
+      "repo": "google/osv-scanner",
+      "etoiles": 11777
+    }
+  },
+  "chiffre": {
+    "valeur": "4 300",
+    "legende": "dépôts internes privés de GitHub copiés lors de l'incident de mai, à partir d'une seule extension VS Code piégée.",
+    "source": {
+      "nom": "Next",
+      "url": "https://next.ink/273864/sept-mois-apres-lincident-github-confirme-que-des-donnees-clients-ont-ete-exfiltrees/"
+    }
+  }
+}
