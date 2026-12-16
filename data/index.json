@@ -1,6 +1,154 @@
 {
- "mis_a_jour": "2026-12-15T08:21:50",
+ "mis_a_jour": "2026-12-16T08:22:47",
  "editions": [
+  {
+   "date": "2026-12-16",
+   "numero": 5,
+   "test": false,
+   "titre_une": "VMware vCenter : une deuxième faille à 9.8 est exploitée, et les correctifs de novembre ne suffisent pas",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-nemesiis-ver",
+      "titre": "NemesIIS, suite : un ver se propage tout seul, les rançongiciels arrivent, Trend Micro touché"
+     },
+     {
+      "id": "cyber-citrix-svm",
+      "titre": "Citrix NetScaler : un probable agent IA exploite la faille SVM et fouille pendant six heures"
+     },
+     {
+      "id": "cyber-hotd0g",
+      "titre": "Hotd0g : une faille iOS non corrigée laisse une app lire les données des autres"
+     },
+     {
+      "id": "cyber-deutz",
+      "titre": "Mise à jour piégée chez le motoriste Deutz : plus de 1 000 machines infectées"
+     },
+     {
+      "id": "cyber-apple-347",
+      "titre": "Apple corrige 347 failles… et réintroduit une fuite d'adresse IP dans iOS 27.3"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-tracebit-jeux",
+      "titre": "Tetris et NetHack comme pièges à agents IA attaquants"
+     },
+     {
+      "id": "ia-skydive",
+      "titre": "Skydive : ChatGPT pilote un Mac à la voix, mais pas avec un compte Pro en Europe"
+     },
+     {
+      "id": "ia-gemini-live",
+      "titre": "Gemini Live devient agent pour les comptes gratuits, l'Europe attendra"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-freefall",
+      "titre": "Freefall : le clone open source de Skydive qui dépasse 10 000 étoiles en un jour"
+     },
+     {
+      "id": "gh-tabc",
+      "titre": "tabc : chaque conteneur Docker tourne dans un onglet de navigateur"
+     },
+     {
+      "id": "gh-rusty-teams",
+      "titre": "Rusty Teams : un client Teams natif qui tourne aussi sous Linux"
+     },
+     {
+      "id": "gh-datacat",
+      "titre": "DataCat : un « Datadog » à héberger soi-même, signé Replit"
+     },
+     {
+      "id": "gh-quantum-safe",
+      "titre": "quantum-safe : un « skill » pour migrer un code vers la cryptographie post-quantique"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-arcade-recomp",
+      "titre": "Time Crisis 4, Cruis'n World et Star Wars Racer Arcade débarquent en portages PC"
+     },
+     {
+      "id": "jeux-ge-proton-11-19",
+      "titre": "GE-Proton 11-19 répare les oublis de la 11-18"
+     },
+     {
+      "id": "jeux-dinort",
+      "titre": "DinoRT : Dino Crisis en path tracing, textures et modèles refaits"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-bex",
+      "titre": "Bex piraté : la plateforme de déploiement auto-hébergée a déversé ses secrets dans des logs publics"
+     },
+     {
+      "id": "sh-alloy-123",
+      "titre": "Grafana Alloy 1.23.0 : plusieurs changements cassants à lire avant de mettre à jour"
+     },
+     {
+      "id": "sh-orchard",
+      "titre": "Orchard : le PaaS auto-hébergé de Hack Club, avec Kubernetes sans y toucher"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-windows-bios",
+      "titre": "Windows abandonne le BIOS hérité : UEFI obligatoire dès les préversions de janvier"
+     },
+     {
+      "id": "tech-svchost-tpm",
+      "titre": "Windows 11 sans TPM : Microsoft confirme un `svchost` qui sature le processeur"
+     },
+     {
+      "id": "tech-linux-510-74",
+      "titre": "Linux 5.10 à 7.4 : 24 % de performances en plus, pour moins d'énergie"
+     },
+     {
+      "id": "tech-debian-14",
+      "titre": "Debian 14 « Forky » fixe ses premières dates de gel"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-nis2-adoptee",
+      "titre": "NIS 2 : la loi Résilience est définitivement adoptée"
+     },
+     {
+      "id": "regle-meta-275",
+      "titre": "Meta : 275 millions d'euros d'amende en France pour abus de position dominante"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-epic-demain",
+      "titre": "Epic : dernier jour plein pour Skull and Bones, un jeu mystère prend le relais demain"
+     },
+     {
+      "id": "bp-sandbox-gratuit",
+      "titre": "s&box, le successeur de Garry's Mod, devient gratuit pour de bon"
+     },
+     {
+      "id": "bp-icarus",
+      "titre": "Icarus à -90 % sur Steam jusqu'à demain"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "zizmor"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "57,5 min — durée médiane pendant laquelle un niveau impossible de NetHack a retenu les agents IA attaquants testés par Tracebit."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-15",
    "numero": 4,

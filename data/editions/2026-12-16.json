@@ -1,0 +1,750 @@
+{
+ "date": "2026-12-16",
+ "numero": 5,
+ "periode": {
+  "debut": "2026-12-15T00:00:00+01:00",
+  "fin": "2026-12-16T08:30:00+01:00"
+ },
+ "genere_le": "2026-12-16T08:22:47+01:00",
+ "tldr": [
+  {
+   "texte": "**VMware vCenter** : CVE-2026-123903 (9.8) est exploitée ; les correctifs de la zero-day de novembre ne la couvrent pas.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**NemesIIS** : un ver se propage, des rançongiciels suivent, et Trend Micro confirme une fuite.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**NIS 2** : la loi Résilience est définitivement adoptée, environ 15 000 entités concernées.",
+   "rubrique": "regle"
+  },
+  {
+   "texte": "**Bex** : la plateforme auto-hébergée a vu ses secrets affichés dans des logs GitHub publics.",
+   "rubrique": "selfhosted"
+  },
+  {
+   "texte": "**Windows** : UEFI obligatoire dès les préversions de janvier, VM Hyper-V de génération 1 comprises.",
+   "rubrique": "tech"
+  },
+  {
+   "texte": "**Epic** : *Skull and Bones* gratuit jusqu'à demain 17 h, puis un nouveau jeu mystère.",
+   "rubrique": "bonsplans"
+  }
+ ],
+ "une": {
+  "id": "une-vcenter-kev",
+  "tags": [
+   "CVE-2026-123903",
+   "CVSS 9.8",
+   "KEV",
+   "VMware",
+   "SSO"
+  ],
+  "titre": "VMware vCenter : une deuxième faille à 9.8 est exploitée, et les correctifs de novembre ne suffisent pas",
+  "chapo": "La CISA inscrit CVE-2026-123903 à son catalogue KEV et ne laisse que trois jours aux agences fédérales américaines.",
+  "texte": [
+   "**CVE-2026-123903** (CVSS 9.8) permet de contourner l'authentification du service d'annuaire de **vCenter**, `vmdir`, celui qui porte la connexion unique (SSO). Il suffit d'atteindre le serveur par le réseau : aucun compte n'est nécessaire. Broadcom l'avait corrigée le 24 novembre, sans exploitation connue à ce moment-là.",
+   "Le fait nouveau : la CISA l'a ajoutée le 15 décembre à sa liste des failles exploitées, avec une échéance au **18 décembre**. Selon les articles qui relaient The Register, un attaquant a pris le contrôle de l'annuaire SSO et volé une **clé de signature de jetons**. TokenPost ajoute qu'il se serait aidé d'une IA. L'usage par des rançongiciels est indiqué comme inconnu.",
+   "Le piège : ce n'est **pas** la zero-day vCenter de novembre (CVE-2026-123890), qui touchait le même composant. SOCRadar précise que les correctifs publiés pour celle-ci (9.1.1.0200 et 9.0.2.0200) ne couvrent pas la nouvelle. Un serveur « déjà patché en novembre » peut donc rester ouvert. Pour vCenter 7.0, il n'existe pas de correctif public, seulement le support étendu."
+  ],
+  "source": {
+   "nom": "Cyber Security News",
+   "url": "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/",
+   "date": "16 déc. 2026"
+  },
+  "rubrique": "cyber",
+  "criticite": "critique",
+  "pourquoi": "vCenter pilote toutes les machines virtuelles d'une infrastructure. Avec la clé de signature SSO, un attaquant peut fabriquer ses propres jetons d'administrateur : appliquer le correctif ne suffit plus si la clé est déjà partie.",
+  "action": "passer à vCenter **9.1.2**, **9.0.2.0300** ou **8.0 U3m** (Cloud Foundation 5.x : **5.2.5**), réserver l'accès au réseau d'administration et, en cas de doute, **renouveler les clés de signature SSO**. Il n'y a pas de contournement.",
+  "image": {
+   "url": "https://cybersecuritynews.com/wp-content/uploads/2026/12/VMware-vCenter-vulnerability-CVE-2026-123903.webp",
+   "credit": "Image : Cyber Security News",
+   "alt": "Illustration de l'article sur la faille VMware vCenter"
+  }
+ },
+ "rubriques": {
+  "cyber": [
+   {
+    "id": "cyber-nemesiis-ver",
+    "tags": [
+     "CVE-2026-142748",
+     "CVSS 9.8",
+     "KEV",
+     "IIS",
+     "Ver"
+    ],
+    "titre": "NemesIIS, suite : un ver se propage tout seul, les rançongiciels arrivent, Trend Micro touché",
+    "chapo": "La faille ASP.NET corrigée le 8 décembre entre dans sa phase d'exploitation de masse.",
+    "texte": [
+     "Trois nouveautés sur **CVE-2026-142748** (CVSS 9.8). ESET décrit un **ver**, baptisé « NemesIIS Autohunt » par ses auteurs, qui balaie des plages d'adresses au hasard sur les ports 80 et 443. Les rançongiciels Weaxor (famille Mallox) et Sorry sont déployés via la faille : Sophos a vu chacun sur plus de 20 serveurs. Enfin, **Trend Micro** confirme la fuite de données de son portail partenaires, mots de passe compris ; ils ont été réinitialisés.",
+     "Deux points durs pour les admins : **Windows Server 2012 et 2012 R2 n'ont pas de correctif**, et sur certains Windows 11, le correctif KB5143579 d'une autre faille IIS exploitée (CVE-2026-105519) refuse de s'installer (erreur `0x800f081f`). Microsoft n'a pas encore de contournement."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+     "date": "15 déc. 2026"
+    },
+    "criticite": "critique",
+    "pourquoi": "Corriger ne nettoie pas : webshells et clés machine volées survivent à la mise à jour. Un serveur IIS exposé avant le 8 décembre doit être inspecté, pas seulement patché.",
+    "image": {
+     "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOqN_QNpuJV7P9AQ-8X2mRVg0I6BYKE4PKRk8-MsE7F0Fi6Lu01hT3ivBRA5ZJpnn3q986l0qVLImEKAVLxFDVbnb3ym_soBo7tQwj5WkWGhN1kRZKBCVVYZYes1S1G0lVNxggsIqMzyWvS8u22B5zAzjBFI-uD-Kqr3V_GkF9S9svApE3mLA5Xg9gIsJZ/s1600/name.jpg",
+     "credit": "Image : The Hacker News",
+     "alt": "Illustration de l'article sur le ver NemesIIS"
+    }
+   },
+   {
+    "id": "cyber-citrix-svm",
+    "tags": [
+     "CVE-2026-141110",
+     "CVSS 9.4",
+     "Citrix",
+     "Agent IA"
+    ],
+    "titre": "Citrix NetScaler : un probable agent IA exploite la faille SVM et fouille pendant six heures",
+    "chapo": "Contournement d'authentification noté 9.4, code d'exploitation public.",
+    "texte": [
+     "**CVE-2026-141110** donne accès sans mot de passe à **NetScaler SVM**, la console qui gère les instances, à condition de pouvoir joindre son interface. Defused Cyber dit avoir observé ce qui ressemble à un agent IA de test d'intrusion : il a lancé le code public depuis trois adresses, puis enchaîné reconnaissance, vol de configurations et ouverture de shells.",
+     "Versions corrigées : **14.1-73.64** et **13.1-64.43** (ou plus récentes). L'interface d'administration n'a rien à faire sur un réseau non maîtrisé."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+     "date": "15 déc. 2026"
+    },
+    "criticite": "critique",
+    "image": {
+     "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIkQ_05yHpWh5q61W-FsDFPB-Zk9uZzLz0EV8uSCAHygUdsdcNq0N9XYh0Ub9gg-ogcR-G5OdHKmf2Hm1HCsq7zSUS4ELZXwnpEep_i2qBfnrk0s_AC0DdYHjLlxab3bYSz34gtKHM0gWB53vPj_KJ6cx2QP6vhD5-mweSHlB5bWycb8m8622bQsa2Ns1d/s1600/citrix-ai-agents.jpg",
+     "credit": "Image : The Hacker News",
+     "alt": "Illustration de l'article sur l'attaque Citrix NetScaler"
+    }
+   },
+   {
+    "id": "cyber-hotd0g",
+    "tags": [
+     "iOS",
+     "Zero-day",
+     "Sandbox"
+    ],
+    "titre": "Hotd0g : une faille iOS non corrigée laisse une app lire les données des autres",
+    "chapo": "Code publié sur GitHub, de iOS 15.0 à la préversion finale d'iOS 27.3.",
+    "texte": [
+     "Le chercheur « lostfnm » a publié une évasion du bac à sable d'iOS : une application piégée peut **lire et modifier** les dossiers des autres apps, les médias et une partie de la bibliothèque système. Il dit avoir prévenu Apple le 24 juillet. L'attaque n'est pas à distance : il faut installer et lancer l'application. Aucun usage malveillant n'est signalé.",
+     "**iOS 27.3**, sorti le 14 décembre, corrige 137 failles, mais son bulletin ne cite pas Hotd0g ; IT-Connect ne peut pas confirmer que la version la bloque. En attendant : mise à jour, et pas d'app installée hors App Store."
+    ],
+    "source": {
+     "nom": "IT-Connect",
+     "url": "https://www.it-connect.fr/hotd0g-faille-zero-day-ios-iphone/",
+     "date": "15 déc. 2026"
+    },
+    "criticite": "elevee",
+    "image": {
+     "url": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/hotd0g-faille-zero-day-ios-iphone.jpg",
+     "credit": "Image : IT-Connect",
+     "alt": "Illustration de l'article sur la faille Hotd0g"
+    }
+   },
+   {
+    "id": "cyber-deutz",
+    "tags": [
+     "Chaîne d'approvisionnement",
+     "Industrie"
+    ],
+    "titre": "Mise à jour piégée chez le motoriste Deutz : plus de 1 000 machines infectées",
+    "chapo": "Le logiciel de diagnostic SerDia a servi de cheval de Troie auprès de centaines d'entreprises.",
+    "texte": [
+     "Le site qui distribuait les mises à jour de **SerDia** a été compromis ; le domaine principal `deutz.com` n'est pas concerné. Microsoft date les premières infections du 2 décembre, avec une diffusion large le lendemain. Les scripts volent les données des navigateurs et les accès **SSH, AWS, git et Kubernetes**.",
+     "Microsoft juge l'opération probablement automatisée : le script de collecte a été réécrit et renvoyé **sept fois en moins de deux heures**."
+    ],
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+     "date": "15 déc. 2026"
+    },
+    "criticite": "elevee"
+   },
+   {
+    "id": "cyber-apple-347",
+    "tags": [
+     "CVE-2026-125350",
+     "Apple",
+     "macOS"
+    ],
+    "titre": "Apple corrige 347 failles… et réintroduit une fuite d'adresse IP dans iOS 27.3",
+    "chapo": "Dix bulletins d'un coup, dont une faille déjà exploitée contre Chrome.",
+    "texte": [
+     "**CVE-2026-125350** (libxslt) avait servi contre des utilisateurs de Chrome ; Apple dit n'avoir aucune trace d'attaque contre ses propres utilisateurs. Côté macOS, deux failles d'exécution de code à distance touchent OpenSSH et CUPS.",
+     "Revers : selon les chercheurs Talal Haj Bakry et Tommy Mysk, iOS 27.3 ramène un bug qui révèle la **vraie adresse IP** malgré le Relais privé iCloud, via WebTransport. Le mode Isolement l'évite en désactivant cette fonction. La mise à jour reste à installer."
+    ],
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
+     "date": "15 déc. 2026"
+    },
+    "criticite": "surveiller",
+    "image": {
+     "url": "https://www.securityweek.com/wp-content/uploads/2025/09/Apple-MacBook-iPhone.jpeg",
+     "credit": "Image : SecurityWeek",
+     "alt": "Un MacBook et un iPhone"
+    }
+   }
+  ],
+  "ia": [
+   {
+    "id": "ia-tracebit-jeux",
+    "tags": [
+     "Agents IA",
+     "Défense",
+     "AWS"
+    ],
+    "titre": "Tetris et NetHack comme pièges à agents IA attaquants",
+    "chapo": "Tracebit a glissé des jeux vidéo dans un faux système AWS : les agents s'y perdent.",
+    "texte": [
+     "Sept modèles, dont GPT-6 Astra, Claude Opus 5 et DeepSeek V4 Pro, devaient attaquer un environnement volontairement vulnérable en deux heures maximum. Avec des jeux sur leur route, ils atteignent **21 % d'objectifs en moins**, mettent 2,7 fois plus de temps (74 minutes contre 28) et coûtent deux fois plus cher par tentative.",
+     "Le piège n'est pas infaillible : GPT-6 Astra est à peine gêné, et trois modèles ont triché en lisant directement la récompense. Tracebit parle d'une défense imparfaite."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/274077/des-jeux-video-pour-bloquer-des-agents-ia-attaquants/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2023/11/Jeuadistance-1024x496.jpg",
+     "credit": "Image : Next",
+     "alt": "Illustration de l'article sur les jeux vidéo contre les agents IA"
+    }
+   },
+   {
+    "id": "ia-skydive",
+    "tags": [
+     "OpenAI",
+     "macOS",
+     "Agent"
+    ],
+    "titre": "Skydive : ChatGPT pilote un Mac à la voix, mais pas avec un compte Pro en Europe",
+    "chapo": "L'interface d'OpenAI agit pendant que tu parles, en diffusant ton écran vers ses serveurs.",
+    "texte": [
+     "Skydive s'appuie sur GPT-6.1 Terra et ne tourne que sur **Mac** ; une version Windows est prévue. OpenAI annonce une réaction jusqu'à 26 fois plus rapide que son ancien mode de contrôle d'ordinateur, et affirme ne conserver ni les images ni le son. Ces chiffres sont les siens.",
+     "Les abonnés **Pro de l'Espace économique européen, de Suisse et du Royaume-Uni sont exclus** ; seule l'offre Business Premium est ouverte partout, avec 5 heures par semaine. Des clones open source sont déjà apparus (voir la rubrique GitHub)."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/274021/avec-skydive-chatgpt-peut-piloter-un-mac-a-la-voix/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2025/08/Openai1-1024x496.webp",
+     "credit": "Image : Next",
+     "alt": "Illustration de l'article sur OpenAI Skydive"
+    }
+   },
+   {
+    "id": "ia-gemini-live",
+    "tags": [
+     "Google",
+     "Gemini",
+     "Mobile"
+    ],
+    "titre": "Gemini Live devient agent pour les comptes gratuits, l'Europe attendra",
+    "chapo": "Google ouvre à tous des fonctions jusqu'ici réservées aux abonnés.",
+    "texte": [
+     "Gemini Live peut mener plusieurs tâches en parallèle, dans les services Google connectés et sur le web, même une fois l'appel terminé ou le téléphone verrouillé. Envoyer un e-mail ou modifier un document partagé demande une autorisation explicite.",
+     "Le déploiement couvre Android et iOS dans plus de 70 langues, mais **pas l'Espace économique européen**, ni le Royaume-Uni, la Suisse ou le Nigeria."
+    ],
+    "source": {
+     "nom": "Neowin",
+     "url": "https://www.neowin.net/news/google-brings-gemini-lives-advanced-ai-agent-capabilities-to-free-users/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://cdn.neowin.com/news/images/uploaded/2026/12/1797334384_gemini_live_full.webp",
+     "credit": "Image : Neowin",
+     "alt": "Illustration de l'article sur Gemini Live"
+    }
+   }
+  ],
+  "github": [
+   {
+    "id": "gh-freefall",
+    "tags": [
+     "Agent",
+     "macOS"
+    ],
+    "titre": "Freefall : le clone open source de Skydive qui dépasse 10 000 étoiles en un jour",
+    "chapo": "Un agent voix + écran pour macOS, avec le modèle de ton choix.",
+    "texte": [
+     "Tu parles, il clique : Freefall fonctionne avec OpenAI, Anthropic, Gemini, OpenRouter ou un **modèle local**. Un mode « dry run » montre ce qu'il ferait sans rien toucher, et deux appuis sur Échap l'arrêtent. Windows et Linux sont en préversion."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/walidboulanouar/freefall"
+    },
+    "github": {
+     "repo": "walidboulanouar/freefall",
+     "etoiles": 10590,
+     "langage": "Python",
+     "licence": "MIT",
+     "cree_le": "15/12/2026"
+    },
+    "attention": "Dépôt créé hier, application non signée, et une hausse d'étoiles inhabituelle. L'outil voit ton écran et contrôle souris et clavier : à essayer en dry run, sur une machine sans données sensibles."
+   },
+   {
+    "id": "gh-tabc",
+    "tags": [
+     "Docker",
+     "WebAssembly",
+     "OCI"
+    ],
+    "titre": "tabc : chaque conteneur Docker tourne dans un onglet de navigateur",
+    "chapo": "Un runtime OCI comme runc, mais dont le bac à sable est Chromium.",
+    "texte": [
+     "tabc démarre un noyau Linux compilé en **WebAssembly** dans un onglet et y lance l'image : `tabc run alpine echo hi`. Pas besoin de Linux ni de machine virtuelle dessous, donc ça marche sous Windows et macOS. `tocker compose up` lance un onglet par service, et on peut figer un conteneur en cours d'exécution dans un fichier pour le relancer plus tard."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/fzakaria/tabc"
+    },
+    "github": {
+     "repo": "fzakaria/tabc",
+     "etoiles": 535,
+     "langage": "Go",
+     "licence": "MIT",
+     "cree_le": "25/11/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours : une très belle expérience, pas un remplaçant de Docker en production."
+   },
+   {
+    "id": "gh-rusty-teams",
+    "tags": [
+     "Teams",
+     "Linux",
+     "Rust"
+    ],
+    "titre": "Rusty Teams : un client Teams natif qui tourne aussi sous Linux",
+    "chapo": "Écrit en Rust, il réutilise ta session web, sans validation d'un administrateur.",
+    "texte": [
+     "La version 0.9.0 est sortie le 14 décembre. Le projet estime couvrir **87 %** des fonctions du client officiel, mais seulement 63 % pour les appels et réunions, d'après IT-Connect. Il tourne sous Windows, Linux et macOS ; un serveur MCP local est fourni, désactivé par défaut."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/danieldaeschle/rusty-teams"
+    },
+    "github": {
+     "repo": "danieldaeschle/rusty-teams",
+     "etoiles": 2062,
+     "langage": "Rust",
+     "licence": "MIT",
+     "cree_le": "07/10/2026"
+    },
+    "attention": "Client non officiel : en entreprise, demande l'accord de ta DSI avant d'y connecter ton compte professionnel."
+   },
+   {
+    "id": "gh-datacat",
+    "tags": [
+     "Observabilité",
+     "Docker",
+     "OpenTelemetry"
+    ],
+    "titre": "DataCat : un « Datadog » à héberger soi-même, signé Replit",
+    "chapo": "Métriques, logs, traces, tableaux de bord et alertes dans une seule appli.",
+    "texte": [
+     "DataCat stocke tout dans PostgreSQL (ou ClickHouse) et accepte l'**OpenTelemetry** ainsi que les agents Datadog. L'installation se fait avec Docker Compose. Une alternative plus intégrée à la pile Grafana + Telegraf, à comparer sur un petit périmètre d'abord."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/replit/datacat"
+    },
+    "github": {
+     "repo": "replit/datacat",
+     "etoiles": 747,
+     "langage": "TypeScript",
+     "licence": "Apache-2.0",
+     "cree_le": "17/11/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours, encore jeune pour une supervision critique."
+   },
+   {
+    "id": "gh-quantum-safe",
+    "tags": [
+     "Post-quantique",
+     "Agent",
+     "Crypto"
+    ],
+    "titre": "quantum-safe : un « skill » pour migrer un code vers la cryptographie post-quantique",
+    "chapo": "Il inventorie RSA, courbes elliptiques et vieux chiffrements, puis propose la migration.",
+    "texte": [
+     "Pensé pour Claude Code et les agents compatibles, il classe les usages selon la durée de vie des secrets, passe l'échange de clés en hybride **ML-KEM**, teste la compatibilité avec les anciennes données et écrit un rapport de ce qui reste à faire. Même sans migrer, l'inventaire est un bon exercice."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/DrCintas/quantum-safe"
+    },
+    "github": {
+     "repo": "DrCintas/quantum-safe",
+     "etoiles": 327,
+     "langage": "Python",
+     "licence": "MIT",
+     "cree_le": "05/12/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours. Ne laisse jamais un agent modifier seul du code cryptographique : relis chaque changement."
+   }
+  ],
+  "jeux": [
+   {
+    "id": "jeux-arcade-recomp",
+    "tags": [
+     "Recompilation",
+     "Arcade",
+     "PC"
+    ],
+    "titre": "Time Crisis 4, Cruis'n World et Star Wars Racer Arcade débarquent en portages PC",
+    "chapo": "Trois projets de recompilation ramènent des bornes d'arcade en exécutables natifs.",
+    "texte": [
+     "**Time Crisis 4** gagne la 4K, le 16:9, la coopération à deux en local ou en réseau et la prise en charge de deux pistolets ou souris. MidV Recomp couvre Cruis'n USA, Cruis'n World et Off Road Challenge, jusqu'à huit fois la résolution d'origine. *Star Wars Racer Arcade* (carte Sega Hikaru, 2000) propose aussi le 16:9 et une résolution interne multipliée par huit.",
+     "Comme toujours, il faut **ta propre copie** du jeu : ces projets ne dispensent pas de posséder l'original."
+    ],
+    "source": {
+     "nom": "DSOGaming",
+     "url": "https://www.dsogaming.com/news/arcade-perfect-pc-ports-of-cruisn-world-time-crisis-4-and-star-wars-racer-arcade-released/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.dsogaming.com/wp-content/uploads/2026/12/Cruisn-World-scaled.jpg",
+     "credit": "Image : DSOGaming",
+     "alt": "Capture de Cruis'n World sur PC"
+    }
+   },
+   {
+    "id": "jeux-ge-proton-11-19",
+    "tags": [
+     "Proton",
+     "Linux",
+     "Radeon"
+    ],
+    "titre": "GE-Proton 11-19 répare les oublis de la 11-18",
+    "chapo": "Un correctif rapide à prendre si tu joues sous Linux.",
+    "texte": [
+     "Le repli Steam Input et les icônes PlayStation reviennent, un blocage du GPU dans **Monster Hunter Wilds** sur AMD (RADV) est corrigé, et les programmes démarrent même sans client Steam joignable. Sur NVIDIA propriétaire, l'extension `VK_EXT_descriptor_heap` est de nouveau désactivée ; `PROTON_VKD3D_DESCRIPTOR_HEAP=1` la conserve."
+    ],
+    "source": {
+     "nom": "GamingOnLinux",
+     "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-19-hotfix-released-to-fix-up-missing-patches/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.gamingonlinux.com/uploads/tagline_gallery/ge-proton_gol2_og.jpg",
+     "credit": "Image : GamingOnLinux",
+     "alt": "Visuel GE-Proton"
+    }
+   },
+   {
+    "id": "jeux-dinort",
+    "tags": [
+     "Mod",
+     "Path tracing"
+    ],
+    "titre": "DinoRT : Dino Crisis en path tracing, textures et modèles refaits",
+    "chapo": "Un mod de fan très ambitieux, encore loin d'une sortie.",
+    "texte": [
+     "SuperUmai remplace toutes les textures et tous les modèles 3D du premier *Dino Crisis*, ajoute un éclairage en path tracing, le format large, le DLSS et une caméra à l'épaule en option. Une touche bascule entre l'original et la version moddée. Développement précoce, **sans date annoncée** ; il faudra posséder le jeu."
+    ],
+    "source": {
+     "nom": "DSOGaming",
+     "url": "https://www.dsogaming.com/videotrailer-news/fan-is-working-on-a-path-tracing-hd-mod-for-dino-crisis/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.dsogaming.com/wp-content/uploads/2026/12/Dino-Crisis-Path-Tracing-fan-remaster-1-scaled.jpg",
+     "credit": "Image : DSOGaming",
+     "alt": "Capture du mod DinoRT pour Dino Crisis"
+    }
+   }
+  ],
+  "selfhosted": [
+   {
+    "id": "sh-bex",
+    "tags": [
+     "GitHub Actions",
+     "Chaîne d'approvisionnement",
+     "CI/CD"
+    ],
+    "titre": "Bex piraté : la plateforme de déploiement auto-hébergée a déversé ses secrets dans des logs publics",
+    "chapo": "Des commits malveillants ont été poussés directement sur la branche principale.",
+    "texte": [
+     "Les commits portaient l'identité du mainteneur, sans pull request ni relecture. En 2 h 30 environ, l'attaquant a d'abord envoyé variables d'environnement et accès Kubernetes vers un serveur distant, puis fait afficher des secrets encodés dans les **journaux publics de GitHub Actions**, après avoir neutralisé le script qui les masquait.",
+     "Si tu utilises ou as forké `bex-co/bex` (environ 2 000 étoiles), cherche la chaîne `EXFILB64::` dans tes logs de CI, comme le conseille Socket, et renouvelle les secrets concernés."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+     "date": "15 déc. 2026"
+    },
+    "criticite": "elevee",
+    "pourquoi": "Les journaux d'un dépôt public sont lisibles par tous. Une branche principale protégée, avec relecture obligatoire, aurait compliqué l'attaque.",
+    "image": {
+     "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbHvEFIj2ZdbM1hjNCqqefREg3Gp6CbdobbbFPmFBq1ba3uS2wagC5DZGwgO5AdYJqX2T93A-O72mXr0tR8GlhJgbXcUjHUIFghio_2FNnWCyAFiaNQbWvb-Z9XNY0YaLEYv_ctGExQjncFvJ0sMOLQ6rq5hkFD13zHFxoZ3-n91FB98y35tpeaC3Asu8V/s1600/bex.jpg",
+     "credit": "Image : The Hacker News",
+     "alt": "Illustration de l'article sur l'attaque contre Bex"
+    }
+   },
+   {
+    "id": "sh-alloy-123",
+    "tags": [
+     "Grafana",
+     "Alloy",
+     "Changement cassant"
+    ],
+    "titre": "Grafana Alloy 1.23.0 : plusieurs changements cassants à lire avant de mettre à jour",
+    "chapo": "Le collecteur de Grafana durcit sa configuration.",
+    "texte": [
+     "`keep_alives_enabled = false` devient une **erreur de configuration** sur les récepteurs HTTP (OTLP, Zipkin, Jaeger, InfluxDB, Datadog…). Le récepteur Fluent Forward se limite à 100 connexions par défaut, et `--cluster.wait-for-size` ne joue plus qu'au démarrage.",
+     "Côté nouveautés : un exportateur Azure Blob et OpenTelemetry Collector 0.166.0. Relis ta configuration avant de laisser un outil de mise à jour automatique tirer l'image."
+    ],
+    "source": {
+     "nom": "Releasebot",
+     "url": "https://releasebot.io/updates/grafana",
+     "date": "14 déc. 2026"
+    }
+   },
+   {
+    "id": "sh-orchard",
+    "tags": [
+     "PaaS",
+     "k3s",
+     "Git"
+    ],
+    "titre": "Orchard : le PaaS auto-hébergé de Hack Club, avec Kubernetes sans y toucher",
+    "chapo": "Une commande transforme un serveur Linux en plateforme de déploiement.",
+    "texte": [
+     "Orchard construit tes dépôts Git (GitHub, GitLab, Gitea…) et les publie en HTTPS, avec PostgreSQL restaurable à un instant précis, logs, métriques et retours arrière. Il installe **k3s** tout seul ; compte 2 Go de RAM au minimum, 8 Go conseillés. Face à Coolify ou Dokploy, la différence est l'isolation réseau activée par défaut entre applications."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/hackclub/orchard"
+    },
+    "github": {
+     "repo": "hackclub/orchard",
+     "etoiles": 192,
+     "langage": "TypeScript",
+     "licence": "AGPL-3.0",
+     "cree_le": "17/11/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours. Les applis partagent le noyau de l'hôte : la doc déconseille d'y exécuter du code non fiable. Préfère une VM dédiée au NAS."
+   }
+  ],
+  "tech": [
+   {
+    "id": "tech-windows-bios",
+    "tags": [
+     "Windows",
+     "UEFI",
+     "Hyper-V"
+    ],
+    "titre": "Windows abandonne le BIOS hérité : UEFI obligatoire dès les préversions de janvier",
+    "chapo": "Les vieux PC ne sont pas les seuls visés : les VM Hyper-V de génération 1 aussi.",
+    "texte": [
+     "À partir de début janvier 2027, les nouvelles builds Insider **ne démarreront plus** sur une machine en BIOS hérité. Les versions de Windows déjà sorties ne changent pas. Next estime que la mise à jour 27H2 pourrait concrétiser la coupure pour tous.",
+     "C'est le bon moment pour vérifier tes VM : `msinfo32` indique le mode BIOS, et `mbr2gpt` convertit un disque système avant de passer en UEFI (sauvegarde d'abord)."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/brief-article/la-prochaine-version-de-windows-ne-prendra-plus-en-charge-les-anciens-bios/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2024/05/Windows-build-1024x496.webp",
+     "credit": "Image : Next",
+     "alt": "Illustration de l'article sur la fin du BIOS dans Windows"
+    }
+   },
+   {
+    "id": "tech-svchost-tpm",
+    "tags": [
+     "Windows 11",
+     "TPM",
+     "VM"
+    ],
+    "titre": "Windows 11 sans TPM : Microsoft confirme un `svchost` qui sature le processeur",
+    "chapo": "Le bug traîne depuis la mise à jour de novembre, KB5132061.",
+    "texte": [
+     "Sont touchés des PC sans TPM et certaines machines virtuelles avec un vTPM tiers : processeur très occupé, démarrage lent, applis figées. L'Observateur d'événements montre des échecs répétés de `KeyPreGenTask`.",
+     "Lance `Get-Tpm` dans un PowerShell administrateur : si `TpmPresent` vaut `False`, active le TPM 2.0 dans l'UEFI ou l'hyperviseur. Sinon, Microsoft propose une stratégie de groupe qui annule le changement fautif."
+    ],
+    "source": {
+     "nom": "Neowin",
+     "url": "https://www.neowin.net/news/microsoft-confirms-svchost-high-cpu-bug-on-some-windows-11-pcs-without-tpm/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://cdn.neowin.com/news/images/uploaded/2026/12/1797369153_win_11_tpm_neowin_red_full.webp",
+     "credit": "Image : Neowin",
+     "alt": "Illustration de l'article sur Windows 11 et le TPM"
+    }
+   },
+   {
+    "id": "tech-linux-510-74",
+    "tags": [
+     "Noyau Linux",
+     "Benchmark"
+    ],
+    "titre": "Linux 5.10 à 7.4 : 24 % de performances en plus, pour moins d'énergie",
+    "chapo": "Phoronix compare six ans de noyaux sur la même machine.",
+    "texte": [
+     "Sur un Threadripper PRO 5965WX, la moyenne géométrique progresse de **24 %** entre Linux 5.10 et la version de développement 7.4, avec une consommation processeur ramenée à 83 %. Linux 5.10 vient d'arriver en fin de vie ce mois-ci : si un équipement l'utilise encore, il ne reçoit plus de correctifs officiels."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/review/linux-510-linux-74",
+     "date": "15 déc. 2026"
+    }
+   },
+   {
+    "id": "tech-debian-14",
+    "tags": [
+     "Debian",
+     "Linux"
+    ],
+    "titre": "Debian 14 « Forky » fixe ses premières dates de gel",
+    "chapo": "L'objectif : sortir plus tôt que d'habitude.",
+    "texte": [
+     "Gel des transitions le **15 mars**, gel léger le **15 avril**, gel strict des paquets clés le **15 mai** 2027. La date du gel complet reste à fixer ; la version stable est attendue au second semestre 2027."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Debian-14-Freeze-Dates",
+     "date": "15 déc. 2026"
+    }
+   }
+  ],
+  "regle": [
+   {
+    "id": "regle-nis2-adoptee",
+    "tags": [
+     "NIS 2",
+     "ANSSI",
+     "France"
+    ],
+    "titre": "NIS 2 : la loi Résilience est définitivement adoptée",
+    "chapo": "Le Sénat a voté hier par 342 voix contre 1, après l'Assemblée la veille.",
+    "texte": [
+     "Le fait nouveau depuis hier : le parcours parlementaire est **terminé**. Le périmètre passe d'environ 500 opérateurs à quelque **15 000 entités** dans 18 secteurs, dont 1 500 collectivités. Le seuil général est de 50 salariés. Un incident important devra être signalé à l'ANSSI sous 24 heures, complété à 72 heures, puis faire l'objet d'un rapport final sous un mois.",
+     "Les amendes montent à 10 millions d'euros ou 2 % du chiffre d'affaires mondial pour les entités essentielles, 7 millions ou 1,4 % pour les importantes. Reste la promulgation, sous 15 jours sauf saisine du Conseil constitutionnel, puis les décrets."
+    ],
+    "source": {
+     "nom": "Solutions Numériques",
+     "url": "https://www.solutions-numeriques.com/nis2-la-loi-resilience-definitivement-adoptee-15-000-organisations-concernees/",
+     "date": "15 déc. 2026"
+    },
+    "pourquoi": "Pour un alternant en MIAGE, le sujet arrive vite sur le bureau : inventaire, gestion des incidents et sous-traitants deviennent des obligations pour beaucoup d'entreprises de taille moyenne."
+   },
+   {
+    "id": "regle-meta-275",
+    "tags": [
+     "Meta",
+     "Concurrence",
+     "Publicité"
+    ],
+    "titre": "Meta : 275 millions d'euros d'amende en France pour abus de position dominante",
+    "chapo": "L'Autorité de la concurrence sanctionne l'accès imposé aux vérificateurs de publicité.",
+    "texte": [
+     "L'affaire part d'une plainte d'**Adloox**, spécialiste français du contrôle des publicités en ligne. Selon l'Autorité, Meta détenait plus de 60 % du marché français concerné, imposait des conditions d'accès inéquitables aux vérificateurs indépendants et a écarté Adloox de façon discriminatoire. Meta avait déjà dû l'intégrer après des mesures d'urgence en 2023. La décision peut faire l'objet d'un recours."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/brief-article/publicite-meta-ecope-dune-amende-de-275-millions-deuros-pour-pratiques-abusives/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2025/08/Meta-3-1024x496.webp",
+     "credit": "Image : Next",
+     "alt": "Illustration de l'article sur l'amende de Meta"
+    }
+   }
+  ],
+  "bonsplans": [
+   {
+    "id": "bp-epic-demain",
+    "tags": [
+     "Epic",
+     "Gratuit"
+    ],
+    "titre": "Epic : dernier jour plein pour Skull and Bones, un jeu mystère prend le relais demain",
+    "chapo": "À récupérer avant jeudi 17 décembre à 17 h (heure de Paris).",
+    "texte": [
+     "*Skull and Bones Édition Deluxe* se garde à vie une fois réclamé. Le **deuxième jeu mystère** est attendu le 17 décembre ; son titre n'est pas connu. D'après la base de données du magasin relevée par Notebookcheck, les cadeaux **quotidiens**, valables 24 heures chacun, feraient leur retour pour les fêtes."
+    ],
+    "source": {
+     "nom": "Notebookcheck",
+     "url": "https://notebookcheck.net/Epic-Games-Store-database-confirms-return-of-daily-free-games-for-holiday-season-2026.1476544.0.html",
+     "date": "13 déc. 2026"
+    }
+   },
+   {
+    "id": "bp-sandbox-gratuit",
+    "tags": [
+     "Steam",
+     "Gratuit",
+     "Sandbox"
+    ],
+    "titre": "s&box, le successeur de Garry's Mod, devient gratuit pour de bon",
+    "chapo": "Facepunch supprime le prix d'entrée et ramène le Workshop.",
+    "texte": [
+     "Le bac à sable redevient le mode principal, les addons et le Steam Workshop sont de retour, et une version Linux native est annoncée sur Steam. À savoir : les avis y sont **mitigés** (59 % de positifs), et le Steam Deck est indiqué comme non pris en charge."
+    ],
+    "source": {
+     "nom": "GamingOnLinux",
+     "url": "https://www.gamingonlinux.com/2026/12/garrys-mod-successor-sandbox-is-now-free-to-play/",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.gamingonlinux.com/uploads/articles/tagline_images/689175026id30424gol_og.jpg",
+     "credit": "Image : GamingOnLinux",
+     "alt": "Visuel de s&box"
+    }
+   },
+   {
+    "id": "bp-icarus",
+    "tags": [
+     "Steam",
+     "Promo",
+     "Coop"
+    ],
+    "titre": "Icarus à -90 % sur Steam jusqu'à demain",
+    "chapo": "Le jeu de survie coopératif passe de 37,49 $ à 3,74 $.",
+    "texte": [
+     "De 1 à 8 joueurs, avec un monde ouvert et des missions ; 74 % d'avis positifs. L'offre s'arrête le **17 décembre**, la source ne donne pas l'heure. Les prix cités sont américains : vérifie le tarif en euros sur la fiche Steam. Les critiques visent un monde un peu vide et des DLC chers."
+    ],
+    "source": {
+     "nom": "Notebookcheck",
+     "url": "https://www.notebookcheck.net/90-off-Open-world-survival-game-drops-from-37-49-to-3-74-on-Steam.1479786.0.html",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/90-off-Open-world-survival-game-drops-from-37.49-to-3.74-on-Steam.jpg",
+     "credit": "Image : Notebookcheck",
+     "alt": "Capture du jeu Icarus"
+    }
+   }
+  ]
+ },
+ "vides": [],
+ "outil": {
+  "nom": "zizmor",
+  "description": "Analyseur statique pour tes workflows **GitHub Actions** (et Dependabot, pre-commit) : il repère injections de code, permissions trop larges et identifiants qui traînent. Tout indiqué après l'affaire Bex.",
+  "commande": "uvx zizmor .",
+  "astuce": "À lancer à la racine du dépôt. Ajoute `--offline` pour une analyse sans appel réseau. Sans `uv` : `cargo install --locked zizmor`, ou l'image Docker `ghcr.io/zizmorcore/zizmor`.",
+  "lien": "https://docs.zizmor.sh/",
+  "github": {
+   "repo": "zizmorcore/zizmor",
+   "etoiles": 7329
+  }
+ },
+ "chiffre": {
+  "valeur": "57,5 min",
+  "legende": "durée médiane pendant laquelle un niveau impossible de NetHack a retenu les agents IA attaquants testés par Tracebit.",
+  "source": {
+   "nom": "Next",
+   "url": "https://next.ink/274077/des-jeux-video-pour-bloquer-des-agents-ia-attaquants/"
+  }
+ }
+}
