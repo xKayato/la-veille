@@ -1,6 +1,166 @@
 {
- "mis_a_jour": "2026-12-16T08:22:47",
+ "mis_a_jour": "2026-12-17T08:18:50",
  "editions": [
+  {
+   "date": "2026-12-17",
+   "numero": 6,
+   "test": false,
+   "titre_une": "Cisco ASA et FTD : une faille notée 10 sur 10 est exploitée, et la CISA ajoute 22 failles d'un coup",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-dirty-wrap",
+      "titre": "Dirty Wrap : un exploit public donne root sous Linux, et peut sortir d'un conteneur Docker"
+     },
+     {
+      "id": "cyber-oracle24shell",
+      "titre": "Oracle24Shell : 24 ans dans le code d'Oracle Database, et une prise de contrôle sans mot de passe"
+     },
+     {
+      "id": "cyber-fortiweb",
+      "titre": "FortiWeb : attaqué en moins de deux heures, et le correctif ne chasse pas l'intrus"
+     },
+     {
+      "id": "cyber-cdiscount",
+      "titre": "Cdiscount : des mots de passe ont pu être captés pendant leur saisie"
+     },
+     {
+      "id": "cyber-linxo-floa",
+      "titre": "Linxo et Floa : deux fuites de données bancaires, une intrusion et une extraction en interne"
+     },
+     {
+      "id": "cyber-scalingo",
+      "titre": "Scalingo : l'hébergeur français confirme une intrusion, clés d'API comprises"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-gemini-titanium",
+      "titre": "Gemini Titanium : Google réserve son modèle cyber à des partenaires triés"
+     },
+     {
+      "id": "ia-code-iphone",
+      "titre": "GPT-6.3 Astra devine un code d'iPhone à partir d'une vidéo filmée de dos"
+     },
+     {
+      "id": "ia-memoire-oubli",
+      "titre": "« C'est oublié » : ChatGPT et Claude réutilisent souvent ce qu'on leur a demandé d'effacer"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-keytremor",
+      "titre": "keytremor : lire ce que tu tapes sur un MacBook grâce à ses capteurs de mouvement"
+     },
+     {
+      "id": "gh-brainfuck-inside",
+      "titre": "brainfuck-inside : une instruction Brainfuck ajoutée dans un vrai processeur x86"
+     },
+     {
+      "id": "gh-holoburn",
+      "titre": "HoloBurn : graver un hologramme sur un DVD-R avec un graveur ordinaire"
+     },
+     {
+      "id": "gh-humanoit",
+      "titre": "Humanoit : sculpter, coiffer et habiller un personnage 3D dans le navigateur"
+     },
+     {
+      "id": "gh-freshbos",
+      "titre": "Freshbos : facturation et compta d'indépendant, sans abonnement"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-arcanum",
+      "titre": "Arcanum Renaissance : le RPG culte de 2001 remis au goût du jour"
+     },
+     {
+      "id": "jeux-faugus-gog",
+      "titre": "Faugus Launcher 2.6.5 : GOG entièrement géré sous Linux, sans Galaxy"
+     },
+     {
+      "id": "jeux-reflex2warp",
+      "titre": "Reflex2Warp : la réduction de latence Reflex 2 dans les jeux DX12 avec DLSS"
+     },
+     {
+      "id": "jeux-runescape-linux",
+      "titre": "RuneScape a son lanceur Linux officiel, en bêta"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-redis",
+      "titre": "Redis : deux comptes GitHub détournés, la clé qui signe les paquets Linux était visée"
+     },
+     {
+      "id": "sh-gitlab-exiftool",
+      "titre": "GitLab : une image piégée peut exécuter du code, mets à jour ton instance"
+     },
+     {
+      "id": "sh-virtualbox",
+      "titre": "VirtualBox 7.2.24 corrige des failles, mais le projet semble à l'arrêt"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-adrenalin-26121",
+      "titre": "Pilote AMD Adrenalin 26.12.1 : Dawn of War 4 et dix corrections"
+     },
+     {
+      "id": "tech-linux-chargement",
+      "titre": "Linux : des programmes qui se chargent de 2,7 à 11 fois plus vite"
+     },
+     {
+      "id": "tech-linux-74-75",
+      "titre": "Linux 7.4 attendu ce week-end, Linux 7.5 prépare les Radeon RDNA 5"
+     },
+     {
+      "id": "tech-ea-savvy",
+      "titre": "Electronic Arts va fusionner avec l'empire jeu vidéo du fonds saoudien"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-proton-vpn",
+      "titre": "Blocage anti-piratage : Proton VPN dénonce une décision espagnole, la France s'y prépare"
+     },
+     {
+      "id": "regle-etats-ia",
+      "titre": "Quatre États américains veulent faire stopper les IA les plus avancées"
+     },
+     {
+      "id": "regle-dsa-signaleurs",
+      "titre": "DSA : Bruxelles précise le rôle des signaleurs de confiance"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-epic-mystere",
+      "titre": "Epic : Skull and Bones part à 17 h, un jeu mystère arrive pour 24 heures seulement"
+     },
+     {
+      "id": "bp-steam-hiver",
+      "titre": "Soldes d'hiver Steam : coup d'envoi ce soir à 19 h"
+     },
+     {
+      "id": "bp-ark-fin",
+      "titre": "ARK: Survival Ascended : dernières heures d'essai gratuit"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "kernel-hardening-checker"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "24 ans — l'âge de la faille Oracle24Shell, présente dans Oracle Database depuis la version 9.2.0.1 de 2002 et corrigée cette semaine."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-16",
    "numero": 5,

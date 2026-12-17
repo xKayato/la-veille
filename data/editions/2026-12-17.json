@@ -1,0 +1,809 @@
+{
+ "date": "2026-12-17",
+ "numero": 6,
+ "periode": {
+  "debut": "2026-12-16T00:00:00+01:00",
+  "fin": "2026-12-17T08:30:00+01:00"
+ },
+ "genere_le": "2026-12-17T08:18:49+01:00",
+ "tldr": [
+  {
+   "texte": "**Cisco ASA/FTD** : faille VPN à 10.0 exploitée, correctif dispo depuis septembre ; la CISA ajoute 22 failles au KEV.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**Dirty Wrap** : exploit root public sous Linux, évasion Docker possible. Mets à jour le noyau de l'hôte.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**Cdiscount et Linxo** : mots de passe captés chez l'un, IBAN et soldes de 400 000 clients exposés chez l'autre.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**Redis** : la clé de signature des paquets Linux était visée ; épingle ton image Docker en attendant.",
+   "rubrique": "selfhosted"
+  },
+  {
+   "texte": "**AMD Adrenalin 26.12.1** : fuite mémoire corrigée, Dawn of War 4 pris en charge.",
+   "rubrique": "tech"
+  },
+  {
+   "texte": "**Ce soir** : jeu mystère Epic à 17 h pour 24 heures, soldes d'hiver Steam à 19 h.",
+   "rubrique": "bonsplans"
+  }
+ ],
+ "une": {
+  "id": "une-cisco-asa-kev",
+  "tags": [
+   "CVE-2026-131524",
+   "CVSS 10.0",
+   "KEV",
+   "Cisco",
+   "VPN"
+  ],
+  "titre": "Cisco ASA et FTD : une faille notée 10 sur 10 est exploitée, et la CISA ajoute 22 failles d'un coup",
+  "chapo": "Un attaquant peut prendre la main en root sur le pare-feu par son VPN, sans compte. Le correctif existait depuis septembre, mais l'alerte n'est arrivée que cette semaine.",
+  "texte": [
+   "**CVE-2026-131524** (CVSS 10.0) touche le serveur web du VPN des pare-feu **Cisco Secure Firewall ASA et FTD**. Sans s'authentifier, un attaquant distant peut exécuter du code en root ou faire planter l'équipement. Sont vulnérables les versions concernées où le VPN SSL est activé, ou le VPN d'accès distant IKEv2 avec les services clients.",
+   "Le calendrier fait grincer des dents : le correctif était inclus dans une version de durcissement du **16 septembre**, Cisco a appris l'exploitation en **novembre**, et l'avis public avec son numéro de CVE date du **15 décembre**. Qui a repoussé la mise à jour de septembre ne pouvait donc pas connaître l'enjeu.",
+   "Le 16 décembre, la CISA a inscrit la faille à son catalogue KEV avec **21 autres**. On y trouve SAP NetWeaver (CVE-2026-120017, 10.0), Fortinet FortiWeb (CVE-2026-142383, 9.8), Veeam Service Provider Console, F5 BIG-IP et la fuite mémoire HTTP.sys de Windows surnommée IIS2Bleed (CVE-2026-145705). Quatorze de ces failles datent de 2022 à 2025 : **Grafana** (CVE-2025-4123), **Next.js** (CVE-2025-29927), **Argo CD** ou Tomcat.",
+   "Pour Cisco, l'échéance des agences fédérales américaines est fixée à samedi **19 décembre**. Les médias qui détaillent la liste ne s'accordent pas sur toutes les autres dates : le catalogue de la CISA fait foi."
+  ],
+  "source": {
+   "nom": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+   "date": "16 déc. 2026"
+  },
+  "criticite": "critique",
+  "pourquoi": "Un pare-feu compromis en root voit passer le trafic et ouvre le réseau interne. Et la liste rappelle que de vieilles failles d'outils courants, comme Grafana ou Next.js, servent encore.",
+  "action": "Cisco : passe en ASA 9.20.4.54, 9.22.3.50 ou 9.24.10.3, ou applique le hot fix FTD de ta branche (7.4, 7.6 ou 10.1) ; les autres branches doivent migrer, et il n'existe pas de contournement. Chez toi : vérifie que Grafana, Argo CD et tes applis Next.js sont à jour.",
+  "rubrique": "cyber"
+ },
+ "rubriques": {
+  "cyber": [
+   {
+    "id": "cyber-dirty-wrap",
+    "tags": [
+     "CVE-2026-145930",
+     "Noyau Linux",
+     "Docker",
+     "Exploit public"
+    ],
+    "titre": "Dirty Wrap : un exploit public donne root sous Linux, et peut sortir d'un conteneur Docker",
+    "chapo": "La faille CVE-2026-145930 se cache dans le TLS du noyau depuis 2018. Les versions corrigées sont sorties le 14 décembre.",
+    "texte": [
+     "Un utilisateur local sans droits peut passer **root** en modifiant la copie en mémoire de `/bin/su` ; le fichier sur le disque reste intact, ce qui complique la détection. L'auteur de l'exploit dit l'avoir réussi sur six grandes familles de distributions, dont Ubuntu, Debian, RHEL et Fedora. Il décrit aussi une **évasion depuis un conteneur Docker par défaut** sur Ubuntu 22.04 et 24.04, mais seulement si l'hôte a le module `tls` chargé.",
+     "Noyaux corrigés : **6.1.195, 6.6.165, 6.12.122, 6.18.68 et 7.3.9**. Debian 12 restait vulnérable à la publication de l'article. En attendant, écris `install tls /bin/false` dans `/etc/modprobe.d/dirtywrap.conf`, puis lance `modprobe -r bonding tls`. Attention : cela coupe le kTLS, et retirer `bonding` peut couper le réseau d'une machine qui agrège ses ports. Aucune attaque n'est signalée pour l'instant."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+     "date": "16 déc. 2026"
+    },
+    "criticite": "critique",
+    "pourquoi": "Un conteneur partage le noyau de son hôte : mettre à jour les images ne corrige rien, c'est le noyau de l'hôte qu'il faut mettre à jour. Pour un NAS, guette la mise à jour du constructeur et vérifie `uname -r`."
+   },
+   {
+    "id": "cyber-oracle24shell",
+    "tags": [
+     "CVE-2026-127507",
+     "CVSS 9.8",
+     "Oracle"
+    ],
+    "titre": "Oracle24Shell : 24 ans dans le code d'Oracle Database, et une prise de contrôle sans mot de passe",
+    "chapo": "La CVE-2026-127507 (9.8) s'exploite par le port habituel de la base, avant toute connexion.",
+    "texte": [
+     "Découverte par Taisic Yun (Xint), la faille vient du composant **XML DB** et remonte à la version 9.2.0.1, en 2002. Il faut atteindre la base par le réseau (port TCP **1521**) et connaître son nom, qui est fixé par défaut dans l'édition Free. Corrigé en **19.33** et **23.26.4** ; la 21c reçoit un correctif dédié.",
+     "Xint n'a connaissance d'aucune attaque, mais des codes présentés comme des exploits circulent déjà sur GitHub, sans vérification. Les journaux de connexion ne montreront rien, car le code vulnérable s'exécute avant l'authentification. Si tu as une base Oracle Free pour tes cours, garde-la sur `127.0.0.1`."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.securityweek.com/wp-content/uploads/2026/10/Oracle.jpeg",
+     "credit": "Image : The Hacker News",
+     "alt": "Illustration Oracle"
+    },
+    "criticite": "critique",
+    "pourquoi": "Oracle est partout en entreprise, souvent avec des mises à jour repoussées. L'avis est public : la course est lancée."
+   },
+   {
+    "id": "cyber-fortiweb",
+    "tags": [
+     "CVE-2026-142383",
+     "CVSS 9.8",
+     "Fortinet",
+     "KEV"
+    ],
+    "titre": "FortiWeb : attaqué en moins de deux heures, et le correctif ne chasse pas l'intrus",
+    "chapo": "La faille CVE-2026-142383 (9.8) permet d'administrer le pare-feu applicatif sans compte.",
+    "texte": [
+     "Corrigée le 9 décembre, elle avait un code de démonstration public environ quatre jours plus tard. Le leurre de Lava, mis en ligne le 15, a été attaqué **en moins de deux heures** ; sept sources ont suivi en deux jours.",
+     "Les attaquants créent des comptes administrateurs durables et lisent la configuration, avec ses identifiants internes et ses **clés privées TLS**. Après la mise à jour, il faut donc chercher les comptes inconnus, changer les secrets et réémettre les certificats."
+    ],
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.securityweek.com/wp-content/uploads/2024/06/fortinet.jpg",
+     "credit": "Image : SecurityWeek",
+     "alt": "Illustration Fortinet"
+    },
+    "criticite": "critique"
+   },
+   {
+    "id": "cyber-cdiscount",
+    "tags": [
+     "Fuite",
+     "France",
+     "E-commerce"
+    ],
+    "titre": "Cdiscount : des mots de passe ont pu être captés pendant leur saisie",
+    "chapo": "Une partie des clients est prévenue : le site parle d'une malveillance externe, pas d'une intrusion dans ses systèmes.",
+    "texte": [
+     "Seraient concernés l'e-mail, le **mot de passe**, le nom, la date de naissance et l'adresse. Cdiscount dit que les données bancaires ne sont pas touchées et que les mots de passe des clients identifiés ont été réinitialisés. Le nombre de victimes n'est pas communiqué.",
+     "Next penche pour un script malveillant injecté dans la page, une hypothèse que l'entreprise n'a pas confirmée. Si tu réutilises ce mot de passe ailleurs, change-le, en commençant par ta messagerie, et méfie-toi des faux SMS de livraison."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/brief-article/des-mots-de-passe-saisis-sur-cdiscount-ont-pu-etre-captes-par-un-tiers/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2026/12/cdiscount.jpg",
+     "credit": "Image : Next",
+     "alt": "Illustration Cdiscount"
+    },
+    "criticite": "elevee"
+   },
+   {
+    "id": "cyber-linxo-floa",
+    "tags": [
+     "Fuite",
+     "Banque",
+     "France"
+    ],
+    "titre": "Linxo et Floa : deux fuites de données bancaires, une intrusion et une extraction en interne",
+    "chapo": "Chez Linxo, environ 400 000 clients sont concernés, avec IBAN, soldes et transactions.",
+    "texte": [
+     "**Linxo**, agrégateur de comptes du Crédit agricole, a subi une intrusion le 14 décembre, contenue le lendemain. Les identifiants des comptes bancaires reliés n'auraient pas été compromis, et aucune opération n'aurait été passée sans accord.",
+     "Chez **Floa** (BNP Paribas), les données ont été extraites par « une personne identifiée en interne », selon l'entreprise, qui a porté plainte et annonce que cartes et mots de passe n'ont pas fuité. Dans les deux cas, le risque concret est le **faux conseiller** qui connaît tes vraies opérations : raccroche et rappelle ta banque toi-même."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/brief-article/linxo-et-floa-victimes-de-deux-fuites-de-donnees-aux-origines-bien-differentes/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2026/12/Passoire-1024x495.webp",
+     "credit": "Image : Next",
+     "alt": "Illustration d'une passoire, symbole de fuite de données"
+    },
+    "criticite": "elevee"
+   },
+   {
+    "id": "cyber-scalingo",
+    "tags": [
+     "Hébergeur",
+     "Secrets",
+     "France"
+    ],
+    "titre": "Scalingo : l'hébergeur français confirme une intrusion, clés d'API comprises",
+    "chapo": "Environ 1 500 personnes sont concernées, et d'anciens clients peuvent l'être aussi.",
+    "texte": [
+     "L'intrusion a été confirmée le 11 décembre, après des usages frauduleux de clés d'API ; les traces remontent au moins au 30 novembre. Des **jetons d'accès** et des secrets présents dans le code d'applications ont été exposés, dans la région `osc-fr1`. La région SecNumCloud ne serait pas touchée.",
+     "Des données techniques d'applications supprimées étaient conservées : même si tu n'y héberges plus rien, renouvelle les secrets que tu y avais déposés."
+    ],
+    "source": {
+     "nom": "FrenchBreaches",
+     "url": "https://frenchbreaches.com/alertes/scalingo-cyberattaque-fuite-donnees-clients-decembre-2026-mxpkqq6xccje3iok4ve",
+     "date": "16 déc. 2026"
+    },
+    "criticite": "elevee"
+   }
+  ],
+  "ia": [
+   {
+    "id": "ia-gemini-titanium",
+    "tags": [
+     "Google",
+     "Failles",
+     "Zero-day"
+    ],
+    "titre": "Gemini Titanium : Google réserve son modèle cyber à des partenaires triés",
+    "chapo": "Cinq équipes de recherche auraient trouvé plus de 100 failles inconnues en 48 heures.",
+    "texte": [
+     "L'accès passe par un nouveau palier, Fairwind Beacon, au contrôle renforcé. Google annonce aussi **140 failles inédites** trouvées dans Chromium par l'équipe Chrome, et un tarif de 6 $ par million de jetons en entrée et 30 $ en sortie.",
+     "Ces chiffres viennent de Google. Le modèle doit arriver dans CodeMender, son outil de correction de code, dans les prochaines semaines."
+    ],
+    "source": {
+     "nom": "Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+     "credit": "Image : Google",
+     "alt": "Visuel de Gemini Titanium"
+    }
+   },
+   {
+    "id": "ia-code-iphone",
+    "tags": [
+     "OpenAI",
+     "iPhone",
+     "Vie privée"
+    ],
+    "titre": "GPT-6.3 Astra devine un code d'iPhone à partir d'une vidéo filmée de dos",
+    "chapo": "Quatre codes sur cinq trouvés en dix essais au plus, sans jamais voir l'écran.",
+    "texte": [
+     "DesignArena a filmé cinq déverrouillages par derrière. Le modèle proposait dix codes à **4 chiffres** par vidéo ; le bon figurait dans la liste quatre fois, mais une seule fois en tête. Cinq vidéos, c'est trop peu pour parler d'un taux de 80 %.",
+     "En vrai, l'iPhone impose des délais croissants et se bloque après dix échecs. Le code par défaut a 6 chiffres, soit un million de combinaisons au lieu de 10 000 : garde-le, ou passe à un code alphanumérique."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/274261/gpt-6-3-astra-devine-les-codes-des-iphone-et-reconstitue-les-documents-dechiquetes/",
+     "date": "16 déc. 2026"
+    }
+   },
+   {
+    "id": "ia-memoire-oubli",
+    "tags": [
+     "Vie privée",
+     "Mémoire",
+     "Étude"
+    ],
+    "titre": "« C'est oublié » : ChatGPT et Claude réutilisent souvent ce qu'on leur a demandé d'effacer",
+    "chapo": "Le test MemCtrl mesure des demandes d'oubli non respectées dans 40 à 65 % des cas.",
+    "texte": [
+     "Exemple donné : ChatGPT accepte d'oublier des coordonnées, puis les réemploie dans une nouvelle conversation pour **16 des 24 champs** d'un formulaire. Le problème viendrait moins des modèles que de la façon dont les assistants stockent et relisent leur mémoire.",
+     "Le plus sûr reste de supprimer toi-même l'entrée dans les réglages de mémoire, puis les conversations d'origine. L'article complet est payant ; ce résumé s'appuie sur sa partie publique."
+    ],
+    "source": {
+     "nom": "The Decoder",
+     "url": "https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://the-decoder.com/wp-content/uploads/2026/12/chatbot-eraser-memory-nano-banana-3.webp",
+     "credit": "Image : The Decoder",
+     "alt": "Illustration : un chatbot et une gomme"
+    }
+   }
+  ],
+  "github": [
+   {
+    "id": "gh-keytremor",
+    "tags": [
+     "Canal auxiliaire",
+     "macOS",
+     "Recherche"
+    ],
+    "titre": "keytremor : lire ce que tu tapes sur un MacBook grâce à ses capteurs de mouvement",
+    "chapo": "Ni micro, ni caméra, ni enregistreur de frappe : les vibrations du châssis suffisent.",
+    "texte": [
+     "Sous macOS 26 et 27, n'importe quelle application peut lire l'accéléromètre et le gyroscope **800 fois par seconde sans demander d'autorisation**. Un petit réseau de neurones en tire la touche frappée. L'auteur annonce 93 % des caractères retrouvés avec un modèle de langue, et environ 70 % au premier essai sans cette aide.",
+     "C'est une preuve de concept : une seule personne, une seule machine, un modèle entraîné sur sa propre frappe. Les mots de passe choisis au hasard profitent moins au modèle de langue."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/ds-kimi/keytremor"
+    },
+    "github": {
+     "repo": "ds-kimi/keytremor",
+     "etoiles": 639,
+     "langage": "Python",
+     "licence": "MIT",
+     "cree_le": "14/12/2026"
+    },
+    "attention": "Dépôt de trois jours, résultats non vérifiés par des tiers. Recherche en sécurité : à n'utiliser que sur ton propre matériel."
+   },
+   {
+    "id": "gh-brainfuck-inside",
+    "tags": [
+     "Rétro-ingénierie",
+     "CPU",
+     "x86"
+    ],
+    "titre": "brainfuck-inside : une instruction Brainfuck ajoutée dans un vrai processeur x86",
+    "chapo": "Une blague en façade, une belle rétro-ingénierie dessous.",
+    "texte": [
+     "Les puces **Transmeta** des années 2000 traduisent le x86 en un jeu d'instructions interne, secret et verrouillé. Le projet a réussi à exécuter du code dans cette couche et y ajoute une instruction `bf`, capable de lancer un programme Brainfuck entier.",
+     "Le plus intéressant est autour : désassembleur, assembleur et émulateur de l'architecture interne, avec une longue documentation. À lire même sans la puce."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/xoreaxeaxeax/brainfuck-inside"
+    },
+    "github": {
+     "repo": "xoreaxeaxeax/brainfuck-inside",
+     "etoiles": 207,
+     "langage": "Brainfuck",
+     "licence": "MIT",
+     "cree_le": "15/12/2026"
+    },
+    "attention": "Dépôt créé il y a deux jours. La démonstration exige un processeur Transmeta ancien."
+   },
+   {
+    "id": "gh-holoburn",
+    "tags": [
+     "Docker",
+     "Maker",
+     "DVD"
+    ],
+    "titre": "HoloBurn : graver un hologramme sur un DVD-R avec un graveur ordinaire",
+    "chapo": "Un modèle 3D ou une photo en entrée, un disque qui s'anime sous une petite lampe en sortie.",
+    "texte": [
+     "L'application tourne dans **Docker** et s'utilise au navigateur. Pour explorer sans graveur : `docker run --rm -p 127.0.0.1:8765:8765 -v holoburn-try:/data ghcr.io/tymec/holoburn`, puis `http://localhost:8765`.",
+     "La gravure directe demande Linux ; sous Windows et macOS, on fabrique l'image ISO et on la grave avec un autre logiciel. Le rendu réel dépend du disque et du graveur."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/Tymec/holoburn"
+    },
+    "github": {
+     "repo": "Tymec/holoburn",
+     "etoiles": 96,
+     "langage": "Python",
+     "licence": "MIT",
+     "cree_le": "11/12/2026"
+    },
+    "attention": "Projet de moins d'une semaine et encore confidentiel ; l'image du README est une simulation."
+   },
+   {
+    "id": "gh-humanoit",
+    "tags": [
+     "3D",
+     "Jeu vidéo",
+     "Three.js"
+    ],
+    "titre": "Humanoit : sculpter, coiffer et habiller un personnage 3D dans le navigateur",
+    "chapo": "Visage, cheveux mèche par mèche, vêtements cousus d'après un patron 2D, puis export en GLB ou OBJ.",
+    "texte": [
+     "Le projet se place sur le terrain de MetaHuman Creator et Marvelous Designer, dans un seul éditeur bâti sur **Three.js**. Pratique pour un prototype de jeu.",
+     "Il demande Chrome ou Edge sur ordinateur, et un programme compagnon local, obligatoire dès le premier personnage."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/azakhary/humanoit"
+    },
+    "github": {
+     "repo": "azakhary/humanoit",
+     "etoiles": 1010,
+     "langage": "JavaScript",
+     "licence": "MIT",
+     "cree_le": "15/12/2026"
+    },
+    "attention": "Dépôt créé il y a deux jours : lis ce que fait le programme compagnon avant de l'installer."
+   },
+   {
+    "id": "gh-freshbos",
+    "tags": [
+     "Facturation",
+     "Cloudflare",
+     "SQLite"
+    ],
+    "titre": "Freshbos : facturation et compta d'indépendant, sans abonnement",
+    "chapo": "Devis, factures, dépenses, temps passé et portail client, dans ta propre base.",
+    "texte": [
+     "Le code s'installe sur **ton compte Cloudflare** (Workers, stockage SQLite et R2) ; l'offre gratuite suffirait à la plupart des petites structures. Import depuis FreshBooks possible, serveur MCP intégré.",
+     "Ce n'est donc pas un conteneur à poser sur le NAS. Et rien n'indique une conformité à la facturation électronique française : à vérifier avant tout usage réel."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/wesbos/freshbos"
+    },
+    "github": {
+     "repo": "wesbos/freshbos",
+     "etoiles": 182,
+     "langage": "TypeScript",
+     "licence": "MIT",
+     "cree_le": "16/12/2026"
+    },
+    "attention": "Dépôt créé hier : trop jeune pour une vraie comptabilité."
+   }
+  ],
+  "jeux": [
+   {
+    "id": "jeux-arcanum",
+    "tags": [
+     "Mod",
+     "RPG",
+     "Open source"
+    ],
+    "titre": "Arcanum Renaissance : le RPG culte de 2001 remis au goût du jour",
+    "chapo": "Écran large, zoom, manette et interface refaite pour Arcanum: Of Steamworks and Magick Obscura.",
+    "texte": [
+     "Le mod s'appuie sur *Arcanum Community Edition*. Il ajoute le déplacement au clavier WASD, le **contrôle direct des compagnons** en combat au tour par tour, la recherche dans l'inventaire et des sauvegardes automatiques tournantes. On peut dépasser le niveau 50 et lever la limite de taille du groupe.",
+     "Un guide d'installation en **français** est fourni. Il faut posséder le jeu. L'installeur Windows n'est pas signé : SmartScreen peut afficher un avertissement."
+    ],
+    "source": {
+     "nom": "DSOGaming",
+     "url": "https://www.dsogaming.com/mods/classic-pc-rpg-arcanum-has-received-an-hd-fan-remaster-mod/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.dsogaming.com/wp-content/uploads/2026/12/Arcanum-Renaissance-feature-scaled.jpg",
+     "credit": "Image : DSOGaming",
+     "alt": "Arcanum Renaissance"
+    }
+   },
+   {
+    "id": "jeux-faugus-gog",
+    "tags": [
+     "Linux",
+     "GOG",
+     "Proton"
+    ],
+    "titre": "Faugus Launcher 2.6.5 : GOG entièrement géré sous Linux, sans Galaxy",
+    "chapo": "Connexion, bibliothèque, installation, mises à jour et réparation, depuis un lanceur léger.",
+    "texte": [
+     "Le moteur GOG est `heroic-gogdl`, celui de l'équipe Heroic. Les **sauvegardes dans le cloud** arrivent pour GOG et Epic : en cas de conflit, c'est toi qui choisis la version à garder.",
+     "Autres corrections : les jeux Epic qui réclament un composant en plus, comme ceux d'Ubisoft, l'installent au premier lancement, et les jeux Rockstar achetés sur Epic démarrent."
+    ],
+    "source": {
+     "nom": "GamingOnLinux",
+     "url": "https://www.gamingonlinux.com/2026/12/faugus-launcher-2-6-5-brings-full-gog-support/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.gamingonlinux.com/uploads/articles/tagline_images/379294213id30431gol_og.jpg",
+     "credit": "Image : GamingOnLinux",
+     "alt": "Faugus Launcher"
+    }
+   },
+   {
+    "id": "jeux-reflex2warp",
+    "tags": [
+     "Mod",
+     "DLSS",
+     "Latence"
+    ],
+    "titre": "Reflex2Warp : la réduction de latence Reflex 2 dans les jeux DX12 avec DLSS",
+    "chapo": "Un module ReShade recale la dernière image sur la position la plus récente de la caméra.",
+    "texte": [
+     "C'est le principe du **Frame Warp** de NVIDIA, sans attendre que chaque studio l'intègre. L'auteur dit l'avoir testé avec la génération d'images de 2x à 6x, et prévient que le résultat peut différer de la version officielle.",
+     "À réserver au solo : un module injecté dans un jeu en ligne peut déclencher l'**anti-triche**."
+    ],
+    "source": {
+     "nom": "DSOGaming",
+     "url": "https://www.dsogaming.com/mods/this-mod-brings-nvidia-reflex-2-to-any-dx12-that-supports-dlss/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.dsogaming.com/wp-content/uploads/2025/10/NVIDIA-Reflex-2.jpg",
+     "credit": "Image : DSOGaming",
+     "alt": "NVIDIA Reflex 2"
+    }
+   },
+   {
+    "id": "jeux-runescape-linux",
+    "tags": [
+     "Linux",
+     "MMO",
+     "Bêta"
+    ],
+    "titre": "RuneScape a son lanceur Linux officiel, en bêta",
+    "chapo": "Après Old School RuneScape, c'est la version moderne qui est couverte.",
+    "texte": [
+     "Jagex fournit une **AppImage** censée marcher sur la plupart des distributions. Le testeur de GamingOnLinux a pu jouer sous Fedora KDE, mais avec un son très déformé.",
+     "Le studio veut régler en 2027 les problèmes Linux, dont celui de NVIDIA sous Wayland. Vulkan suivra quand il fonctionnera sous Windows."
+    ],
+    "source": {
+     "nom": "GamingOnLinux",
+     "url": "https://www.gamingonlinux.com/2026/12/runescape-for-linux-gets-an-official-beta/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.gamingonlinux.com/uploads/articles/tagline_images/1166352272id30427gol_og.jpg",
+     "credit": "Image : GamingOnLinux",
+     "alt": "RuneScape"
+    }
+   }
+  ],
+  "selfhosted": [
+   {
+    "id": "sh-redis",
+    "tags": [
+     "Redis",
+     "Chaîne d'approvisionnement",
+     "GitHub Actions"
+    ],
+    "titre": "Redis : deux comptes GitHub détournés, la clé qui signe les paquets Linux était visée",
+    "chapo": "27 commits en un quart d'heure dans neuf dépôts. Aucun paquet altéré n'est confirmé à ce stade.",
+    "texte": [
+     "L'attaquant a ajouté des workflows qui déversent les secrets. Un job exposait la **clé privée de signature** du dépôt APT `packages.redis.io` ; on ignore si elle a été copiée. Redis confirme aussi que 8,4 Mo de sauvegardes venant de 26 bases clientes d'entrée de gamme ont été récupérés.",
+     "Conseils relayés : rester sur une version publiée **avant le 14 décembre**, épingler l'image Docker par son empreinte (`redis@sha256:…`) et laisser active la vérification des signatures APT. Si un outil met tes conteneurs à jour tout seul, mets Redis en pause le temps de l'enquête."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+     "date": "16 déc. 2026"
+    },
+    "criticite": "surveiller",
+    "pourquoi": "Redis tourne derrière Nextcloud, Immich, Paperless et bien d'autres : tu l'as peut-être sans y penser."
+   },
+   {
+    "id": "sh-gitlab-exiftool",
+    "tags": [
+     "CVE-2026-151084",
+     "GitLab",
+     "ExifTool"
+    ],
+    "titre": "GitLab : une image piégée peut exécuter du code, mets à jour ton instance",
+    "chapo": "La faille vient d'ExifTool, l'outil qui nettoie les métadonnées des photos (CVE-2026-151084).",
+    "texte": [
+     "GitLab CE et EE sont touchés de la 18.7 jusqu'aux correctifs **19.6.4, 19.5.11 et 19.4.13**. Les paquets Linux et images officiels embarquent déjà l'ExifTool corrigé ; une installation compilée à la main doit aussi passer à ExifTool **13.68**. GitLab.com est déjà à jour.",
+     "Aucune exploitation n'est signalée. Si tu utilises ExifTool dans tes propres scripts sur des photos reçues, vérifie ta version : celles de 13.20 à 13.67 sont vulnérables."
+    ],
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+     "date": "16 déc. 2026"
+    },
+    "criticite": "critique"
+   },
+   {
+    "id": "sh-virtualbox",
+    "tags": [
+     "VirtualBox",
+     "Oracle",
+     "Virtualisation"
+    ],
+    "titre": "VirtualBox 7.2.24 corrige des failles, mais le projet semble à l'arrêt",
+    "chapo": "Oracle publie une version de maintenance alors que son équipe de développement paraît partie.",
+    "texte": [
+     "Plusieurs développeurs clés auraient quitté Oracle à l'automne et l'activité du code s'effondre. Un commentaire, **non vérifié**, affirme que toute l'équipe a été remerciée. Les systèmes récents suivent mal : l'installation de Fedora 45 échoue.",
+     "Installe la mise à jour, et prépare la suite : **KVM** avec virt-manager ou Boxes sous Linux, Hyper-V ou VMware Workstation Pro sous Windows. Exporter tes VM au format OVA dès maintenant ne coûte rien."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/brief-article/nouvelle-mouture-pour-virtualbox-mais-un-avenir-incertain/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2024/09/Sans-titre-1-1024x532.webp",
+     "credit": "Image : Next",
+     "alt": "Illustration VirtualBox"
+    },
+    "criticite": "surveiller"
+   }
+  ],
+  "tech": [
+   {
+    "id": "tech-adrenalin-26121",
+    "tags": [
+     "AMD",
+     "Radeon",
+     "Pilote"
+    ],
+    "titre": "Pilote AMD Adrenalin 26.12.1 : Dawn of War 4 et dix corrections",
+    "chapo": "Une fuite mémoire du noyau touchant les Radeon RX 5000 et plus récentes est corrigée.",
+    "texte": [
+     "Prise en charge de *Dawn of War 4*, *Rayman Legends Retold* et *Silver Palace*. Côté correctifs : *Crimson Desert* qui ne démarrait pas sur **RX 6000**, des plantages du pilote dans *Delta Force* et OBS sur **RX 7000**, une image corrompue dans *Modern Warfare Remastered* sur **RX 9000**.",
+     "Six problèmes restent connus, dont un plantage possible de *Cyberpunk 2077*. Si c'est ton jeu du moment, tu peux attendre la version suivante."
+    ],
+    "source": {
+     "nom": "Neowin",
+     "url": "https://www.neowin.net/news/amd-adrenalin-26121-driver-fixes-major-bugs-adds-dawn-of-war-4-support/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://cdn.neowin.com/news/images/uploaded/2023/03/1677924972_amd_radeon_full.jpg",
+     "credit": "Image : Neowin",
+     "alt": "Logo AMD Radeon"
+    }
+   },
+   {
+    "id": "tech-linux-chargement",
+    "tags": [
+     "Linux",
+     "ELF",
+     "Recherche"
+    ],
+    "titre": "Linux : des programmes qui se chargent de 2,7 à 11 fois plus vite",
+    "chapo": "L'auteur de l'éditeur de liens Mold s'attaque au temps perdu avant même le début d'un programme.",
+    "texte": [
+     "Rui Ueyama et Takahiro Shinagawa (université de Tokyo) font noter à l'éditeur de liens quelle bibliothèque fournit chaque symbole, et confient une partie du travail au noyau, à la demande. **FFmpeg** atteint son point de départ en **20 ms au lieu de 104**.",
+     "Les fichiers restent compatibles avec un noyau ordinaire, et l'adressage aléatoire (ASLR) est conservé. C'est encore de la recherche : rien à installer aujourd'hui."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-Faster-Program-Loading",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "tech-linux-74-75",
+    "tags": [
+     "Noyau Linux",
+     "AMD",
+     "RDNA 5"
+    ],
+    "titre": "Linux 7.4 attendu ce week-end, Linux 7.5 prépare les Radeon RDNA 5",
+    "chapo": "HDMI 2.1 activé par défaut chez AMD dans l'un, premiers pas de la prochaine génération dans l'autre.",
+    "texte": [
+     "**Linux 7.4** apporte aux Radeon le HDMI 2.1 par défaut et des gains pour les puces graphiques intégrées, plus des pilotes pour les manettes de la Switch 2.",
+     "**Linux 7.5**, estimé pour fin février, doit ajouter un début de prise en charge de **RDNA 5**, une implémentation de QUIC dans le noyau et des améliorations du RAID 5/6."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-7.5-Feature-Preview",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "tech-ea-savvy",
+    "tags": [
+     "EA",
+     "Industrie"
+    ],
+    "titre": "Electronic Arts va fusionner avec l'empire jeu vidéo du fonds saoudien",
+    "chapo": "EA, Scopely et ESL FACEIT seraient réunis sous le nom Savvy Entertainment.",
+    "texte": [
+     "Le fonds public PIF annonce son intention ; Andrew Wilson, patron d'EA, dirigerait l'ensemble. PIF promet que chaque société gardera son identité créative et son autonomie.",
+     "L'opération doit encore recevoir l'accord des autorités de la concurrence."
+    ],
+    "source": {
+     "nom": "GamingOnLinux",
+     "url": "https://www.gamingonlinux.com/2026/12/electronic-arts-to-merge-with-saudi-arabias-savvy-games-group-as-savvy-entertainment/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.gamingonlinux.com/uploads/articles/tagline_images/701162733id30436gol_og.jpg",
+     "credit": "Image : GamingOnLinux",
+     "alt": "Electronic Arts et Savvy Games Group"
+    }
+   }
+  ],
+  "regle": [
+   {
+    "id": "regle-proton-vpn",
+    "tags": [
+     "VPN",
+     "Arcom",
+     "Blocage"
+    ],
+    "titre": "Blocage anti-piratage : Proton VPN dénonce une décision espagnole, la France s'y prépare",
+    "chapo": "Un juge impose au VPN de bloquer immédiatement les adresses fournies par LaLiga et Telefónica.",
+    "texte": [
+     "L'ordonnance du 9 décembre reconnaît que les listes peuvent contenir des erreurs. Proton dit avoir reçu **200 000 entrées 14 minutes avant un match**. Son appel ne suspend pas l'obligation.",
+     "En France, la loi du 3 août autorise un blocage **automatisé et en temps réel**, sous la supervision de l'Arcom, avec un démarrage annoncé dans les prochaines semaines. Le risque est le surblocage : des sites légitimes qui partagent une adresse visée."
+    ],
+    "source": {
+     "nom": "Next",
+     "url": "https://next.ink/274166/proton-vpn-denonce-une-decision-kafkaienne-de-la-justice-espagnole/",
+     "date": "16 déc. 2026"
+    },
+    "image": {
+     "url": "https://next.ink/wp-content/uploads/2024/11/Piratage-foot-1024x496.webp",
+     "credit": "Image : Next",
+     "alt": "Illustration sur le piratage du football"
+    }
+   },
+   {
+    "id": "regle-etats-ia",
+    "tags": [
+     "IA",
+     "États-Unis",
+     "Justice"
+    ],
+    "titre": "Quatre États américains veulent faire stopper les IA les plus avancées",
+    "chapo": "Rhode Island, Nouveau-Mexique, Kentucky et New Hampshire attaquent OpenAI, Anthropic, Google, Meta et d'autres.",
+    "texte": [
+     "Les procureurs, deux républicains et deux démocrates, qualifient ce développement d'activité « ultra-dangereuse ». Ils demandent à un juge fédéral de Rhode Island d'**interdire l'entraînement et la sortie** de nouveaux modèles à haut risque tant que des contrôleurs indépendants ne les ont pas validés.",
+     "SpaceX, Alibaba, DeepSeek et Moonshot AI sont aussi visés. Ce n'est qu'une plainte : aucune mesure n'est ordonnée."
+    ],
+    "source": {
+     "nom": "Engadget",
+     "url": "https://www.engadget.com/2348663/the-latest-lawsuit-against-ai-companies-claims-frontier-models-can-cause-ultrahazardous-activity/",
+     "date": "16 déc. 2026"
+    }
+   },
+   {
+    "id": "regle-dsa-signaleurs",
+    "tags": [
+     "DSA",
+     "Modération",
+     "UE"
+    ],
+    "titre": "DSA : Bruxelles précise le rôle des signaleurs de confiance",
+    "chapo": "La Commission adopte des lignes directrices sur ceux dont les alertes passent en priorité.",
+    "texte": [
+     "Elles détaillent les critères de désignation, dont l'**indépendance** et l'impartialité, et les obligations annuelles de transparence. Un signalement prioritaire ne vaut pas retrait automatique : la plateforme doit toujours vérifier que le contenu est illégal.",
+     "L'article d'Agence Europe est payant ; ce résumé s'appuie sur son extrait public."
+    ],
+    "source": {
+     "nom": "Agence Europe",
+     "url": "https://agenceurope.eu/fr/bulletin/article/14005/13/la-commission-europeenne-presente-de-nouvelles-lignes-directrices-pour-les-signaleurs-de-confiance-au-titre-du-reglement-dsa",
+     "date": "16 déc. 2026"
+    }
+   }
+  ],
+  "bonsplans": [
+   {
+    "id": "bp-epic-mystere",
+    "tags": [
+     "Epic",
+     "Gratuit",
+     "Aujourd'hui"
+    ],
+    "titre": "Epic : Skull and Bones part à 17 h, un jeu mystère arrive pour 24 heures seulement",
+    "chapo": "Deux choses à faire aujourd'hui : récupérer l'un avant 17 h, l'autre après.",
+    "texte": [
+     "*Skull and Bones Édition Deluxe* reste gratuit jusqu'à **17 h (heure de Paris)**. Le deuxième jeu mystère prend alors le relais, jusqu'à **demain vendredi 18 décembre, 17 h**. Son titre n'a pas fuité.",
+     "Le rythme change : plus une semaine, mais un seul jour pour le réclamer. D'autres cadeaux quotidiens sont attendus ensuite, sans confirmation. Les promos d'Epic durent jusqu'au 7 janvier."
+    ],
+    "source": {
+     "nom": "SteamDB.com",
+     "url": "https://steamdb.com/en/promo-codes/epic-mystery-game-holiday-sale-2026",
+     "date": "15 déc. 2026"
+    },
+    "image": {
+     "url": "https://steamdb.com/assets/covers/epic-mystery-game-holiday-sale-2026.webp",
+     "credit": "Image : SteamDB.com",
+     "alt": "Jeu mystère de l'Epic Games Store"
+    }
+   },
+   {
+    "id": "bp-steam-hiver",
+    "tags": [
+     "Steam",
+     "Promo"
+    ],
+    "titre": "Soldes d'hiver Steam : coup d'envoi ce soir à 19 h",
+    "chapo": "Elles durent jusqu'au 4 janvier 2027, avec le vote des Steam Awards.",
+    "texte": [
+     "Valve annonce un départ à 10 h, heure du Pacifique, soit **19 h à Paris**. L'heure de fin n'est pas précisée. Les boutiques rament souvent dans les premières minutes : les prix seront les mêmes demain.",
+     "Avant d'acheter un jeu Epic ou Steam en promo, attends de voir les cadeaux quotidiens d'Epic, et compare le prix le plus bas historique."
+    ],
+    "source": {
+     "nom": "Steamworks",
+     "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "bp-ark-fin",
+    "tags": [
+     "Steam",
+     "Essai gratuit"
+    ],
+    "titre": "ARK: Survival Ascended : dernières heures d'essai gratuit",
+    "chapo": "Jouable gratuitement sur Steam jusqu'à ce soir 19 h, sans le garder.",
+    "texte": [
+     "Le jeu, vendu 44,99 €, reste dans ta bibliothèque seulement si tu l'achètes. Comme les soldes d'hiver commencent à la même heure, attends de voir le nouveau prix avant de te décider."
+    ],
+    "source": {
+     "nom": "SteamDB.com",
+     "url": "https://steamdb.com/fr/tools/free-games",
+     "date": "17 déc. 2026"
+    }
+   }
+  ]
+ },
+ "vides": [],
+ "outil": {
+  "nom": "kernel-hardening-checker",
+  "description": "Compare ton noyau Linux aux recommandations de durcissement (KSPP, CIS, GrapheneOS…) : options de compilation, ligne de démarrage et `sysctl`. Un bon réflexe après Dirty Wrap, même s'il ne détecte pas cette faille précise.",
+  "commande": "python3 -m pip install git+https://github.com/a13xp0p0v/kernel-hardening-checker\nkernel-hardening-checker -a",
+  "astuce": "`-a` analyse le noyau en cours d'utilisation ; ajoute `-m show_fail` pour n'afficher que les points à revoir. Si pip refuse l'installation, passe par un environnement virtuel (`python3 -m venv`). Ne change pas tout d'un coup : certains réglages cassent des logiciels.",
+  "lien": "https://github.com/a13xp0p0v/kernel-hardening-checker",
+  "github": {
+   "repo": "a13xp0p0v/kernel-hardening-checker",
+   "etoiles": 2164
+  }
+ },
+ "chiffre": {
+  "valeur": "24 ans",
+  "legende": "l'âge de la faille Oracle24Shell, présente dans Oracle Database depuis la version 9.2.0.1 de 2002 et corrigée cette semaine.",
+  "source": {
+   "nom": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html"
+  }
+ }
+}
