@@ -1,6 +1,118 @@
 {
- "mis_a_jour": "2026-12-17T08:18:50",
+ "mis_a_jour": "2026-12-18T08:21:48",
  "editions": [
+  {
+   "date": "2026-12-18",
+   "numero": 7,
+   "test": false,
+   "titre_une": "PHP corrige 15 failles d'un coup, dont 5 critiques : mets à jour tes images et serveurs",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-drupal-jsonapi",
+      "titre": "Drupal : une faille de JSON:API exploitée pour lire des données sans se connecter"
+     },
+     {
+      "id": "cyber-servicenow",
+      "titre": "ServiceNow : sortie de bac à sable sans authentification, déjà exploitée"
+     },
+     {
+      "id": "cyber-doj-nemesiis",
+      "titre": "NemesIIS, suite : le ministère américain de la Justice touché par la faille IIS"
+     },
+     {
+      "id": "cyber-abbott",
+      "titre": "Abbott : la fuite de son activité diagnostic du cancer toucherait 14,5 millions de personnes"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-google-mcp-workspace",
+      "titre": "Gmail et Drive : à partir du 1er février, les agents IA devront passer par MCP"
+     },
+     {
+      "id": "ia-gemini-live-duplex",
+      "titre": "Gemini Live Duplex 1 : une IA vocale qui écoute et regarde pendant qu'elle parle"
+     },
+     {
+      "id": "ia-anthropic-rust-sdk",
+      "titre": "Claude a enfin un SDK Rust officiel, en bêta publique"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-ace-music",
+      "titre": "ACE Music V1 Flash : générer des chansons entières sur ta propre machine"
+     },
+     {
+      "id": "gh-blood",
+      "titre": "Blood : un langage système sans `unsafe` qui se compile lui-même"
+     },
+     {
+      "id": "gh-deskdive",
+      "titre": "DeskDive : piloter son bureau à la voix, en 17 Mo de Rust et sous Linux"
+     },
+     {
+      "id": "gh-model-bunker",
+      "titre": "model-bunker : archiver les meilleurs modèles d'IA ouverts sur ton NAS"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-midnight-club-la",
+      "titre": "Midnight Club: Los Angeles tourne nativement sur PC grâce à une recompilation statique"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-portainer-2456",
+      "titre": "Portainer 2.45.6 LTS : correctifs de sécurité sur la connexion LDAP/OAuth"
+     },
+     {
+      "id": "sh-redis-suite",
+      "titre": "Redis, suite : des données clients exfiltrées et une nouvelle clé de signature à installer"
+     },
+     {
+      "id": "sh-virtualbox-fork",
+      "titre": "VirtualBox : d'anciens développeurs envisagent un fork pour éviter qu'il ne « périsse »"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-systemd-263",
+      "titre": "systemd 263 : premier code Rust et journaux lus 1,7 fois plus vite"
+     },
+     {
+      "id": "tech-intel-xe3-mesa",
+      "titre": "Intel Xe3 sous Linux : jusqu'à 12,6 % de performances en plus avec une ligne de code"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-pubs-espionnes-ue",
+      "titre": "Logiciels espions via la pub en ligne : la Commission interpellée par les eurodéputés"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-epic-sandrock",
+      "titre": "Epic : My Time at Sandrock gratuit jusqu'à 17 h, puis troisième jeu mystère"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "composer audit"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "22 % — des 591 804 sites Drupal qui affichent leur version tournaient début décembre sur une branche qui ne recevra pas le correctif de la faille JSON:API exploitée."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-17",
    "numero": 6,

@@ -1,0 +1,582 @@
+{
+ "date": "2026-12-18",
+ "numero": 7,
+ "periode": {
+  "debut": "2026-12-17T00:00:00+01:00",
+  "fin": "2026-12-18T08:30:00+01:00"
+ },
+ "genere_le": "2026-12-18T08:21:00+01:00",
+ "tldr": [
+  {
+   "texte": "**PHP** : 15 failles corrigées dont 5 critiques (mod_php, injection SQL via mysqlnd). Passe en 8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**Drupal JSON:API** exploitée pour lire des données sans compte ; **ServiceNow** à 9.3 aussi attaqué.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**Redis** : 26 bases clientes touchées, nouvelle clé APT/RPM à installer ; **Portainer 2.45.6** corrige l'authentification.",
+   "rubrique": "selfhosted"
+  },
+  {
+   "texte": "**Google** impose MCP aux agents IA qui lisent Gmail et Drive dès le 1er février.",
+   "rubrique": "ia"
+  },
+  {
+   "texte": "**Midnight Club: Los Angeles** recompilé pour PC, avec ta propre copie.",
+   "rubrique": "jeux"
+  },
+  {
+   "texte": "**Epic** : My Time at Sandrock gratuit jusqu'à 17 h.",
+   "rubrique": "bonsplans"
+  }
+ ],
+ "une": {
+  "id": "une-php-critiques",
+  "rubrique": "cyber",
+  "criticite": "critique",
+  "tags": [
+   "PHP",
+   "5 critiques",
+   "CVSS 9.3",
+   "mod_php",
+   "mysqlnd"
+  ],
+  "titre": "PHP corrige 15 failles d'un coup, dont 5 critiques : mets à jour tes images et serveurs",
+  "chapo": "Exécution de code via mod_php, injection SQL via mysqlnd, contournement d'échappement du shell : les correctifs sont sortis le 17 décembre pour toutes les branches maintenues.",
+  "texte": [
+   "Le projet PHP a publié **8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1**. Sur 15 failles, cinq sont critiques. Deux touchent **mod_php** sous Apache (CVE-2026-151113 et CVE-2026-150630, CVSS 9.2) : une utilisation après libération et un état invalide qui mènent à une corruption mémoire, et PHP indique que l'exécution de commandes a été démontrée.",
+   "**CVE-2026-151070** (CVSS 9.3) contourne l'échappement de `mysqlnd` avec le jeu de caractères gb18030, ce qui rouvre la porte à l'**injection SQL** sans authentification. **CVE-2026-128988** (9.2) contourne l'échappement du shell avec d'anciens jeux de caractères : le cinquième argument de `mail()` et `escapeshellcmd` sont concernés. Enfin **CVE-2026-150691** (9.2) touche le JIT d'OPcache, désactivé par défaut.",
+   "Aucune exploitation active n'est signalée pour l'instant, mais les chercheurs s'attendent à des exploits rapides par comparaison des correctifs. Les huit autres failles sont des dénis de service, du XSS et des fuites mémoire ou de chemin.",
+   "Autre échéance : **PHP 8.2 n'aura plus de correctifs de sécurité après le 31 décembre 2026**. C'est le moment de migrer ce qui tourne encore dessus."
+  ],
+  "source": {
+   "nom": "SecurityWeek",
+   "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
+   "date": "17 déc. 2026"
+  },
+  "image": {
+   "url": "https://www.securityweek.com/wp-content/uploads/2024/06/PHP.jpeg",
+   "credit": "Image : SecurityWeek",
+   "alt": "Logo PHP"
+  },
+  "pourquoi": "PHP fait tourner une grande partie des applis auto-hébergées (Nextcloud, WordPress, Drupal, phpMyAdmin…). Une injection SQL via le pilote MySQL natif touche même du code qui échappe correctement ses requêtes.",
+  "action": "Mets à jour vers 8.2.37, 8.3.38, 8.4.29, 8.5.14 ou 8.6.1. Côté Docker : `docker compose pull && docker compose up -d` dès que l'image officielle de ton appli est reconstruite, puis vérifie avec `docker exec <conteneur> php -v`. Si tu es encore en 8.2, prévois la migration avant le 31 décembre."
+ },
+ "rubriques": {
+  "cyber": [
+   {
+    "id": "cyber-drupal-jsonapi",
+    "criticite": "critique",
+    "tags": [
+     "CVE-2026-154269",
+     "Drupal",
+     "JSON:API",
+     "Exploitée"
+    ],
+    "titre": "Drupal : une faille de JSON:API exploitée pour lire des données sans se connecter",
+    "chapo": "Le cœur de Drupal laisse fuiter des contenus restreints, et l'équipe de sécurité confirme des attaques.",
+    "texte": [
+     "**CVE-2026-154269** (avis SA-CORE-2026-020 du 16 décembre) est une divulgation d'informations dans le module **JSON:API** du cœur. Drupal la classe critique (17 sur 25 sur son propre barème) et indique qu'elle est **exploitée**. Correctifs : **12.0.1, 11.5.1, 11.4.15 et 10.6.24** ; Drupal 10, pourtant en fin de vie, a droit à une exception.",
+     "Les branches 11.3 et antérieures, ainsi que Drupal 8 et 9, n'auront rien. Or plus de 132 000 des 591 804 sites qui déclarent leur version tournaient sur une branche non maintenue début décembre. La faille fait partie de trois trouvailles créditées à un scanner automatisé d'Anthropic."
+    ],
+    "pourquoi": "Pas besoin de compte : un site qui expose JSON:API peut livrer des contenus réservés. Sans correctif pour les vieilles branches, la seule issue est la mise à jour ou la désactivation du module.",
+    "source": {
+     "nom": "BreachNews",
+     "url": "https://breachnews.com/cyber-attacks/drupal-jsonapi-cve-2026-154269-exploited/",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://i0.wp.com/breachnews.com/wp-content/uploads/2026/12/drupal-jsonapi-cve-2026-154269-exploited-20261217.webp?fit=1672%2C941&ssl=1",
+     "credit": "Image : BreachNews",
+     "alt": "Illustration de la faille Drupal JSON:API"
+    }
+   },
+   {
+    "id": "cyber-servicenow",
+    "criticite": "critique",
+    "tags": [
+     "CVE-2026-138442",
+     "CVSS 9.3",
+     "ServiceNow",
+     "Exploitée"
+    ],
+    "titre": "ServiceNow : sortie de bac à sable sans authentification, déjà exploitée",
+    "chapo": "La plateforme IA de ServiceNow laissait un visiteur anonyme exécuter du code ; l'éditeur parle d'une exploitation « limitée ».",
+    "texte": [
+     "**CVE-2026-138442** (CVSS 9.3) permet à un utilisateur non authentifié de sortir du bac à sable de la ServiceNow AI Platform et d'exécuter du code. L'éditeur a repéré une exploitation limitée avant correction et a prévenu directement les clients touchés.",
+     "Les instances hébergées ont été corrigées par ServiceNow ; les installations gérées par le client doivent appliquer les correctifs des versions Zurich, Australia ou Brazil indiqués dans l'avis. Deux autres failles sont corrigées au passage (contrôle d'accès, 6.9, et XSS, 8.7)."
+    ],
+    "pourquoi": "ServiceNow centralise tickets, inventaire et accès dans beaucoup de grandes entreprises : c'est probablement un outil que tu croises en alternance.",
+    "source": {
+     "nom": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+     "date": "18 déc. 2026"
+    },
+    "image": {
+     "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg",
+     "credit": "Image : The Hacker News",
+     "alt": "Illustration ServiceNow AI Platform"
+    }
+   },
+   {
+    "id": "cyber-doj-nemesiis",
+    "criticite": "elevee",
+    "tags": [
+     "NemesIIS",
+     "CVE-2026-142748",
+     "IIS",
+     "Fuite"
+    ],
+    "titre": "NemesIIS, suite : le ministère américain de la Justice touché par la faille IIS",
+    "chapo": "Fait nouveau depuis mercredi : une administration fédérale confirme une attaque, sur un système en cours de retrait.",
+    "texte": [
+     "Le ministère de la Justice (DOJ) confirme une cyberattaque contre un système ancien, désormais hors ligne. Selon des sources citées par Forbes, Reuters et CNBC, la porte d'entrée serait **NemesIIS** (CVE-2026-142748), l'exécution de code à distance dans ASP.NET sur IIS corrigée le 8 décembre et exploitée depuis à grande échelle.",
+     "Les chiffres rapportés : plus de **3 200 points d'accès** liés au DOJ sondés, les sauvegardes de **huit bases de données** volées. Le ministère n'a confirmé ni le vecteur ni le vol de données."
+    ],
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.securityweek.com/wp-content/uploads/2026/12/US-Justice-Department.jpeg",
+     "credit": "Image : SecurityWeek",
+     "alt": "Bâtiment du ministère américain de la Justice"
+    }
+   },
+   {
+    "id": "cyber-abbott",
+    "criticite": "surveiller",
+    "tags": [
+     "Fuite",
+     "Santé",
+     "ShinyHunters"
+    ],
+    "titre": "Abbott : la fuite de son activité diagnostic du cancer toucherait 14,5 millions de personnes",
+    "chapo": "Données médicales, numéros de sécurité sociale et infos financières : le bilan de l'attaque de l'été s'alourdit.",
+    "texte": [
+     "L'activité Cancer Diagnostics d'Abbott (ex-Exact Sciences) a été piratée par **hameçonnage vocal** fin juin ; le groupe ShinyHunters a revendiqué l'attaque puis publié des données. Des sites de suivi des fuites avancent **14 458 982 personnes** touchées, chiffre que SecurityWeek n'a pas pu vérifier ; Have I Been Pwned compte environ 11 millions d'adresses e-mail.",
+     "Abbott assure que ses autres activités ne sont pas concernées. Pas de rançongiciel dans ce cas : les attaquants ont simplement exfiltré les données."
+    ],
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.securityweek.com/wp-content/uploads/2026/12/Abbott.jpeg",
+     "credit": "Image : SecurityWeek",
+     "alt": "Logo Abbott"
+    }
+   }
+  ],
+  "ia": [
+   {
+    "id": "ia-google-mcp-workspace",
+    "tags": [
+     "Google",
+     "MCP",
+     "API",
+     "Workspace"
+    ],
+    "titre": "Gmail et Drive : à partir du 1er février, les agents IA devront passer par MCP",
+    "chapo": "Google ferme l'accès direct aux API classiques pour les outils IA tiers qui touchent aux données Workspace.",
+    "texte": [
+     "Selon un nouvel avenant (Workspace AI Tools Addendum), les outils IA tiers devront utiliser les **serveurs MCP de Google** ou la Workspace CLI à partir du **1er février 2027**. Les données dérivées (embeddings, mémoires, profils) ne pourront être gardées que **30 jours** et ne pourront pas servir à entraîner des modèles.",
+     "À partir du **1er avril**, les appels MCP seront facturés par paliers : gratuit jusqu'à 5 000 requêtes par jour, par projet et par produit, puis payant dès la première requête pour Gmail, Agenda et Drive au palier supérieur. Google affirme que plus de 99 % des développeurs actifs restent sous le seuil gratuit."
+    ],
+    "pourquoi": "Un script perso ou un agent maison qui lit ta boîte Gmail via l'API classique pourrait cesser de fonctionner : à vérifier avant février.",
+    "source": {
+     "nom": "AI Weekly",
+     "url": "https://aiweekly.co/alerts/google-ai-agents-must-use-mcp-for-gmail-drive-from-feb-1",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://aiweekly.co/sites/default/files/og-cards/alert-28186-8024b549bf.png",
+     "credit": "Image : AI Weekly",
+     "alt": "Carte d'actualité sur Google, MCP et Workspace"
+    }
+   },
+   {
+    "id": "ia-gemini-live-duplex",
+    "tags": [
+     "Google",
+     "Voix",
+     "Modèle"
+    ],
+    "titre": "Gemini Live Duplex 1 : une IA vocale qui écoute et regarde pendant qu'elle parle",
+    "chapo": "Google lance son premier modèle en « full-duplex », surtout optimisé pour l'anglais.",
+    "texte": [
+     "Gemini Live Duplex 1 peut continuer à écouter et à analyser l'image pendant qu'il répond, au lieu d'attendre son tour. Google publie aussi **Gemini Live 1** pour les agents vocaux en production, dans plus de 70 langues ; c'est lui qui alimente Gemini Live sur mobile.",
+     "Les deux modèles sont disponibles dans Google AI Studio et l'API Live Interactions."
+    ],
+    "source": {
+     "nom": "The Neuron",
+     "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "ia-anthropic-rust-sdk",
+    "tags": [
+     "Anthropic",
+     "Rust",
+     "SDK",
+     "Bêta"
+    ],
+    "titre": "Claude a enfin un SDK Rust officiel, en bêta publique",
+    "chapo": "`cargo add anthropic` et c'est parti, avec streaming, sorties structurées et traçage OpenTelemetry.",
+    "texte": [
+     "Anthropic publie un SDK Rust (licence Apache-2.0) pour l'API Claude : requêtes typées, streaming, sorties structurées, nouvelles tentatives automatiques, pagination. Il cible aussi Amazon Bedrock, Google Cloud et Microsoft Foundry, et couvre les Claude Managed Agents.",
+     "C'est une bêta : des changements cassants restent possibles avant la 1.0."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/anthropics/anthropic-sdk-rust",
+     "date": "17 déc. 2026"
+    },
+    "github": {
+     "repo": "anthropics/anthropic-sdk-rust",
+     "etoiles": 163,
+     "langage": "Rust",
+     "licence": "Apache-2.0",
+     "cree_le": "28/11/2026"
+    }
+   }
+  ],
+  "github": [
+   {
+    "id": "gh-ace-music",
+    "tags": [
+     "Musique",
+     "IA locale",
+     "MLX",
+     "vLLM"
+    ],
+    "titre": "ACE Music V1 Flash : générer des chansons entières sur ta propre machine",
+    "chapo": "Du texte à la chanson complète, en local, plus vite que la lecture.",
+    "texte": [
+     "Le projet combine un petit modèle de langue « bouclé » de 2 milliards de paramètres, un DiT et un décodeur audio. Il tourne avec MLX (Mac), PyTorch/vLLM ou C++, et le flux audio arrive plus vite qu'il ne se joue, d'après ses auteurs.",
+     "Plus de 4 200 étoiles en une semaine pour une organisation qui a son propre site (acemusic.ai)."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+    },
+    "github": {
+     "repo": "ACE-Music/ACE-Music-V1-Flash",
+     "etoiles": 4230,
+     "langage": "Python",
+     "licence": "Apache-2.0",
+     "cree_le": "11/12/2026"
+    },
+    "attention": "Dépôt de moins d'une semaine : description tirée de la fiche GitHub, README non vérifié ici. Teste dans une VM ou un conteneur."
+   },
+   {
+    "id": "gh-blood",
+    "tags": [
+     "Langage",
+     "Compilateur",
+     "Systèmes"
+    ],
+    "titre": "Blood : un langage système sans `unsafe` qui se compile lui-même",
+    "chapo": "Effets typés, sémantique par valeur et types raffinés : une alternative expérimentale à Rust.",
+    "texte": [
+     "Blood promet un langage de programmation système **sans aucun bloc `unsafe`**, avec des effets algébriques typés et un compilateur auto-hébergé (écrit en Blood). Site officiel : blood-lang.org.",
+     "Plus de 2 400 étoiles en six jours. Projet jeune : à suivre par curiosité plutôt qu'à mettre en production."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/anomalyco/blood"
+    },
+    "github": {
+     "repo": "anomalyco/blood",
+     "etoiles": 2412,
+     "langage": "",
+     "licence": "MIT",
+     "cree_le": "12/12/2026"
+    },
+    "attention": "Dépôt de moins d'une semaine : description tirée de la fiche GitHub, README non vérifié ici. Teste dans une VM ou un conteneur."
+   },
+   {
+    "id": "gh-deskdive",
+    "tags": [
+     "Agent IA",
+     "Rust",
+     "Linux",
+     "Ollama"
+    ],
+    "titre": "DeskDive : piloter son bureau à la voix, en 17 Mo de Rust et sous Linux",
+    "chapo": "Le clone de Skydive le plus léger de la vague, compatible Ollama pour rester en local.",
+    "texte": [
+     "Après Freefall, les alternatives libres à **OpenAI Skydive** se multiplient. DeskDive se distingue par sa taille (~17 Mo), sa prise en charge de Linux, Windows et macOS, et son choix de modèles : DeepSeek, Gemini Live, Ollama ou n'importe quel autre, plus un serveur MCP en stdio.",
+     "Près de 2 500 étoiles en trois jours. Un agent qui clique à ta place a accès à tout ton écran : à essayer sur un compte ou une VM de test."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/lymvista/DeskDive"
+    },
+    "github": {
+     "repo": "lymvista/DeskDive",
+     "etoiles": 2484,
+     "langage": "Rust",
+     "licence": "Apache-2.0",
+     "cree_le": "15/12/2026"
+    },
+    "attention": "Dépôt de moins d'une semaine : description tirée de la fiche GitHub, README non vérifié ici. Teste dans une VM ou un conteneur."
+   },
+   {
+    "id": "gh-model-bunker",
+    "tags": [
+     "Self-hosted",
+     "NAS",
+     "LLM",
+     "rclone"
+    ],
+    "titre": "model-bunker : archiver les meilleurs modèles d'IA ouverts sur ton NAS",
+    "chapo": "Une sélection par niveau de matériel, à copier sur SSD, NAS ou cloud chiffré.",
+    "texte": [
+     "Le dépôt propose d'archiver des modèles à poids ouverts (Qwen 4, Gemma 4…) classés selon le matériel qui peut les faire tourner, vers un SSD USB, un NAS ou un stockage cloud chiffré avec `rclone crypt`. Il fournit aussi une « skill » pour agent.",
+     "Petit projet (70 étoiles) d'un auteur qui documente la démarche sur son blog : une bonne idée pour un NAS qui a de la place."
+    ],
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/SaschaHeyer/model-bunker"
+    },
+    "github": {
+     "repo": "SaschaHeyer/model-bunker",
+     "etoiles": 70,
+     "langage": "Shell",
+     "licence": "MIT",
+     "cree_le": "11/12/2026"
+    },
+    "attention": "Dépôt de moins d'une semaine : description tirée de la fiche GitHub, README non vérifié ici. Teste dans une VM ou un conteneur."
+   }
+  ],
+  "jeux": [
+   {
+    "id": "jeux-midnight-club-la",
+    "tags": [
+     "Recompilation",
+     "Xbox 360",
+     "ReXGlue",
+     "Linux"
+    ],
+    "titre": "Midnight Club: Los Angeles tourne nativement sur PC grâce à une recompilation statique",
+    "chapo": "Le jeu de course de Rockstar (2008) sort de la Xbox 360, sans émulateur.",
+    "texte": [
+     "**LARecomp**, de mzzvxm, recompile le code Xbox 360 du jeu en programme PC natif avec le SDK ReXGlue. Licence GPL-3.0, environ 100 Mo, des builds pour Windows et Linux x86-64 d'après la fiche (vérifie sur la page des versions laquelle correspond à ton système).",
+     "Le projet ne distribue **aucun fichier du jeu** : il faut ta propre copie (la fiche cite la Complete Edition), à extraire dans un dossier vide hors de Program Files avant d'y pointer le programme."
+    ],
+    "source": {
+     "nom": "PCPort",
+     "url": "https://pcport.org/en/game/midnight-club-los-angeles-pc-port",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://pcport.org/en/game/midnight-club-los-angeles-pc-port/opengraph-image?d1c4533e6f5cd6c3",
+     "credit": "Image : PCPort",
+     "alt": "Fiche du portage PC de Midnight Club: Los Angeles"
+    }
+   }
+  ],
+  "selfhosted": [
+   {
+    "id": "sh-portainer-2456",
+    "criticite": "elevee",
+    "tags": [
+     "Portainer",
+     "LTS",
+     "Go",
+     "Sécurité"
+    ],
+    "titre": "Portainer 2.45.6 LTS : correctifs de sécurité sur la connexion LDAP/OAuth",
+    "chapo": "Mise à jour à faire : authentification, verrouillage des instances non initialisées et droits sur `docker commit`.",
+    "texte": [
+     "La version publiée le 17 décembre corrige la connexion par nom d'utilisateur externe (LDAP/OAuth), le verrouillage d'une instance pas encore initialisée et le contrôle d'accès au commit de conteneur. Elle passe aussi à Go 1.26.12 et met à jour `x/net`, `x/crypto` et `swag` pour plusieurs CVE.",
+     "Côté bugs, elle supprime un délai de 30 secondes au redéploiement des stacks Swarm (depuis 2.44.0). Rien de retiré ni de cassant annoncé ; Podman 5 et 6 restent pris en charge en mode rootful uniquement."
+    ],
+    "source": {
+     "nom": "Releasebot",
+     "url": "https://releasebot.io/updates/portainer",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "sh-redis-suite",
+    "criticite": "elevee",
+    "tags": [
+     "Redis",
+     "Chaîne d'approvisionnement",
+     "APT",
+     "Clé de signature"
+    ],
+    "titre": "Redis, suite : des données clients exfiltrées et une nouvelle clé de signature à installer",
+    "chapo": "Fait nouveau : 26 bases clientes de l'offre d'entrée de gamme sont concernées, et la clé APT/RPM a changé.",
+    "texte": [
+     "Redis détaille l'attaque : accès le 13 décembre via un service de résultats de tests, puis, le 14, un jeton GitHub volé qui pousse des workflows vidant les secrets CI/CD sur neuf dépôts publics. **8,4 Mo** ont été exfiltrés, liés aux sauvegardes de **26 bases clientes** de l'offre d'entrée. Aucune bibliothèque cliente officielle n'est touchée ; le fournisseur Terraform Redis Cloud 2.21.0 est encore en vérification.",
+     "L'ancienne clé qui signait les paquets de Redis open source est **remplacée** par de nouvelles clés APT et RPM, désormais gérées dans AWS KMS. Si tu installes Redis depuis leurs dépôts, retire l'ancienne clé et configure la nouvelle."
+    ],
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.securityweek.com/wp-content/uploads/2026/12/Redis.jpeg",
+     "credit": "Image : SecurityWeek",
+     "alt": "Logo Redis"
+    }
+   },
+   {
+    "id": "sh-virtualbox-fork",
+    "tags": [
+     "VirtualBox",
+     "Fork",
+     "Virtualisation"
+    ],
+    "titre": "VirtualBox : d'anciens développeurs envisagent un fork pour éviter qu'il ne « périsse »",
+    "chapo": "Fait nouveau après les signes d'abandon par Oracle : une relève communautaire se prépare.",
+    "texte": [
+     "Alexander Eichner, ancien développeur de VirtualBox, explique à titre personnel qu'un fork sous un autre nom est à l'étude, cosigné par deux autres anciens d'Oracle. Presque tout le code utile est déjà libre : le pack d'extension propriétaire ne contient plus que la ROM PXE d'Intel et l'intégration OCI.",
+     "Ni nom, ni date : le projet prendra du temps. D'ici là, pour un homelab, Proxmox ou KVM/QEMU restent les valeurs sûres."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/VirtualBox-Fork-Likely",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.phoronix.net/image.php?id=2024&image=virtualbox_71_2",
+     "credit": "Image : Phoronix",
+     "alt": "Capture de VirtualBox"
+    }
+   }
+  ],
+  "tech": [
+   {
+    "id": "tech-systemd-263",
+    "tags": [
+     "systemd",
+     "Rust",
+     "Linux"
+    ],
+    "titre": "systemd 263 : premier code Rust et journaux lus 1,7 fois plus vite",
+    "chapo": "Rust arrive en périphérie du projet, pas encore dans le cœur.",
+    "texte": [
+     "Cette version est la première où des programmes de systemd peuvent être écrits en **Rust**. `journalctl` lit et vérifie les gros journaux environ **1,7 fois plus vite**, `systemd-resolved` vérifie les signatures DNSSEC post-quantiques ML-DSA-44, et `systemd-networkd` et `networkctl` fusionnent en un seul binaire.",
+     "Côté sécurité : réglages `SecureBits=` et `IOuringFilter=`, autorisation automatique Thunderbolt/USB4 quand la protection DMA par IOMMU est active, et `systemd-report` sait remonter température, espace libre et santé SMART/NVMe."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/systemd-263",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.phoronix.net/image.php?id=2026&image=systemd_263",
+     "credit": "Image : Phoronix",
+     "alt": "Logo systemd"
+    }
+   },
+   {
+    "id": "tech-intel-xe3-mesa",
+    "tags": [
+     "Intel",
+     "Mesa",
+     "Vulkan",
+     "Linux"
+    ],
+    "titre": "Intel Xe3 sous Linux : jusqu'à 12,6 % de performances en plus avec une ligne de code",
+    "chapo": "Mesa 27.0 change la taille des sous-groupes Vulkan pour Panther Lake et Wildcat Lake.",
+    "texte": [
+     "Une modification fusionnée dans Mesa 27.0-devel fait passer le pilote Vulkan ANV à des sous-groupes de 32 sur Xe3 et suivants. Gains mesurés : +12,6 % sur un Elder Scrolls, +8,5 % sur A Plague Tale, +5,2 % sur Returnal, autour de 1 % ailleurs.",
+     "Mesa 27.0 est attendu vers la mi-premier trimestre."
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Intel-Xe3-Subgroup-32",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.phoronix.net/image.php?id=2026&image=xe3_perf_1",
+     "credit": "Image : Phoronix",
+     "alt": "Graphique de performances Intel Xe3"
+    }
+   }
+  ],
+  "regle": [
+   {
+    "id": "regle-pubs-espionnes-ue",
+    "tags": [
+     "Parlement européen",
+     "Logiciels espions",
+     "Publicité"
+    ],
+    "titre": "Logiciels espions via la pub en ligne : la Commission interpellée par les eurodéputés",
+    "chapo": "Des publicités liées à des vendeurs de spyware ont atteint les réseaux des institutions européennes.",
+    "texte": [
+     "Le 17 décembre à Strasbourg, des eurodéputés ont questionné la Commission sur les logiciels espions livrés par des publicités, **sans clic**. Un rapport du Citizen Lab désigne la société publicitaire Discover-Tech comme lien entre ce secteur et des vendeurs comme Candiru, et a repéré ses publicités sur les réseaux du Parlement, de la Commission et du Conseil.",
+     "Une publicité affichée ne prouve pas qu'un appareil a été infecté. Google a exclu Discover-Tech de ses plateformes, IAB Europe l'a suspendue ; les chercheurs demandent une enquête sur tout l'écosystème publicitaire."
+    ],
+    "source": {
+     "nom": "Euronews",
+     "url": "https://fr.euronews.com/2026/12/17/commission-europeenne-mise-en-cause-pour-des-pubs-en-ligne-infectees-ayant-atteint-lue",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://images.euronews.com/articles/stories/10/02/77/65/1200x675_cmsv2_04da03a2-ec0d-5115-b142-181cce50d990-10027765.jpg",
+     "credit": "Image : Euronews",
+     "alt": "Illustration de l'article Euronews"
+    }
+   }
+  ],
+  "bonsplans": [
+   {
+    "id": "bp-epic-sandrock",
+    "tags": [
+     "Epic",
+     "Gratuit",
+     "Aujourd'hui"
+    ],
+    "titre": "Epic : My Time at Sandrock gratuit jusqu'à 17 h, puis troisième jeu mystère",
+    "chapo": "Le deuxième cadeau des fêtes est une simulation de vie post-apocalyptique très bien notée.",
+    "texte": [
+     "*My Time at Sandrock* est à récupérer sur l'Epic Games Store jusqu'à aujourd'hui **17 h (heure de Paris)**, heure habituelle de bascule des cadeaux. Le troisième jeu mystère sera dévoilé au même moment, pour 24 heures ; son nom n'est pas connu.",
+     "Les soldes d'hiver Steam, lancées hier soir, courent jusqu'au 4 janvier."
+    ],
+    "source": {
+     "nom": "Notebookcheck",
+     "url": "https://www.notebookcheck.net/Epic-Games-Store-reveals-second-mystery-free-game-of-the-holiday-season-and-it-s-a-post-apocalyptic-life-sim-RPG.1481905.0.html",
+     "date": "17 déc. 2026"
+    },
+    "image": {
+     "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Epic-Games-Store-second-mystery-free-game-of-the-holiday-season.jpg",
+     "credit": "Image : Notebookcheck",
+     "alt": "Jeu gratuit de l'Epic Games Store"
+    }
+   }
+  ]
+ },
+ "vides": [],
+ "outil": {
+  "nom": "composer audit",
+  "description": "Vérifie les dépendances PHP d'un projet Composer contre les avis de sécurité connus (dont ceux de Drupal). Pratique après les correctifs de cette semaine pour repérer les paquets à mettre à jour ; il ne contrôle pas la version de PHP elle-même.",
+  "commande": "composer audit\ncomposer audit --locked --format=json",
+  "astuce": "`--locked` se base sur `composer.lock` sans avoir besoin du dossier `vendor/`. Dans un conteneur : `docker exec -w /var/www/html <conteneur> composer audit`. Disponible depuis Composer 2.4 (`composer self-update` sinon).",
+  "lien": "https://getcomposer.org/doc/03-cli.md#audit",
+  "github": {
+   "repo": "composer/composer",
+   "etoiles": 29595
+  }
+ },
+ "chiffre": {
+  "valeur": "22 %",
+  "legende": "des 591 804 sites Drupal qui affichent leur version tournaient début décembre sur une branche qui ne recevra pas le correctif de la faille JSON:API exploitée.",
+  "source": {
+   "nom": "BreachNews",
+   "url": "https://breachnews.com/cyber-attacks/drupal-jsonapi-cve-2026-154269-exploited/"
+  }
+ }
+}
