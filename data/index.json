@@ -1,6 +1,104 @@
 {
- "mis_a_jour": "2026-12-18T08:21:48",
+ "mis_a_jour": "2026-12-19T08:21:33",
  "editions": [
+  {
+   "date": "2026-12-19",
+   "numero": 8,
+   "test": false,
+   "titre_une": "Barracuda Email Security Gateway : une faille exploitée donne root, l'échéance CISA tombe demain",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-pingam",
+      "titre": "PingAM : une faille à 9,5 exploitée sur les installations auto-hébergées par défaut"
+     },
+     {
+      "id": "cyber-hpe-ilo",
+      "titre": "HPE iLO : 13 failles, dont un contournement d'authentification par IPMI"
+     },
+     {
+      "id": "cyber-nodejs-json-parse",
+      "titre": "Node.js 26 : un `JSON.parse()` piégé peut mener à l'exécution de code"
+     },
+     {
+      "id": "cyber-ardian",
+      "titre": "Ardian : le fonds parisien confirme un incident « majeur » et coupe sa plateforme investisseurs"
+     },
+     {
+      "id": "cyber-au10tix",
+      "titre": "AU10TIX : la fuite du vérificateur d'identité de Coinbase et Payoneer arrive devant la justice"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-mistral-5",
+      "titre": "Mistral 5 Nano et Flash : deux préversions aux poids téléchargeables, faites avec Nvidia"
+     },
+     {
+      "id": "ia-claude-conjectures",
+      "titre": "Claude Conjectures : 270 pistes de découvertes en biologie, et jusqu'à 100 M$ pour les tester"
+     },
+     {
+      "id": "ia-ecc-gpt",
+      "titre": "Un mathématicien de Tsinghua s'aide de GPT-6.3 Astra pour attaquer les courbes elliptiques"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-freefall",
+      "titre": "Freefall : parler à son ordinateur pour qu'il clique à ta place, en open source"
+     },
+     {
+      "id": "gh-rattle",
+      "titre": "Rattle : le langage « à la Rust » d'Anthropic qui prouve le code jusqu'au binaire"
+     },
+     {
+      "id": "gh-nomodem",
+      "titre": "NoModem : de la 4G sur un ESP32-S3 à 5 $, sans modem ni carte SIM"
+     },
+     {
+      "id": "gh-rustyard",
+      "titre": "Rustyard : une boutique d'applis pour remplacer tes outils par leurs équivalents en Rust"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-litellm",
+      "titre": "LiteLLM : n'importe quelle clé virtuelle pouvait lire la clé maître du proxy"
+     },
+     {
+      "id": "sh-keycloak",
+      "titre": "Keycloak : une preuve de concept publique pour une faille de session notée 9,6"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-apple-micron",
+      "titre": "Apple signe 8,5 milliards de dollars de mémoire avec Micron"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-plateup",
+      "titre": "Epic : PlateUp! gratuit jusqu'à 17 h, puis un nouveau jeu mystère"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Trivy"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "270 — pistes de découvertes en biologie publiées par Anthropic dans Claude Conjectures, tirées de 2,3 millions d'hypothèses produites par des agents Claude."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-18",
    "numero": 7,

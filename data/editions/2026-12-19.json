@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-19",
+ "numero": 8,
+ "periode": {
+  "debut": "2026-12-18T00:00:00+01:00",
+  "fin": "2026-12-19T08:30:00+01:00"
+ },
+ "genere_le": "2026-12-19T08:25:00+01:00",
+ "tldr": [
+  {
+   "texte": "**Barracuda ESG** : une injection de commande exploitée donne root sur la passerelle mail, correctif BNSF-40690 à vérifier.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**HPE iLO** : 13 failles dont une authentification contournable via IPMI, mets à jour le firmware.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "**LiteLLM** : une simple clé virtuelle pouvait lire la clé maître du proxy, corrigé en 1.114.1.",
+   "rubrique": "selfhosted"
+  },
+  {
+   "texte": "**Mistral 5 Nano et Flash** : deux modèles en préversion avec poids téléchargeables, conçus avec Nvidia.",
+   "rubrique": "ia"
+  },
+  {
+   "texte": "**Freefall** dépasse 31 000 étoiles en quatre jours : l'alternative libre à Skydive d'OpenAI.",
+   "rubrique": "github"
+  },
+  {
+   "texte": "**PlateUp!** gratuit sur Epic jusqu'à 17 h, puis un nouveau jeu mystère.",
+   "rubrique": "bonsplans"
+  }
+ ],
+ "une": {
+  "id": "une-barracuda-esg",
+  "rubrique": "cyber",
+  "criticite": "critique",
+  "tags": [
+   "CVE-2026-151754",
+   "Barracuda ESG",
+   "Exploitée",
+   "KEV CISA"
+  ],
+  "titre": "Barracuda Email Security Gateway : une faille exploitée donne root, l'échéance CISA tombe demain",
+  "chapo": "Mandiant a repéré des attaques ciblées contre la passerelle mail de Barracuda ; un correctif existe pour les firmwares 9.1 à 9.4.",
+  "texte": [
+   "**CVE-2026-151754** est une **injection de commande** dans un composant de l'interface web de l'Email Security Gateway qui traite des fichiers journaux, accessible **sans authentification**. Découverte par **Mandiant**, elle est déjà **exploitée** dans des attaques ciblées : Barracuda confirme qu'un nombre limité d'appareils ont été compromis, avec un accès **root**.",
+   "Le correctif porte le nom **BNSF-40690** et couvre les firmwares **9.1.x à 9.4.x** ; une partie du parc l'a reçu automatiquement. Selon RadioCSIRT, les versions 9.1.x et plus anciennes doivent passer en **9.4.0.033**.",
+   "La CISA a inscrit la faille à son catalogue **KEV** le 17 décembre, avec une date limite fixée au **20 décembre** pour les agences fédérales américaines. Le même lot contenait PingAM (voir plus bas) et la faille JSON:API de Drupal dont on parlait hier."
+  ],
+  "pourquoi": "Une passerelle mail voit passer tout le courrier de l'organisation : un attaquant root dessus peut lire, détourner ou piéger les messages. Barracuda ESG a déjà été la cible d'une campagne massive en 2023, au point que l'éditeur avait demandé de remplacer les boîtiers.",
+  "action": "Vérifie que BNSF-40690 est bien appliqué (ou passe en 9.4.0.033 sur les vieilles branches), puis cherche des traces de compromission : un correctif ne chasse pas un intrus déjà installé.",
+  "source": {
+   "nom": "SC Media",
+   "url": "https://www.scworld.com/brief/barracuda-releases-patches-for-actively-exploited-email-security-gateway-vulnerability",
+   "date": "18 déc. 2026"
+  }
+ },
+ "rubriques": {
+  "cyber": [
+   {
+    "id": "cyber-pingam",
+    "criticite": "critique",
+    "tags": [
+     "CVE-2026-133146",
+     "CVSS 9.5",
+     "PingAM",
+     "KEV CISA"
+    ],
+    "titre": "PingAM : une faille à 9,5 exploitée sur les installations auto-hébergées par défaut",
+    "chapo": "La CISA confirme des attaques contre le gestionnaire d'accès de Ping Identity, sans correctif public pour l'instant.",
+    "texte": [
+     "**CVE-2026-133146** (CVSS **9.5**) est un défaut de validation dans **PingAM**. Sont touchées les installations auto-hébergées laissées en configuration par défaut lorsque **l'inscription en libre-service** est exposée dans le royaume racine. Les versions **7.0.0 à 8.1.1** sont concernées.",
+     "La CISA l'a ajoutée au catalogue KEV le 17 décembre, échéance le **20 décembre**. L'avis de Ping exige un compte client, et aucune version corrigée n'est publiquement confirmée. Ironie du calendrier : le même jour, la CISA a **retiré** du catalogue deux failles PingIDM, faute de preuves suffisantes d'exploitation."
+    ],
+    "pourquoi": "PingAM gère l'authentification : le compromettre ouvre la porte à toutes les applications qu'il protège. Désactiver l'inscription en libre-service dans le royaume racine est la mesure immédiate.",
+    "source": {
+     "nom": "SecurityWeek",
+     "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+     "date": "18 déc. 2026"
+    }
+   },
+   {
+    "id": "cyber-hpe-ilo",
+    "criticite": "elevee",
+    "tags": [
+     "CVE-2026-155706",
+     "HPE iLO",
+     "CVSS 9.2",
+     "IPMI"
+    ],
+    "titre": "HPE iLO : 13 failles, dont un contournement d'authentification par IPMI",
+    "chapo": "HPE corrige iLO 5, 6 et 7 ; deux failles sont critiques, aucune n'est exploitée à ce jour.",
+    "texte": [
+     "Le bulletin **HPESBHF05205** publié le 18 décembre regroupe **13 CVE** : 2 critiques, 8 élevées, 3 moyennes. La plus grave, **CVE-2026-155706** (CVSS 4.0 : **9.2**), permet de contourner l'authentification à distance via **IPMI-over-LAN**. CVE-2026-155716 est une corruption mémoire dans le gestionnaire de mise à jour du firmware, déclenchable par un utilisateur privilégié avec un paquet piégé.",
+     "Versions corrigées : **iLO 7 v1.27**, **iLO 6 v1.80**, **iLO 5 v3.23**. HPE dit n'avoir connaissance d'aucune exploitation. Les failles ont été signalées par Dominique Bongard (Google Cloud)."
+    ],
+    "pourquoi": "Une carte iLO, c'est la main sur le serveur, même éteint. IPMI ne devrait jamais être joignable depuis un réseau non maîtrisé : si tu ne t'en sers pas, désactive-le.",
+    "source": {
+     "nom": "SecurityOnline",
+     "url": "https://securityonline.info/hpe-ilo-vulnerabilities-cve-2026-155706-cve-2026-155716/",
+     "date": "19 déc. 2026"
+    },
+    "image": {
+     "url": "https://securityonline.info/wp-content/uploads/2026/12/HPE-cve.webp",
+     "credit": "Image : SecurityOnline",
+     "alt": "Illustration HPE et vulnérabilités"
+    }
+   },
+   {
+    "id": "cyber-nodejs-json-parse",
+    "criticite": "elevee",
+    "tags": [
+     "CVE-2026-143945",
+     "CVSS 9.8",
+     "Node.js 26",
+     "V8"
+    ],
+    "titre": "Node.js 26 : un `JSON.parse()` piégé peut mener à l'exécution de code",
+    "chapo": "Une use-after-free dans V8 touche Node.js 26 jusqu'à 26.15.0 ; mets à jour en 26.15.1.",
+    "texte": [
+     "**CVE-2026-143945** (CVSS **9.8** selon SOC Prime) est une **use-after-free** dans l'implémentation de `JSON.parse()` du moteur V8. Un attaquant distant non authentifié pourrait aller jusqu'à exécuter du code. Sont touchés **Node.js 26.0.0 à 26.15.0** (corrigé en **26.15.1**) et les alphas de Node.js 27 (corrigé en 27.0.0-alpha.0.4.0). **Node.js 22 et 24 ne sont pas concernés.**",
+     "Pas d'exploitation constatée au 18 décembre, mais l'équipe Node.js a reproduit une preuve de concept privée contre 26.15.0. La faille est créditée à Tyler Nighswander, avec Claude et Anthropic Research."
+    ],
+    "pourquoi": "Parser du JSON venu du réseau, c'est ce que fait n'importe quelle API Node. Si tes images Docker suivent `node:26`, reconstruis-les.",
+    "source": {
+     "nom": "SOC Prime",
+     "url": "https://socprime.com/fr/blog/cve-2026-143945-analyse/",
+     "date": "18 déc. 2026"
+    },
+    "image": {
+     "url": "https://socprime.com/wp-content/uploads/CVE-2026-143945.jpg",
+     "credit": "Image : SOC Prime",
+     "alt": "Illustration de la CVE-2026-143945 dans Node.js"
+    }
+   },
+   {
+    "id": "cyber-ardian",
+    "criticite": "surveiller",
+    "tags": [
+     "Ardian",
+     "WhiteArmor",
+     "Incident"
+    ],
+    "titre": "Ardian : le fonds parisien confirme un incident « majeur » et coupe sa plateforme investisseurs",
+    "chapo": "Le groupe WhiteArmor revendique 581 Go de données ; Ardian n'a confirmé ni vol ni rançon.",
+    "texte": [
+     "Le gestionnaire d'actifs **Ardian** a reconnu le 17 décembre un incident de cybersécurité « majeur » touchant une partie de ses systèmes internes, et a mis **Trustview**, sa plateforme destinée aux investisseurs, hors ligne sans date de retour.",
+     "Le groupe **WhiteArmor**, actif depuis octobre et qui a aussi revendiqué Maersk et Foxconn, affirme avoir dérobé **581 Go** ; la presse évoque une rançon de 10 millions de dollars en crypto. Reuters n'a pas pu authentifier l'échantillon publié."
+    ],
+    "source": {
+     "nom": "Shattered",
+     "url": "https://shattered.io/fr/ardian-cyberattaque-trustview-hors-ligne-whitearmor-revendication/",
+     "date": "18 déc. 2026"
+    }
+   },
+   {
+    "id": "cyber-au10tix",
+    "criticite": "surveiller",
+    "tags": [
+     "AU10TIX",
+     "KYC",
+     "Fuite",
+     "Coinbase"
+    ],
+    "titre": "AU10TIX : la fuite du vérificateur d'identité de Coinbase et Payoneer arrive devant la justice",
+    "chapo": "Deux actions de groupe ont été déposées le 18 décembre aux États-Unis après le piratage de ce prestataire KYC.",
+    "texte": [
+     "**AU10TIX**, qui vérifie les pièces d'identité pour de nombreux services financiers, a confirmé une intrusion détectée le **25 novembre** via une faille de sa plateforme. Coinbase a rompu avec lui ; **Payoneer** signale le téléchargement de copies de pièces d'identité et de selfies ; **Saxo Bank** évoque des documents consultés ou téléchargés.",
+     "Booking.com et FXCM sont soupçonnés d'être touchés, sans attribution officielle. Deux actions de groupe ont été déposées le 18 décembre, l'une contre AU10TIX au Texas, l'autre contre Booking au Connecticut."
+    ],
+    "pourquoi": "Une pièce d'identité avec selfie, c'est le kit idéal pour l'usurpation d'identité. Si tu utilises un de ces services, méfie-toi des demandes de « re-vérification » dans les semaines à venir.",
+    "source": {
+     "nom": "FrenchBreaches",
+     "url": "https://frenchbreaches.com/blog/au10tix-cyberattaque-fuite-donnees-kyc-clients",
+     "date": "18 déc. 2026"
+    }
+   }
+  ],
+  "ia": [
+   {
+    "id": "ia-mistral-5",
+    "tags": [
+     "Mistral",
+     "Open weights",
+     "Nvidia"
+    ],
+    "titre": "Mistral 5 Nano et Flash : deux préversions aux poids téléchargeables, faites avec Nvidia",
+    "chapo": "La start-up française dévoile ses premiers modèles de génération 5, pensés pour tourner sur peu de matériel.",
+    "texte": [
+     "**Mistral 5 Nano** n'active que **7 milliards** de ses **95 milliards** de paramètres par requête et tient sur **un seul GPU Nvidia Hopper**. Le second modèle, publié sur Hugging Face sous le nom *NemoChonk Flash*, compte **422 milliards** de paramètres dont **24 milliards** actifs.",
+     "Les deux sont des **préversions** et leurs poids sont téléchargeables. Ils ont été développés avec Nvidia."
+    ],
+    "source": {
+     "nom": "The Neuron",
+     "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/",
+     "date": "18 déc. 2026"
+    }
+   },
+   {
+    "id": "ia-claude-conjectures",
+    "tags": [
+     "Anthropic",
+     "Biologie",
+     "Découvertes"
+    ],
+    "titre": "Claude Conjectures : 270 pistes de découvertes en biologie, et jusqu'à 100 M$ pour les tester",
+    "chapo": "Anthropic publie un catalogue ouvert d'hypothèses produites par des milliers d'agents Claude.",
+    "texte": [
+     "Pendant deux mois, des milliers d'agents Claude ont fouillé des données publiques d'ADN et de protéines : **2,3 millions** de pistes initiales, filtrées en un catalogue public de **270 découvertes potentielles**, non encore relues par des pairs.",
+     "Anthropic propose jusqu'à **100 millions de dollars** de subventions aux équipes qui veulent les vérifier en laboratoire : un projet retenu peut obtenir au départ 120 000 $ et 100 000 $ de crédits Claude."
+    ],
+    "source": {
+     "nom": "The Neuron",
+     "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/",
+     "date": "18 déc. 2026"
+    }
+   },
+   {
+    "id": "ia-ecc-gpt",
+    "tags": [
+     "Cryptographie",
+     "Courbes elliptiques",
+     "GPT-6.3 Astra"
+    ],
+    "titre": "Un mathématicien de Tsinghua s'aide de GPT-6.3 Astra pour attaquer les courbes elliptiques",
+    "chapo": "La méthode théorique ne casse pas la cryptographie réelle, mais l'IA a participé à la recherche.",
+    "texte": [
+     "Selon le Financial Times, un mathématicien de l'université **Tsinghua** a utilisé **GPT-6.3 Astra** via Codex pour développer une méthode théorique contre la **cryptographie sur courbes elliptiques** (ECC), celle qui protège TLS, SSH ou les cryptomonnaies.",
+     "La méthode n'est **pas assez rapide** pour casser des clés réelles aujourd'hui. Bruce Schneier a lui aussi relevé ces nouveaux résultats de cryptanalyse sur son blog."
+    ],
+    "source": {
+     "nom": "The Neuron",
+     "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/",
+     "date": "18 déc. 2026"
+    }
+   }
+  ],
+  "github": [
+   {
+    "id": "gh-freefall",
+    "tags": [
+     "Python",
+     "Agent vocal",
+     "macOS"
+    ],
+    "titre": "Freefall : parler à son ordinateur pour qu'il clique à ta place, en open source",
+    "chapo": "Plus de 31 000 étoiles en quatre jours pour cette alternative libre à Skydive d'OpenAI.",
+    "texte": [
+     "**Freefall** est un agent qui écoute ta voix et regarde ton écran, puis agit : il commence même avant que tu aies fini ta phrase et confie les petites décisions à un modèle rapide, le gros modèle se contentant de planifier. Il fonctionne avec OpenAI, Anthropic, Gemini, OpenRouter ou **un modèle local**.",
+     "La version **0.3.0** (17 décembre) vise macOS 14+ sur Apple Silicon ; Windows (MSI non signé) et Linux (AppImage) sont en préversion."
+    ],
+    "github": {
+     "repo": "walidboulanouar/freefall",
+     "etoiles": 31527,
+     "langage": "Python",
+     "licence": "MIT",
+     "cree_le": "15/12/2026"
+    },
+    "attention": "Dépôt créé il y a quatre jours, par un auteur peu connu, avec un binaire Windows non signé : un agent qui voit ton écran et contrôle ta souris mérite une lecture du code avant installation.",
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/walidboulanouar/freefall",
+     "date": "15 déc. 2026"
+    }
+   },
+   {
+    "id": "gh-rattle",
+    "tags": [
+     "Rust",
+     "Vérification formelle",
+     "Anthropic"
+    ],
+    "titre": "Rattle : le langage « à la Rust » d'Anthropic qui prouve le code jusqu'au binaire",
+    "chapo": "Un aperçu de recherche, non maintenu, mais déjà 12 700 étoiles en deux jours.",
+    "texte": [
+     "**Rattle** est un langage proche de Rust, à types dépendants : chaque fonction porte des contrats `requires`/`ensures`, et l'objectif est de vérifier un programme **jusqu'aux octets de l'exécutable** sur le processeur cible. Le dépôt contient aussi **AnTT**, l'assistant de preuve, et un modèle formel du x86 et des processus Linux.",
+     "Promesses : des compilations de debug **10 fois plus rapides que Rust** et un backend O3 vérifié qui rivalise avec LLVM. L'idée affichée : quand les IA écrivent l'essentiel du code, la preuve formelle devient le garde-fou. Le projet prévient qu'il n'est ni audité ni ouvert aux contributions."
+    ],
+    "github": {
+     "repo": "anthropics/rattle",
+     "etoiles": 12697,
+     "langage": "Rust",
+     "licence": "Apache-2.0",
+     "cree_le": "17/12/2026"
+    },
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/anthropics/rattle",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "gh-nomodem",
+    "tags": [
+     "C",
+     "ESP32",
+     "LTE",
+     "SDR"
+    ],
+    "titre": "NoModem : de la 4G sur un ESP32-S3 à 5 $, sans modem ni carte SIM",
+    "chapo": "La radio Wi-Fi du microcontrôleur devient une radio logicielle capable de parler LTE.",
+    "texte": [
+     "**NoModem** détourne la radio Wi-Fi de l'**ESP32-S3** en radio logicielle (SDR) qui lit et émet des échantillons I/Q bruts. Par-dessus, une pile LTE reprise en partie de **srsRAN** et une **SoftSIM** (un profil SIM sous forme de fichier). Résultat : la carte s'inscrit sur un vrai réseau mobile, reçoit une adresse IP et tu utilises des sockets TCP/UDP ordinaires.",
+     "Le mode 10 MHz fonctionne, le 20 MHz est expérimental. N'importe quelle carte ESP32-S3 devrait faire l'affaire."
+    ],
+    "github": {
+     "repo": "jonathanmuller/NoModem",
+     "etoiles": 3037,
+     "langage": "C",
+     "licence": "AGPL-3.0",
+     "cree_le": "17/12/2026"
+    },
+    "attention": "Dépôt de deux jours. Émettre sur des fréquences LTE est encadré par la loi : à réserver aux tests avec un opérateur et une SoftSIM légitimes.",
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/jonathanmuller/NoModem",
+     "date": "17 déc. 2026"
+    }
+   },
+   {
+    "id": "gh-rustyard",
+    "tags": [
+     "Rust",
+     "Gestionnaire de paquets",
+     "MCP"
+    ],
+    "titre": "Rustyard : une boutique d'applis pour remplacer tes outils par leurs équivalents en Rust",
+    "chapo": "Un magasin et gestionnaire de paquets libre, avec serveur MCP et API REST.",
+    "texte": [
+     "**Rustyard** recense des alternatives écrites en Rust aux programmes courants (Zed pour VS Code, ripgrep pour grep, RustDesk pour TeamViewer…) et sait les installer et les mettre à jour. Il expose aussi un **serveur MCP** pour les agents IA et une API REST."
+    ],
+    "github": {
+     "repo": "rustyardorg/rustyard",
+     "etoiles": 456,
+     "langage": "Rust",
+     "licence": "MIT",
+     "cree_le": "14/12/2026"
+    },
+    "attention": "Projet de moins d'une semaine : vérifie d'où viennent les binaires qu'il installe.",
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/rustyardorg/rustyard",
+     "date": "14 déc. 2026"
+    }
+   }
+  ],
+  "jeux": [],
+  "selfhosted": [
+   {
+    "id": "sh-litellm",
+    "criticite": "critique",
+    "tags": [
+     "LiteLLM",
+     "GHSA-6g5v-v6mm-qqfv",
+     "CVSS 9.9"
+    ],
+    "titre": "LiteLLM : n'importe quelle clé virtuelle pouvait lire la clé maître du proxy",
+    "chapo": "Le proxy IA auto-hébergé corrige une faille notée 9,9, signalée en octobre.",
+    "texte": [
+     "Une différence d'interprétation de l'en-tête `Content-Type` permettait à une **clé virtuelle** à faibles droits de récupérer la **clé maître**, les variables d'environnement et l'adresse de la base. L'avis porte la référence **GHSA-6g5v-v6mm-qqfv** ; le score de 9,9 vient de Vero Security, qui l'a trouvée.",
+     "Versions corrigées publiées le 18 décembre : **1.108.33, 1.112.9, 1.113.7 et 1.114.1**. Contournement en attendant : rejeter les requêtes dont l'en-tête `Content-Type` n'est pas entièrement en minuscules. Aucune attaque n'était signalée."
+    ],
+    "pourquoi": "La clé maître d'un proxy LiteLLM donne accès à toutes tes clés d'API d'IA payantes. Si tu distribues des clés virtuelles à d'autres (famille, collègues, services), mets à jour maintenant.",
+    "source": {
+     "nom": "Trend and Ticker",
+     "url": "https://trendandticker.com/news/technology/2026-12-19/litellm-proxy-flaw-master-key-patch-72-days",
+     "date": "19 déc. 2026"
+    },
+    "image": {
+     "url": "https://trendandticker.com/img/litellm-vulnerability-lets-virtual-keys-read-master-key.jpg",
+     "credit": "Image : Trend and Ticker",
+     "alt": "Illustration de la faille LiteLLM"
+    }
+   },
+   {
+    "id": "sh-keycloak",
+    "criticite": "elevee",
+    "tags": [
+     "Keycloak",
+     "CVE-2026-127227",
+     "PoC public"
+    ],
+    "titre": "Keycloak : une preuve de concept publique pour une faille de session notée 9,6",
+    "chapo": "Le défaut touche le suivi des sessions lors des connexions fédérées ; corrigé en 26.8.3.",
+    "texte": [
+     "**CVE-2026-127227** est une erreur de suivi de session dans les **connexions fédérées** de Keycloak. Red Hat la note **9.6**, le CERT-FR **9.8**. Une **preuve de concept est publique depuis le 18 décembre**, ce qui rapproche nettement le risque d'exploitation.",
+     "La correction est dans **Keycloak 26.8.3**."
+    ],
+    "pourquoi": "Keycloak est souvent le SSO d'un homelab (devant Grafana, Portainer, Nextcloud…). Une PoC publique, c'est le signal pour mettre à jour l'image sans attendre.",
+    "source": {
+     "nom": "RadioCSIRT",
+     "url": "https://www.radiocsirt.org/podcast/ep-823-barracuda-esg-drupal-core-flash-info-du-vendredi-18-decembre-2026/",
+     "date": "18 déc. 2026"
+    }
+   }
+  ],
+  "tech": [
+   {
+    "id": "tech-apple-micron",
+    "tags": [
+     "Mémoire",
+     "Apple",
+     "Micron"
+    ],
+    "titre": "Apple signe 8,5 milliards de dollars de mémoire avec Micron",
+    "chapo": "Pendant que les géants chinois de l'IA cherchent au contraire à réduire leurs commandes.",
+    "texte": [
+     "Apple et Micron ont annoncé le 18 décembre un accord de **8,5 milliards de dollars** sur des puces mémoire. Dans le même temps, Alibaba, ByteDance et Tencent voudraient réduire leurs engagements d'achat auprès de Samsung et SK Hynix.",
+     "Un signal à suivre pour les prix de la RAM et des SSD, tirés vers le haut depuis des mois par la demande des centres de données IA."
+    ],
+    "source": {
+     "nom": "The Neuron",
+     "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/",
+     "date": "18 déc. 2026"
+    }
+   }
+  ],
+  "regle": [],
+  "bonsplans": [
+   {
+    "id": "bp-epic-plateup",
+    "tags": [
+     "Epic Games",
+     "Gratuit",
+     "PlateUp!"
+    ],
+    "titre": "Epic : PlateUp! gratuit jusqu'à 17 h, puis un nouveau jeu mystère",
+    "chapo": "Le jeu de gestion de restaurant en coopération (19,99 $ d'habitude) est à récupérer avant samedi 17 h.",
+    "texte": [
+     "**PlateUp!** est offert sur l'Epic Games Store jusqu'au **samedi 19 décembre à 17 h** (heure de Paris). Une fois récupéré, il reste dans ta bibliothèque.",
+     "À 17 h, un nouveau **jeu mystère** prend le relais pour 24 heures. Les soldes d'hiver d'Epic durent jusqu'au 7 janvier."
+    ],
+    "source": {
+     "nom": "Kyber's Corner",
+     "url": "https://kyberscorner.com/epic-games-free-game-december-18-2026/",
+     "date": "18 déc. 2026"
+    },
+    "image": {
+     "url": "https://i0.wp.com/kyberscorner.com/wp-content/uploads/2026/12/EGS-Free-Games-Dec-18-2026-v1.png?fit=1200%2C675&ssl=1",
+     "credit": "Image : Kyber's Corner",
+     "alt": "Visuel du jeu gratuit Epic du 18 décembre 2026"
+    }
+   }
+  ]
+ },
+ "vides": [
+  "jeux",
+  "regle"
+ ],
+ "outil": {
+  "nom": "Trivy",
+  "description": "Scanner de vulnérabilités d'Aqua Security pour images Docker, systèmes de fichiers et dépôts : il liste les paquets touchés par des CVE connues (Node.js, PHP, LiteLLM…) dans tes images.",
+  "commande": "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image node:26",
+  "astuce": "Ajoute `--severity CRITICAL,HIGH` pour n'afficher que l'essentiel, et lance-le sur chaque image de ta stack après un `docker compose pull`.",
+  "lien": "https://trivy.dev/"
+ },
+ "chiffre": {
+  "valeur": "270",
+  "legende": "pistes de découvertes en biologie publiées par Anthropic dans Claude Conjectures, tirées de 2,3 millions d'hypothèses produites par des agents Claude.",
+  "source": {
+   "nom": "The Neuron",
+   "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/"
+  }
+ }
+}
