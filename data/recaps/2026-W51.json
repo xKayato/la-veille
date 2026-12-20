@@ -1,0 +1,373 @@
+{
+  "semaine": "2026-W51",
+  "debut": "2026-12-14",
+  "fin": "2026-12-20",
+  "genere_le": "2026-12-20T08:38:00+01:00",
+  "intro": "Semaine chargée en failles exploitées sur des équipements exposés : Cisco ASA noté 10 sur 10, deux vagues sur VMware vCenter, Barracuda ESG puis Mitel MiCollab, avec à chaque fois des délais CISA de quelques jours. **NemesIIS** a continué de s'étendre, jusqu'à un ver autonome et au ministère américain de la Justice, pendant que les attaques menées ou assistées par l'IA (Citrix, Vite) devenaient un motif récurrent. Côté IA, Anthropic a lancé Claude Conjectures puis annoncé bloquer la recherche sur le pré-entraînement de LLM, et la France a définitivement adopté la loi « Résilience » qui transpose NIS 2.",
+  "top": [
+    {
+      "titre": "Cisco ASA et FTD : une faille 10/10 exploitée",
+      "resume": "Prise de contrôle root par le VPN sans compte ; la CISA ajoute 22 failles d'un coup au KEV.",
+      "date": "2026-12-16",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-17",
+        "id": "une-cisco-asa-kev"
+      }
+    },
+    {
+      "titre": "VMware vCenter : une deuxième faille à 9.8 exploitée",
+      "resume": "Les correctifs de novembre ne suffisaient pas ; trois jours laissés par la CISA.",
+      "date": "2026-12-15",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-16",
+        "id": "une-vcenter-kev"
+      }
+    },
+    {
+      "titre": "NemesIIS devient un ver",
+      "resume": "Propagation autonome, arrivée des rançongiciels, Trend Micro puis le DOJ touchés.",
+      "date": "2026-12-15",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-16",
+        "id": "cyber-nemesiis-ver"
+      }
+    },
+    {
+      "titre": "Vite : la faille sert à voler les accès Claude Code et Codex",
+      "resume": "Un serveur de dev exposé suffit pour exécuter du code et aspirer les secrets des développeurs.",
+      "date": "2026-12-14",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-15",
+        "id": "une-vite-backdoor"
+      }
+    },
+    {
+      "titre": "Mitel MiCollab : 8 failles exploitées au KEV",
+      "resume": "Échéance CISA au 21 décembre ; passer en MiCollab 10.3.0.105.",
+      "date": "2026-12-18",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-20",
+        "id": "une-mitel-micollab"
+      }
+    }
+  ],
+  "rubriques": {
+    "cyber": [
+      {
+        "date": "2026-12-16",
+        "titre": "Dirty Wrap : root sous Linux et sortie de conteneur Docker",
+        "resume": "Exploit public, à corriger sur tous les hôtes Docker.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "cyber-dirty-wrap"
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "titre": "Oracle24Shell : 24 ans dans Oracle Database",
+        "resume": "Prise de contrôle sans mot de passe.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "cyber-oracle24shell"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "PHP corrige 15 failles dont 5 critiques",
+        "resume": "Images Docker et serveurs à mettre à jour.",
+        "ref": {
+          "date": "2026-12-18",
+          "id": "une-php-critiques"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "Barracuda ESG : root via une injection exploitée",
+        "resume": "Correctif BNSF-40690, échéance CISA au 20 décembre.",
+        "ref": {
+          "date": "2026-12-19",
+          "id": "une-barracuda-esg"
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "titre": "Cdiscount, Linxo, Floa, Scalingo : série d'incidents en France",
+        "resume": "Mots de passe captés, données bancaires et clés d'API exposées.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "cyber-scalingo"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "date": "2026-12-14",
+        "titre": "OpenAI publie 12 manuscrits de maths",
+        "resume": "Dont une preuve annoncée de l'hypothèse de Riemann étendue.",
+        "ref": {
+          "date": "2026-12-15",
+          "id": "ia-openai-maths"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "titre": "Claude Conjectures : 270 pistes en biologie",
+        "resume": "Tirées de 2,3 millions d'hypothèses d'agents Claude.",
+        "ref": {
+          "date": "2026-12-19",
+          "id": "ia-claude-conjectures"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "titre": "Mistral 5 Nano et Flash en préversion",
+        "resume": "Poids téléchargeables, conçus avec Nvidia.",
+        "ref": {
+          "date": "2026-12-19",
+          "id": "ia-mistral-5"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "titre": "Anthropic bloquera la recherche en pré-entraînement",
+        "resume": "À partir du prochain Opus, repli vers un ancien modèle.",
+        "ref": {
+          "date": "2026-12-20",
+          "id": "ia-anthropic-pretraining"
+        }
+      }
+    ],
+    "github": [
+      {
+        "date": "2026-12-15",
+        "titre": "Freefall dépasse 31 000 étoiles",
+        "resume": "Alternative libre à Skydive, l'agent vocal d'OpenAI.",
+        "ref": {
+          "date": "2026-12-19",
+          "id": "gh-freefall"
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "titre": "tabc : un conteneur Docker par onglet",
+        "resume": "Docker dans le navigateur.",
+        "ref": {
+          "date": "2026-12-16",
+          "id": "gh-tabc"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "NoModem : de la 4G sur un ESP32-S3",
+        "resume": "Sans modem ni carte SIM.",
+        "ref": {
+          "date": "2026-12-19",
+          "id": "gh-nomodem"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "titre": "MITNC : une licence MIT qui exclut Anthropic",
+        "resume": "Plus de 4 200 étoiles en un jour.",
+        "ref": {
+          "date": "2026-12-20",
+          "id": "gh-mitnc"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "date": "2026-12-15",
+        "titre": "Time Crisis 4 et d'autres jeux d'arcade portés sur PC",
+        "resume": "Portages natifs, ta copie du jeu reste nécessaire.",
+        "ref": {
+          "date": "2026-12-16",
+          "id": "jeux-arcade-recomp"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "Midnight Club: Los Angeles recompilé pour PC",
+        "resume": "Recompilation statique native.",
+        "ref": {
+          "date": "2026-12-18",
+          "id": "jeux-midnight-club-la"
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "titre": "Faugus Launcher gère GOG sous Linux sans Galaxy",
+        "resume": "Version 2.6.5.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "jeux-faugus-gog"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "date": "2026-12-14",
+        "titre": "Home Assistant 2026.12.2 à installer",
+        "resume": "Correctif de sécurité critique.",
+        "ref": {
+          "date": "2026-12-15",
+          "id": "sh-home-assistant"
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "titre": "GitLab : une image piégée exécute du code",
+        "resume": "Mettre à jour son instance.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "sh-gitlab-exiftool"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "Portainer 2.45.6 LTS",
+        "resume": "Correctifs sur la connexion LDAP/OAuth.",
+        "ref": {
+          "date": "2026-12-18",
+          "id": "sh-portainer-2456"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "titre": "LiteLLM : la clé maître lisible depuis une clé virtuelle",
+        "resume": "Corrigé en 1.114.1.",
+        "ref": {
+          "date": "2026-12-19",
+          "id": "sh-litellm"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "date": "2026-12-15",
+        "titre": "Windows impose l'UEFI dès les préversions de janvier",
+        "resume": "Fin du BIOS hérité.",
+        "ref": {
+          "date": "2026-12-16",
+          "id": "tech-windows-bios"
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "titre": "Pilote AMD Adrenalin 26.12.1",
+        "resume": "Dawn of War 4 et dix corrections.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "tech-adrenalin-26121"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "systemd 263 : premier code Rust",
+        "resume": "Journaux lus 1,7 fois plus vite.",
+        "ref": {
+          "date": "2026-12-18",
+          "id": "tech-systemd-263"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "titre": "Linux 7.4 attendu ce dimanche",
+        "resume": "Puis fenêtre de fusion de 7.5 pendant les fêtes.",
+        "ref": {
+          "date": "2026-12-20",
+          "id": "tech-linux-74"
+        }
+      }
+    ],
+    "regle": [
+      {
+        "date": "2026-12-15",
+        "titre": "NIS 2 : la loi Résilience définitivement adoptée",
+        "resume": "Transposition française de la directive.",
+        "ref": {
+          "date": "2026-12-16",
+          "id": "regle-nis2-adoptee"
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "titre": "Meta : 275 millions d'euros d'amende en France",
+        "resume": "Abus de position dominante.",
+        "ref": {
+          "date": "2026-12-16",
+          "id": "regle-meta-275"
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "titre": "DSA : rôle des signaleurs de confiance précisé",
+        "resume": "Lignes directrices de Bruxelles.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "regle-dsa-signaleurs"
+        }
+      }
+    ],
+    "bonsplans": [
+      {
+        "date": "2026-12-16",
+        "titre": "s&box devient gratuit pour de bon",
+        "resume": "Le successeur de Garry's Mod.",
+        "ref": {
+          "date": "2026-12-16",
+          "id": "bp-sandbox-gratuit"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "titre": "Soldes d'hiver Steam lancées",
+        "resume": "Jusqu'au 4 janvier, 19 h.",
+        "ref": {
+          "date": "2026-12-17",
+          "id": "bp-steam-hiver"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "titre": "Epic : 1000xRESIST gratuit jusqu'au 20 décembre 17 h",
+        "resume": "Un jeu mystère par jour jusqu'au 7 janvier.",
+        "ref": {
+          "date": "2026-12-20",
+          "id": "bp-epic-1000xresist"
+        }
+      }
+    ]
+  },
+  "chiffres": [
+    {
+      "valeur": "22",
+      "legende": "failles exploitées ajoutées d'un coup au catalogue KEV de la CISA le 16 décembre."
+    },
+    {
+      "valeur": "24 ans",
+      "legende": "l'âge de la faille Oracle24Shell, présente dans Oracle Database depuis 2002."
+    },
+    {
+      "valeur": "270",
+      "legende": "pistes de découvertes en biologie publiées dans Claude Conjectures."
+    }
+  ],
+  "a_suivre": [
+    "Lundi 21 décembre : échéance CISA pour les 8 failles Mitel MiCollab exploitées.",
+    "Dimanche 20 décembre : sortie attendue de Linux 7.4, puis fenêtre de fusion de Linux 7.5 pendant les fêtes.",
+    "Vendredi 1er janvier : échéance CISA pour les failles exploitées du plugin Acronis pour cPanel.",
+    "Lundi 4 janvier, 19 h : fin des soldes d'hiver Steam ; jeux mystère Epic quotidiens jusqu'au 7 janvier.",
+    "Janvier : UEFI obligatoire dans les préversions de Windows ; 1er février : passage obligatoire par MCP pour les agents IA sur Gmail et Drive."
+  ]
+}

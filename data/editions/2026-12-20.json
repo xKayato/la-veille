@@ -1,0 +1,470 @@
+{
+  "date": "2026-12-20",
+  "numero": 9,
+  "periode": {
+    "debut": "2026-12-19T00:00:00+01:00",
+    "fin": "2026-12-20T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-20T08:35:00+01:00",
+  "tldr": [
+    {
+      "texte": "**Mitel MiCollab** : 8 failles exploitées entrent au catalogue KEV, la CISA laisse jusqu'à lundi 21 décembre.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Acronis Backup pour cPanel/WHM** : deux élévations de privilèges exploitées, passe en 1.9.3.1039 (HF5) ou plus.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Anthropic** bloquera la recherche sur le pré-entraînement de LLM à partir de son prochain Opus.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "**Muse Glimmer 1.5** : le modèle 30B de Meta en Apache 2.0 tient sur une carte de 24 Go.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "**Linux 7.4** est attendu aujourd'hui, la fenêtre de fusion de 7.5 s'ouvrira dans la foulée.",
+      "rubrique": "tech"
+    },
+    {
+      "texte": "**1000xRESIST** gratuit sur Epic jusqu'à 17 h ; les soldes d'hiver Steam courent jusqu'au 4 janvier.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-mitel-micollab",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "tags": [
+      "Mitel MiCollab",
+      "MISA-2026-0015",
+      "Exploitée",
+      "KEV CISA",
+      "CVSS 9.9"
+    ],
+    "titre": "Mitel MiCollab : huit failles exploitées, la CISA ne laisse que trois jours pour corriger",
+    "chapo": "La plateforme de communications unifiées de Mitel cumule 15 vulnérabilités, dont 8 déjà utilisées par des attaquants ; l'échéance fédérale américaine tombe lundi.",
+    "texte": [
+      "Mitel a mis à jour le 17 décembre son avis **MISA-2026-0015** : sur les **15 failles** corrigées dans **MiCollab** et **MiVB SVI**, l'éditeur confirme que **8 sont activement exploitées**. La plus grave exploitée, **CVE-2026-146868** (CVSS **9.9**), permet de déposer un fichier arbitraire via le service client (compte requis). D'autres, comme **CVE-2026-146888** (9.0) et **CVE-2026-155111** (8.1), sont des injections de commande dans l'interface AWV **sans authentification**, et **CVE-2026-146879** (6.5) repose sur des identifiants codés en dur.",
+      "La CISA a ajouté ces huit CVE à son catalogue **KEV** le 18 décembre, avec une date limite au **21 décembre** pour les agences fédérales. Trois autres failles, non confirmées comme exploitées, atteignent pourtant **10.0** et **9.8** (injections de commande sans authentification dans le module NuPoint : CVE-2026-155121, 155120 et 155119).",
+      "Versions touchées : **MiCollab 10.3 (10.3.0.18) et antérieures**, **MiVB SVI R2.1.0.9-5 et antérieures**. Correctifs : **MiCollab 10.3 HF1 (10.3.0.105)** et **MiVB SVI R2.1.0.9-6**. Mitel propose aussi un durcissement provisoire (KB000129466) qui coupe certains services. Fin novembre, la CISA avait déjà inscrit cinq autres failles MiCollab au KEV."
+    ],
+    "pourquoi": "MiCollab est souvent exposé sur Internet pour la visio et le travail à distance : une injection de commande sans compte y donne un pied dans le réseau interne. C'est la deuxième vague de failles MiCollab exploitées en un mois.",
+    "action": "Passe en MiCollab 10.3.0.105 (ou MiVB SVI R2.1.0.9-6), ferme l'accès à l'interface AWV depuis l'extérieur en attendant, puis cherche des fichiers inattendus sur le serveur : un correctif ne chasse pas un intrus déjà installé.",
+    "source": {
+      "nom": "Rescana",
+      "url": "https://www.rescana.com/post/mitel-micollab-and-mivb-svi-exploited-no-patch-yet-misa-2026-0015-harden-now",
+      "date": "19 déc. 2026"
+    },
+    "image": {
+      "url": "https://www.rescana.com/post/img/mitel-micollab-and-mivb-svi-exploited-no-patch-yet-misa-2026-0015-harden-now-cover-v1.png",
+      "credit": "Image : Rescana",
+      "alt": "Visuel de l'avis sur les failles Mitel MiCollab"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-acronis-cpanel",
+        "criticite": "elevee",
+        "tags": [
+          "CVE-2026-152070",
+          "CVE-2026-152079",
+          "CVSS 8.8",
+          "KEV CISA"
+        ],
+        "titre": "Acronis Backup pour cPanel : deux nouvelles failles exploitées, après celle du début du mois",
+        "chapo": "Des élévations de privilèges locales dans le plugin de sauvegarde pour cPanel et WHM servent dans des attaques ciblées.",
+        "texte": [
+          "**CVE-2026-152070** (autorisation incorrecte dans la collecte des journaux) et **CVE-2026-152079** (injection de commande système), notées **8.8** chacune, sont exploitées dans des attaques « limitées et ciblées » selon Acronis. La CISA les a ajoutées au **KEV** le 18 décembre (échéance au 1er janvier).",
+          "Correctif : plugin **1.9.3.1039 (HF5)** ; ceux qui sont passés en 1.9.4 doivent revenir en 1.9.3 en attendant un correctif. La HF6 (1.9.3.1040) corrige trois autres failles non exploitées. Acronis conseille de vérifier les plans de protection et les pré/post-commandes inconnus, et de renouveler les identifiants d'API en cas de doute. Une autre faille du plugin, CVE-2026-87887, avait déjà été exploitée début décembre."
+        ],
+        "pourquoi": "Un hébergeur cPanel fait tourner des centaines de sites clients : un compte local qui devient root grâce à l'outil de sauvegarde, c'est tout le serveur qui tombe.",
+        "source": {
+          "nom": "SecurityWeek",
+          "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+          "date": "19 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.securityweek.com/wp-content/uploads/2024/07/Acronis.jpeg",
+          "credit": "Image : SecurityWeek",
+          "alt": "Logo Acronis"
+        }
+      },
+      {
+        "id": "cyber-orlen-tauron",
+        "criticite": "surveiller",
+        "tags": [
+          "Pologne",
+          "Énergie",
+          "Orlen",
+          "Tauron"
+        ],
+        "titre": "Pologne : Orlen relance ses dépôts de carburant, Tauron signale à son tour un incident",
+        "chapo": "Fait nouveau depuis l'attaque de jeudi contre le pétrolier : les dépôts tournent à nouveau, et le fournisseur d'électricité public Tauron évoque un accès possible à de nombreuses fiches clients.",
+        "texte": [
+          "Orlen avait confirmé jeudi une cyberattaque : raffinerie de Płock coupée de ses systèmes informatiques, échanges de gaz suspendus sur la bourse de l'énergie polonaise, paiements par carte perturbés en station, y compris en Tchéquie et en Lituanie. Le groupe a indiqué vendredi que **tous ses dépôts de carburant avaient repris**. Un rançongiciel serait en cause selon Dark Reading, sans confirmation officielle à ce stade.",
+          "De son côté, **Tauron** signale un incident dans ses activités de vente d'électricité, avec un possible accès non autorisé à un **nombre important de données clients** ; le paiement par site et appli a été coupé. Le gouvernement polonais dit n'avoir aucun élément reliant les deux attaques."
+        ],
+        "source": {
+          "nom": "Security Boulevard (Viakoo)",
+          "url": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-19-2026/",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-k8s-capz",
+        "criticite": "surveiller",
+        "tags": [
+          "Kubernetes",
+          "CAPZ",
+          "CVE-2026-150035",
+          "CVE-2026-153060",
+          "CVSS 9.9"
+        ],
+        "titre": "Kubernetes sur Azure : deux failles à 9.9 dans cluster-api-provider-azure",
+        "chapo": "Un utilisateur authentifié peut récupérer les identifiants d'autres espaces de noms et usurper leurs identités.",
+        "texte": [
+          "**CVE-2026-150035** vient d'un contrôle de namespace manquant dans certains contrôleurs du fournisseur Cluster API pour Azure (CAPZ) : un utilisateur authentifié peut lire des identifiants d'un autre namespace et se faire passer pour ses identités. **CVE-2026-153060** permet, de la même façon, d'exfiltrer des secrets de namespaces qui devraient lui être fermés. Les deux sont notées **9.9** (réseau, faibles privilèges, sans interaction).",
+          "Les versions corrigées et l'état d'exploitation ne sont pas précisés dans les fiches publiées le 18 décembre : surveille le dépôt kubernetes-sigs/cluster-api-provider-azure si tu gères des clusters multi-équipes sur Azure."
+        ],
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/19/",
+          "date": "19 déc. 2026"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-anthropic-pretraining",
+        "tags": [
+          "Anthropic",
+          "Claude",
+          "Opus",
+          "Sécurité IA"
+        ],
+        "titre": "Anthropic va bloquer la recherche sur le pré-entraînement de LLM à partir de son prochain Opus",
+        "chapo": "Architectures, tokeniseurs, optimiseurs, lois d'échelle : ces demandes basculeront vers un ancien modèle Claude.",
+        "texte": [
+          "Annoncé le 18 décembre par **Sam McCandlish**, cofondateur et responsable de la politique de passage à l'échelle d'Anthropic : à partir du **prochain Opus**, Claude bloquera **par défaut** l'aide à la recherche sur le pré-entraînement de grands modèles de langage. Les autres travaux de machine learning ne sont pas concernés. Les requêtes bloquées basculent vers un **modèle Claude plus ancien**, automatiquement dans les applis et **sur option** pour les développeurs de l'API.",
+          "Anthropic dit vouloir éviter que ses modèles publics fassent avancer trop vite les « multiplicateurs de calcul », ces idées d'algorithme qui réduisent la puissance nécessaire pour entraîner une IA. Ses modèles de recherche internes ne sont pas soumis à ces limites, ce qui fait réagir : un dépôt GitHub propose déjà une licence MIT qui exclut Anthropic (voir rubrique GitHub)."
+        ],
+        "source": {
+          "nom": "Shared Sapience",
+          "url": "https://sharedsapience.substack.com/p/the-century-report-december-19-2026",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-muse-glimmer-15",
+        "tags": [
+          "Meta",
+          "Poids ouverts",
+          "Apache 2.0",
+          "30B"
+        ],
+        "titre": "Muse Glimmer 1.5 : le modèle 30B de Meta, en Apache 2.0, tourne sur une carte de 24 Go",
+        "chapo": "Version 4 bits d'environ 22 Gio, entrée image et vidéo, et un grand bond en programmation agentique.",
+        "texte": [
+          "Meta publie **Muse Glimmer 1.5**, un modèle dense d'environ **30 milliards de paramètres** sous licence **Apache 2.0**, qui accepte images et vidéos. Les poids sont sur Hugging Face et le portail développeur de Meta, en pleine précision et en deux versions **4 bits** (environ **22 Gio**, perte moyenne de 1,3 à 2 % sur les tests de Meta), assez pour une carte de 24 Go comme une RTX 4090. Meta fournit aussi un outil d'inférence local, **muse-inference**.",
+          "Sur DeepSWE, il passe de 4,4 (version 1.0) à **74,1** selon Meta. Attention aux comparaisons : la 1.0 a été mesurée en raisonnement « high » et la 1.5 en « xhigh »."
+        ],
+        "source": {
+          "nom": "Rio Rundown",
+          "url": "https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-openai-etched",
+        "tags": [
+          "OpenAI",
+          "Etched",
+          "Noyaux GPU",
+          "Découverte IA"
+        ],
+        "titre": "Les modèles d'OpenAI écrivent seuls des noyaux d'inférence pour une puce qu'ils ne connaissaient pas",
+        "chapo": "Avec la doc de la puce d'Etched et des mesures en retour, ils atteignent 97 % du maximum théorique en 28 heures.",
+        "texte": [
+          "OpenAI a confié à ses modèles la documentation de la puce d'**Etched** et un retour de mesures. Résultat : un noyau Gated MLA pour Kimi-K3 à **97 % du plafond théorique** (roofline) en 28 heures, avec des sorties quasi identiques à l'original (similarité cosinus > 0,999).",
+          "En partant d'une version déjà optimisée par des ingénieurs, le débit de préremplissage par puce gagne **14,2 %** en 30 heures. Le décodage de DeepSeek-V3.1 (671B) progresse de 27 %, 49 % et **116 %** selon le nombre de requêtes simultanées (1, 16 et 256)."
+        ],
+        "source": {
+          "nom": "Rio Rundown",
+          "url": "https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-gemini-preuves",
+        "tags": [
+          "Google",
+          "Gemini",
+          "Mathématiques",
+          "Lean 4"
+        ],
+        "titre": "Google : des agents Gemini produisent des preuves mathématiques de niveau recherche",
+        "chapo": "Théorie des nombres, combinatoire, théorie des jeux : les preuves sont vérifiées par des experts ou par Lean 4.",
+        "texte": [
+          "L'équipe Cogentic de Google Research décrit un système multi-agents bâti sur **Gemini 4 Argon, Carbon et Neon** qui a produit des preuves de niveau recherche dans six domaines, dont la théorie des nombres, la combinatoire, la théorie des jeux et la théorie de l'apprentissage.",
+          "Chaque résultat est validé soit par des **experts humains** du domaine, soit par vérification automatique en **Lean 4**, ce qui limite le risque de « preuve » plausible mais fausse."
+        ],
+        "source": {
+          "nom": "Rio Rundown",
+          "url": "https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and",
+          "date": "19 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-mitnc",
+        "tags": [
+          "Licence",
+          "Anthropic",
+          "Open source"
+        ],
+        "titre": "MITNC : une licence MIT pour tout le monde… sauf Anthropic",
+        "chapo": "Plus de 4 200 étoiles en un jour pour cette réponse directe à l'annonce d'Anthropic sur la recherche en pré-entraînement.",
+        "texte": [
+          "**MITNC-1.0** reprend les permissions de la licence MIT (copier, modifier, redistribuer, vendre) mais en **exclut Anthropic**, ses filiales, ses robots d'exploration, ses chaînes d'entraînement et d'évaluation et ses modèles internes. Elle réserve aussi les droits de fouille de textes et de données, en s'appuyant sur l'article 4(3) de la directive européenne sur le droit d'auteur.",
+          "Le README explique comment l'ajouter à son dépôt (fichier `LICENSE` à copier). Ce n'est plus une licence open source au sens de l'OSI, puisqu'elle discrimine un utilisateur : à garder en tête avant de l'adopter pour un projet qui vise des distributions Linux."
+        ],
+        "github": {
+          "repo": "the-shop/mitnc",
+          "etoiles": 4275,
+          "langage": "",
+          "licence": "MITNC-1.0",
+          "cree_le": "19/12/2026"
+        },
+        "attention": "Dépôt créé hier, texte juridique jamais testé devant un tribunal : ne l'utilise pas sans avis si ton projet a des enjeux commerciaux.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/the-shop/mitnc",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-bob",
+        "tags": [
+          "3D",
+          "Agents IA",
+          "Path tracing"
+        ],
+        "titre": "Bob : un moteur 3D d'un seul fichier, pensé pour être piloté par des agents IA",
+        "chapo": "Modélisation, éclairage et rendu par lancer de chemins dans un binaire de 1,1 Mo, sans dépendance.",
+        "texte": [
+          "**Bob** reçoit de courts scripts écrits par ton agent (Claude Code, Codex, Cursor…) et renvoie, avec l'image, des contrôles lisibles par la machine : solide fermé, trous, volume, pièces qui se touchent presque. L'agent corrige ainsi ses propres erreurs. Sorties en GLB, STL, images ou GIF ; le rendu CPU gère HDRI, métaux, verre et diffusion sous la surface.",
+          "Il tourne nativement sous Linux, via Docker ou WSL ailleurs, et installe un serveur MCP. L'auteur annonce jusqu'à 407 fois plus rapide que Blender sur son propre jeu de tests, à prendre comme un chiffre maison."
+        ],
+        "github": {
+          "repo": "Bndrwe/bob",
+          "etoiles": 1620,
+          "langage": "Python",
+          "licence": "MIT",
+          "cree_le": "18/12/2026"
+        },
+        "attention": "Dépôt de deux jours d'un auteur peu connu, installé par script : lis `tools/install.sh` avant de le lancer.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Bndrwe/bob",
+          "date": "18 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-paperdraw",
+        "tags": [
+          "Python",
+          "LaTeX",
+          "Recherche"
+        ],
+        "titre": "PaperDraw : des agents dessinent les figures et tableaux de ton article LaTeX",
+        "chapo": "Plusieurs modèles proposent chacun leur figure, tu choisis, puis l'outil peaufine et l'insère dans le papier.",
+        "texte": [
+          "**PaperDraw** est un harnais piloté par Claude Code ou Codex pour produire la Figure 1, les graphiques et tableaux d'expériences et l'annexe d'un article LaTeX. Plusieurs modèles dessinent la même figure en parallèle, un humain garde la meilleure, qui est ensuite affinée, relue et installée dans le document.",
+          "Python 3.10 ou plus, licence Apache 2.0. Utile pour un mémoire de M1 aussi, à condition de vérifier chaque chiffre affiché."
+        ],
+        "github": {
+          "repo": "xzx34/PaperDraw",
+          "etoiles": 959,
+          "langage": "Python",
+          "licence": "Apache-2.0",
+          "cree_le": "16/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/xzx34/PaperDraw",
+          "date": "16 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [],
+    "selfhosted": [
+      {
+        "id": "sh-perfex-crm",
+        "criticite": "critique",
+        "tags": [
+          "Perfex CRM",
+          "CVE-2026-132058",
+          "CVSS 10"
+        ],
+        "titre": "Perfex CRM : une faille notée 10 permet d'exécuter du code sans compte",
+        "chapo": "Le cookie de connexion automatique est désérialisé sans précaution sur la page d'authentification de l'admin.",
+        "texte": [
+          "**CVE-2026-132058** est une **désérialisation non sûre** du cookie `autologin` traité par `/admin/authentication/` dans Perfex CRM, le CRM PHP auto-hébergé. Elle mène à une **exécution de code à distance sans authentification**, d'où la note maximale de **10**.",
+          "Les versions touchées, la version corrigée et une éventuelle exploitation ne sont pas indiquées dans la fiche publiée le 18 décembre. Si tu héberges un Perfex, mets-le derrière un VPN ou une authentification en amont (Traefik + middleware) en attendant le correctif de l'éditeur."
+        ],
+        "pourquoi": "Un CRM contient contacts, devis et factures : une prise de contrôle sans compte expose toutes les données clients et sert de tremplin vers le reste du serveur.",
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/19/",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "sh-ponte",
+        "tags": [
+          "Bureau à distance",
+          "WebRTC",
+          "macOS",
+          "AGPL-3.0"
+        ],
+        "titre": "Ponte : piloter son Mac depuis son téléphone, avec son propre serveur",
+        "chapo": "Un serveur Node, une appli Mac et une appli web mobile, reliés en WebRTC chiffré de bout en bout.",
+        "texte": [
+          "**Ponte** remplace les services de bureau à distance tiers : tu héberges le serveur Node (Express, WebSocket, base libSQL) qui gère l'appairage, le Mac fait tourner une appli Electron dans la barre de menus, et le téléphone utilise une PWA. Vidéo, souris et clavier passent en **WebRTC chiffré**, directement entre les appareils.",
+          "Appairage par code à usage unique de 8 caractères valable 5 minutes ; un Mac ne se lie qu'à un téléphone. Le téléphone exige le HTTPS, donc prévois ton reverse proxy (Traefik, Caddy) devant le serveur."
+        ],
+        "github": {
+          "repo": "XODpedro/Ponte",
+          "etoiles": 52,
+          "langage": "JavaScript",
+          "licence": "AGPL-3.0",
+          "cree_le": "14/12/2026"
+        },
+        "attention": "Projet d'une semaine, d'un auteur inconnu, qui donne le contrôle total d'un Mac : relis le code avant de l'exposer sur Internet.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/XODpedro/Ponte",
+          "date": "14 déc. 2026"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-linux-74",
+        "tags": [
+          "Linux 7.4",
+          "Noyau",
+          "Linux 7.5"
+        ],
+        "titre": "Linux 7.4 attendu aujourd'hui, la fenêtre de fusion de 7.5 passera Noël",
+        "chapo": "Linus Torvalds visait le dimanche 20 décembre après une rc7 qu'il annonçait comme la dernière.",
+        "texte": [
+          "La **7.4-rc7** est sortie le 13 décembre et Torvalds la présentait comme probablement la dernière préversion : la version finale est donc attendue **ce dimanche**, en général en fin d'après-midi ou en soirée heure de Paris. Le cycle a réuni **3 463 contributeurs**, après la plus grosse fenêtre de fusion jamais vue.",
+          "La rc7 corrigeait notamment une régression de l'ordonnanceur (12 à 19 % de ralentissement depuis 7.2 sur les processeurs ayant moins de 32 cœurs par cache de dernier niveau), corrigée aussi en 7.3. La fenêtre de fusion de **Linux 7.5** s'ouvrira dès la sortie et courra pendant les fêtes."
+        ],
+        "source": {
+          "nom": "CommandLinux",
+          "url": "https://commandlinux.com/news/linux-kernel-7-4-rc7-released-as-torvalds-targets-final-stable-release-on-december-20/",
+          "date": "15 déc. 2026"
+        },
+        "image": {
+          "url": "https://commandlinux.com/wp-content/uploads/2026/12/Linux-Kernel-7.4-RC7-Released-As-Torvalds-Targets-Final-Stable-Release-On-December-20.png",
+          "credit": "Image : CommandLinux",
+          "alt": "Visuel de l'article sur Linux 7.4-rc7"
+        }
+      },
+      {
+        "id": "tech-amd-deepseek-ryzen",
+        "tags": [
+          "AMD",
+          "Ryzen AI Max",
+          "DeepSeek",
+          "IA locale"
+        ],
+        "titre": "AMD fait tourner DeepSeek V4.1 Flash en local sur ses Ryzen AI Max PRO 400",
+        "chapo": "Jusqu'à 192 Go de mémoire unifiée et 32 jetons par seconde annoncés sous Linux.",
+        "texte": [
+          "AMD explique comment lancer **DeepSeek V4.1 Flash** (poids sous licence MIT, fenêtre d'un million de jetons, entrée image) sur les machines **Ryzen AI Max PRO 400**, qui peuvent embarquer jusqu'à **192 Go de mémoire unifiée**. Premier test : **32 jetons/s** sur un Ryzen AI Max+ PRO 495 sous Linux.",
+          "Les chiffres de taille divergent selon les sources (763 milliards de paramètres au total d'après AMD) : vérifie la fiche du modèle sur Hugging Face avant de dimensionner ta machine."
+        ],
+        "source": {
+          "nom": "Rio Rundown",
+          "url": "https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and",
+          "date": "19 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-1000xresist",
+        "tags": [
+          "Epic Games",
+          "Gratuit",
+          "1000xRESIST"
+        ],
+        "titre": "Epic : 1000xRESIST gratuit jusqu'à 17 h, puis cinquième jeu mystère",
+        "chapo": "Le jeu narratif de science-fiction est à récupérer avant ce dimanche 17 h (heure de Paris).",
+        "texte": [
+          "**1000xRESIST** est offert sur l'Epic Games Store jusqu'au **dimanche 20 décembre à 17 h** (8 h heure du Pacifique). Une fois récupéré, il reste dans ta bibliothèque.",
+          "À 17 h, un **cinquième jeu mystère** prend le relais pour 24 heures ; la série de cadeaux quotidiens doit durer jusqu'au 7 janvier."
+        ],
+        "source": {
+          "nom": "Game Rant",
+          "url": "https://gamerant.com/epic-games-store-egs-free-game-1000xresist-december-19/",
+          "date": "19 déc. 2026"
+        },
+        "image": {
+          "url": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/epic-games-store-mystery-3840x2160.jpg?w=1600&h=900&fit=crop",
+          "credit": "Image : Game Rant",
+          "alt": "Visuel du jeu mystère de l'Epic Games Store"
+        }
+      },
+      {
+        "id": "bp-steam-hiver-fin",
+        "tags": [
+          "Steam",
+          "Soldes"
+        ],
+        "titre": "Soldes d'hiver Steam : jusqu'au lundi 4 janvier, 19 h",
+        "chapo": "Les promos lancées jeudi soir durent encore deux semaines, et le vote des Steam Awards ferme le 2 janvier.",
+        "texte": [
+          "Les **soldes d'hiver Steam** ont démarré le 17 décembre et se terminent le **lundi 4 janvier 2027 à 19 h** (heure de Paris). Le vote des Steam Awards se clôt le samedi 2 janvier à 19 h.",
+          "Astuce : ajoute les jeux qui t'intéressent à ta liste de souhaits pour recevoir une alerte s'ils baissent encore."
+        ],
+        "source": {
+          "nom": "SteamDB",
+          "url": "https://steamdb.com/en/steam/steam-winter-sale-2026",
+          "date": "19 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "jeux",
+    "regle"
+  ],
+  "outil": {
+    "nom": "Chicane",
+    "description": "Proxy inverse open source (Go) qui détourne les agents IA attaquants et les scanners vers de faux fichiers, de faux identifiants et des écritures simulées, pendant que les vrais visiteurs atteignent ton appli normalement.",
+    "commande": "git clone https://github.com/manifold-security/chicane.git && cd chicane && docker compose up --build --wait",
+    "astuce": "Lance ensuite `curl -i -b 'session_id=demo' http://127.0.0.1:8080/.env` : tu reçois de faux identifiants uniques à la session, alors que ton appli ne voit passer aucune requête.",
+    "lien": "https://github.com/manifold-security/chicane",
+    "github": {
+      "repo": "manifold-security/chicane",
+      "etoiles": 129
+    }
+  },
+  "chiffre": {
+    "valeur": "3 jours",
+    "legende": "le délai laissé par la CISA aux agences fédérales américaines pour corriger les 8 failles Mitel MiCollab exploitées, ajoutées au KEV le 18 décembre.",
+    "source": {
+      "nom": "Rescana",
+      "url": "https://www.rescana.com/post/mitel-micollab-and-mivb-svi-exploited-no-patch-yet-misa-2026-0015-harden-now"
+    }
+  }
+}

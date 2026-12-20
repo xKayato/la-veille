@@ -1,6 +1,104 @@
 {
- "mis_a_jour": "2026-12-19T08:21:33",
+ "mis_a_jour": "2026-12-20T08:23:30",
  "editions": [
+  {
+   "date": "2026-12-20",
+   "numero": 9,
+   "test": false,
+   "titre_une": "Mitel MiCollab : huit failles exploitées, la CISA ne laisse que trois jours pour corriger",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-acronis-cpanel",
+      "titre": "Acronis Backup pour cPanel : deux nouvelles failles exploitées, après celle du début du mois"
+     },
+     {
+      "id": "cyber-orlen-tauron",
+      "titre": "Pologne : Orlen relance ses dépôts de carburant, Tauron signale à son tour un incident"
+     },
+     {
+      "id": "cyber-k8s-capz",
+      "titre": "Kubernetes sur Azure : deux failles à 9.9 dans cluster-api-provider-azure"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-anthropic-pretraining",
+      "titre": "Anthropic va bloquer la recherche sur le pré-entraînement de LLM à partir de son prochain Opus"
+     },
+     {
+      "id": "ia-muse-glimmer-15",
+      "titre": "Muse Glimmer 1.5 : le modèle 30B de Meta, en Apache 2.0, tourne sur une carte de 24 Go"
+     },
+     {
+      "id": "ia-openai-etched",
+      "titre": "Les modèles d'OpenAI écrivent seuls des noyaux d'inférence pour une puce qu'ils ne connaissaient pas"
+     },
+     {
+      "id": "ia-gemini-preuves",
+      "titre": "Google : des agents Gemini produisent des preuves mathématiques de niveau recherche"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-mitnc",
+      "titre": "MITNC : une licence MIT pour tout le monde… sauf Anthropic"
+     },
+     {
+      "id": "gh-bob",
+      "titre": "Bob : un moteur 3D d'un seul fichier, pensé pour être piloté par des agents IA"
+     },
+     {
+      "id": "gh-paperdraw",
+      "titre": "PaperDraw : des agents dessinent les figures et tableaux de ton article LaTeX"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-perfex-crm",
+      "titre": "Perfex CRM : une faille notée 10 permet d'exécuter du code sans compte"
+     },
+     {
+      "id": "sh-ponte",
+      "titre": "Ponte : piloter son Mac depuis son téléphone, avec son propre serveur"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-linux-74",
+      "titre": "Linux 7.4 attendu aujourd'hui, la fenêtre de fusion de 7.5 passera Noël"
+     },
+     {
+      "id": "tech-amd-deepseek-ryzen",
+      "titre": "AMD fait tourner DeepSeek V4.1 Flash en local sur ses Ryzen AI Max PRO 400"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-1000xresist",
+      "titre": "Epic : 1000xRESIST gratuit jusqu'à 17 h, puis cinquième jeu mystère"
+     },
+     {
+      "id": "bp-steam-hiver-fin",
+      "titre": "Soldes d'hiver Steam : jusqu'au lundi 4 janvier, 19 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Chicane"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "3 jours — le délai laissé par la CISA aux agences fédérales américaines pour corriger les 8 failles Mitel MiCollab exploitées, ajoutées au KEV le 18 décembre."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-19",
    "numero": 8,
@@ -953,6 +1051,12 @@
   }
  ],
  "recaps": [
+  {
+   "semaine": "2026-W51",
+   "debut": "2026-12-14",
+   "fin": "2026-12-20",
+   "test": false
+  },
   {
    "semaine": "2026-W50",
    "debut": "2026-12-07",
