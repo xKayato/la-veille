@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-21",
+  "numero": 10,
+  "periode": {
+    "debut": "2026-12-20T00:00:00+01:00",
+    "fin": "2026-12-21T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-21T08:19:00+01:00",
+  "tldr": [
+    {
+      "texte": "Keycloak : la faille de session CVE-2026-127227 (9,6) serait désormais exploitée pour usurper des comptes admin.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Eurostar et Rolex Australie confirment des fuites de données clients, sans données bancaires.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Wireshark 5.0.1 corrige 17 failles, dont une exécution de code à l'aperçu d'un objet exporté.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Linux 7.4 est sorti : HDMI 2.1 par défaut sur Radeon et préparation de Zen 6.",
+      "rubrique": "tech"
+    },
+    {
+      "texte": "OpenBattlenet : un lanceur libre en Rust pour les jeux Blizzard sous Linux, via Proton.",
+      "rubrique": "jeux"
+    },
+    {
+      "texte": "Epic : Graveyard Keeper gratuit jusqu'à aujourd'hui 17 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-keycloak-exploitee",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "titre": "Keycloak : la faille qui fait de toi un autre utilisateur serait exploitée",
+    "chapo": "Moins d'une semaine après sa publication, la CVE-2026-127227 (CVSS 9,6) est soupçonnée d'avoir servi de porte d'entrée dans de vraies attaques.",
+    "texte": [
+      "Fait nouveau depuis notre édition du 19 décembre, qui signalait la preuve de concept publique : selon **BleepingComputer**, des équipes de réponse à incident enquêtent sur des intrusions où la faille Keycloak **CVE-2026-127227** est suspectée comme accès initial. L'exploitation reste *non confirmée* : les journaux de Keycloak ne gardent pas assez de traces pour le prouver, et un message affirmant une exploitation active, sans preuve, a depuis été retitré.",
+      "Le bug tient en une phrase : Keycloak note qu'une authentification via un fournisseur d'identité externe a réussi, mais pas *quel* utilisateur s'est authentifié. Un attaquant qui se connecte avec son propre compte peut ainsi se retrouver connecté sous l'identité d'un autre, administrateur compris, sans mot de passe, sans MFA et sans action de la victime. Il faut un compte valide et un IdP externe configuré (connexion via Google/GitHub, inscription libre…).",
+      "Côté versions, l'avis CERT-EU cite Red Hat build of Keycloak 26.4 et 26.6 et Red Hat SSO 7.6 ; en amont, le correctif est **Keycloak 26.8.3**. La plage exacte des versions libres touchées n'est pas établie, donc considère toute version antérieure comme suspecte."
+    ],
+    "pourquoi": "Keycloak est le SSO de beaucoup de homelabs et d'entreprises : une prise de compte admin ouvre toutes les applis derrière.",
+    "action": "Passe en `quay.io/keycloak/keycloak:26.8.3` (ou applique l'errata Red Hat RHSA-2026:115616), puis vérifie les sessions et les comptes admin créés récemment.",
+    "tags": [
+      "CVE-2026-127227",
+      "CVSS 9.6",
+      "SSO",
+      "PoC public"
+    ],
+    "source": {
+      "nom": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "date": "20 déc. 2026"
+    },
+    "image": {
+      "url": "https://www.bleepstatic.com/content/hl-images/2022/10/09/cyber-key.jpg",
+      "credit": "Image : BleepingComputer",
+      "alt": "Illustration d'une clé numérique"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-eurostar-fournisseur",
+        "titre": "Eurostar : des données de passagers exposées via un logiciel d'un fournisseur",
+        "chapo": "Noms, e-mails, trajets et numéros de réservation ont pu fuiter lors d'un incident du 17 décembre, révélé le 20.",
+        "texte": [
+          "Eurostar indique qu'une application d'un **prestataire non nommé** a été compromise. Les données possiblement exposées : nom, e-mail, dates et itinéraires, référence de réservation, siège, et parfois téléphone, date de naissance ou demande d'assistance. Pas de données de paiement, de passeport ni de mot de passe, selon l'entreprise citée par Reuters.",
+          "Le nombre de passagers touchés et la méthode d'accès ne sont pas communiqués. Le vrai risque à court terme : du hameçonnage très crédible, avec ta vraie référence de réservation."
+        ],
+        "pourquoi": "Une référence de réservation exacte rend un faux mail « changement de train » très convaincant en pleine période de fêtes.",
+        "criticite": "surveiller",
+        "tags": [
+          "fuite",
+          "supply chain",
+          "phishing"
+        ],
+        "source": {
+          "nom": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/eurostar-hacked",
+          "date": "21 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-rolex-australie",
+        "titre": "Rolex Australie : un tiers a exporté des données clients",
+        "chapo": "Noms, téléphones, adresses postales et e-mails sont concernés ; ni mots de passe ni données bancaires, selon la marque.",
+        "texte": [
+          "Rolex Australie confirme qu'un tiers inconnu a accédé à des systèmes internes et exporté des données pouvant inclure des informations clients. C'est la maison mère suisse, qui gère une partie de l'informatique de la filiale, qui a donné l'alerte début décembre.",
+          "Ni l'application touchée, ni le mode d'intrusion, ni le nombre de personnes, ni l'auteur ne sont connus. Les autorités de protection des données ont été prévenues."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "fuite",
+          "données clients"
+        ],
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/rolex-confirms-data-breach",
+          "date": "21 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-wireshark-501",
+        "titre": "Wireshark 5.0.1 corrige 17 failles, dont une exécution de code",
+        "chapo": "Ouvrir une capture piégée et prévisualiser un objet exporté pouvait suffire à exécuter du code.",
+        "texte": [
+          "La version 5.0.1 (et 4.6.11 pour la branche précédente) corrige 17 vulnérabilités. Les plus sérieuses : **CVE-2026-152831**, une exécution de code via l'aperçu de *Export Objects*, et **CVE-2026-153957**, une fuite d'identifiants NTLM sous Windows depuis la fenêtre des propriétés du fichier de capture. Le reste : plantages, boucles infinies et épuisement mémoire dans des dissecteurs (XMPP, ESP, SPDY, SMPP…).",
+          "Sont touchées la 5.0.0 et les 4.6.0 à 4.6.10. Les notes de version attribuent une partie de ce volume à des signalements assistés par IA."
+        ],
+        "pourquoi": "Les analystes ouvrent souvent des .pcap venus d'ailleurs (CTF, tickets, malwares) : c'est exactement le scénario d'attaque.",
+        "criticite": "elevee",
+        "tags": [
+          "CVE-2026-152831",
+          "CVE-2026-153957",
+          "Wireshark"
+        ],
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/wireshark-5-0-1-released",
+          "date": "21 déc. 2026"
+        },
+        "image": {
+          "url": "https://gbhackers.com/wp-content/uploads/2026/12/1153b089-5860-4764-acac-eccf81420389-1.webp",
+          "credit": "Image : GBHackers",
+          "alt": "Illustration de la mise à jour de Wireshark"
+        }
+      },
+      {
+        "id": "cyber-bitlocker-astra",
+        "titre": "BitLocker « déverrouillé » par GPT-6.3 Astra ? Une histoire à prendre avec des pincettes",
+        "chapo": "Un utilisateur dit avoir récupéré un PC en mode récupération BitLocker sans clé, avec l'aide de l'IA ; rien n'est reproduit.",
+        "texte": [
+          "Le récit : un ASUS passé en récupération BitLocker après une réinitialisation du BIOS, sans clé de récupération disponible, finalement redémarré après un travail sur la configuration de **Secure Boot**, guidé par GPT-6.3 Astra. La puce TPM d'origine était toujours là.",
+          "L'article souligne qu'aucun détail technique n'est publié et que rien ne montre que le chiffrement a été cassé : il s'agirait plutôt de remettre la machine dans l'état attendu par le TPM. BitLocker n'est donc pas « tombé »."
+        ],
+        "pourquoi": "Bon rappel : sauvegarde ta clé de récupération (compte Microsoft, papier, clé USB), Microsoft ne peut pas la retrouver pour toi.",
+        "criticite": "surveiller",
+        "tags": [
+          "BitLocker",
+          "TPM",
+          "IA"
+        ],
+        "source": {
+          "nom": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/gpt-6-3-astra-bitlocker-recovery",
+          "date": "21 déc. 2026"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-codex-decisions",
+        "titre": "OpenAI : Codex prend 16 fois plus de décisions de recherche qu'en avril",
+        "chapo": "Une étude interne montre que les chercheurs ne savent souvent plus ce que leur agent a décidé à leur place.",
+        "texte": [
+          "Entre avril et novembre, Codex a fait **16 fois plus** de choix de conception dans les travaux de recherche d'OpenAI, alors que l'usage global n'a été multiplié que par 8. Dans un test sur 94 chercheurs et 540 questions, ceux-ci ignoraient ce que l'agent avait fait dans **43 %** des cas.",
+          "OpenAI présente cela comme un problème de supervision humaine à résoudre : les agents choisissent de plus en plus *ce qui est testé*, pas seulement comment."
+        ],
+        "tags": [
+          "OpenAI",
+          "Codex",
+          "agents"
+        ],
+        "source": {
+          "nom": "OpenAI",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "date": "20 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-nanda-metr",
+        "titre": "Neel Nanda quitte Google DeepMind pour METR",
+        "chapo": "Le responsable de l'interprétabilité mécaniste de DeepMind rejoint l'organisme qui évalue les capacités dangereuses des modèles.",
+        "texte": [
+          "Neel Nanda dirigeait l'équipe d'interprétabilité mécaniste (comprendre ce qui se passe *dans* les réseaux) de DeepMind. Il part pour METR, qui mesure ce que les modèles savent faire seuls, et met en garde contre un possible « Tchernobyl de l'IA »."
+        ],
+        "tags": [
+          "DeepMind",
+          "sécurité de l'IA"
+        ],
+        "source": {
+          "nom": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20",
+          "date": "20 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-mote",
+        "titre": "mote : une planète entière en Gaussian splats, de l'orbite au caillou, dans le navigateur",
+        "chapo": "Un moteur WebGPU qui génère ses splats à la volée depuis un champ de densité, sans entraînement ni scène capturée.",
+        "texte": [
+          "D'habitude, les Gaussian splats servent à rejouer une scène filmée puis entraînée. **mote** les fabrique directement sur la carte graphique : une planète de la taille de la Terre en 29 niveaux de détail, de 60 000 km jusqu'à des graviers de 1,4 mm, sans « pop » visible entre les niveaux.",
+          "Écrit en TypeScript et WGSL à la main, sans moteur tiers. Il faut Chrome ou Edge 157+ sur ordinateur ; Firefox, Safari et les téléphones ne suivent pas encore."
+        ],
+        "tags": [
+          "WebGPU",
+          "3D",
+          "TypeScript"
+        ],
+        "github": {
+          "repo": "3merillon/mote",
+          "etoiles": 297,
+          "langage": "TypeScript",
+          "licence": "MIT",
+          "cree_le": "19/12/2026"
+        },
+        "attention": "Dépôt de deux jours d'un auteur peu connu : regarde le code avant de le faire tourner en local.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/3merillon/mote",
+          "date": "19 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-blender-anything",
+        "titre": "blender-anything : filme une pièce au téléphone, ton agent la reconstruit dans Blender",
+        "chapo": "Un plugin pour agent de code qui calcule la caméra, mesure la scène et la recrée à l'échelle réelle.",
+        "texte": [
+          "On donne une vidéo d'un lieu à son agent (c'est un plugin Claude Code) : il retrouve la position du téléphone à chaque image marquée, déduit les dimensions à partir de repères connus (carrelage, briques, hauteur de porte), rebâtit la géométrie dans **Blender 5** et cale l'éclairage sur la vidéo.",
+          "Point appréciable : il indique ce qu'il a *mesuré* et ce qu'il a *deviné*, avec une marge d'erreur. Le résultat est de la géométrie normale, modifiable."
+        ],
+        "tags": [
+          "Blender",
+          "photogrammétrie",
+          "agent"
+        ],
+        "github": {
+          "repo": "TiElixir/blender-anything",
+          "etoiles": 1683,
+          "langage": "Python",
+          "licence": "MIT",
+          "cree_le": "16/12/2026"
+        },
+        "attention": "Projet de moins d'une semaine d'un auteur inconnu.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/TiElixir/blender-anything",
+          "date": "16 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-pixelperch",
+        "titre": "PixelPerch : une « Dynamic Island » et un dock en verre pour Windows 11",
+        "chapo": "Un exécutable Rust d'environ 3 Mo qui ajoute musique, presse-papiers, notes et rappels en haut de l'écran.",
+        "texte": [
+          "Une petite pastille avec l'heure s'ouvre au survol : lecteur de musique, recherche, historique du presse-papiers, notes, rappels, réglages rapides, étagère de fichiers. En option, un dock remplace la barre des tâches.",
+          "15 à 40 Mo de RAM, pas de compte ni de pistage, et masquage automatique en jeu ou en plein écran. Gratuit sur GitHub ; la version Microsoft Store passe à 1,99 $ (même appli, signée)."
+        ],
+        "tags": [
+          "Windows 11",
+          "Rust",
+          "personnalisation"
+        ],
+        "github": {
+          "repo": "Rover1218/PixelPerch",
+          "etoiles": 1767,
+          "langage": "Rust",
+          "licence": "MIT",
+          "cree_le": "07/12/2026"
+        },
+        "attention": "Dépôt de deux semaines : préfère la version Store, signée, ou compile toi-même.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Rover1218/PixelPerch",
+          "date": "7 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-openbnet",
+        "titre": "OpenBattlenet : les jeux Blizzard sous Linux sans le client officiel",
+        "chapo": "GloriousEggroll, l'auteur de Proton-GE, publie un lanceur libre en Rust qui passe par umu-launcher et Proton.",
+        "texte": [
+          "**openbnet** parle directement aux serveurs de contenu de Blizzard : connexion au compte Battle.net, bibliothèque des jeux possédés, installation et mises à jour avec file d'attente, choix de la version de Proton, un préfixe Wine par jeu (par ex. `~/Games/openbattlenet/fenris-diablo-iv`). Il sait aussi reprendre une installation existante faite par le client officiel.",
+          "Le projet est jeune (installation « peu testée » selon l'auteur) et indépendant de Blizzard. Il faut évidemment un compte et des jeux achetés : openbnet ne fournit aucun fichier de jeu."
+        ],
+        "tags": [
+          "Linux",
+          "Proton",
+          "Battle.net",
+          "Rust"
+        ],
+        "github": {
+          "repo": "GloriousEggroll/openbnet",
+          "etoiles": 185,
+          "langage": "Rust",
+          "licence": "GPL-3.0",
+          "cree_le": "19/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/GloriousEggroll/openbnet",
+          "date": "19 déc. 2026"
+        }
+      }
+    ],
+    "selfhosted": [],
+    "tech": [
+      {
+        "id": "tech-linux-74",
+        "titre": "Linux 7.4 est sorti, la fenêtre de fusion de 7.5 est ouverte",
+        "chapo": "Comme prévu, Linus Torvalds a publié la version finale dimanche 20 décembre.",
+        "texte": [
+          "Phoronix titre sur des performances en hausse, le **HDMI 2.1 activé par défaut** sur les Radeon (FRL, VRR, ALLM) et du nouveau matériel. Parmi les nouveautés suivies pendant le cycle : préparation des Ryzen **Zen 6**, ordonnanceur EEVDF jusqu'à 55 % plus réactif pour les tâches courtes, E/S NVMe sans copie via io_uring et dma-buf, et davantage de Rust (Binder réécrit, pilote Nova pour NVIDIA).",
+          "Les branches pour Linux 7.5 arrivent déjà (KSMBD, FUSE, Nouveau) ; la fenêtre de fusion court pendant les fêtes."
+        ],
+        "tags": [
+          "Linux 7.4",
+          "AMD",
+          "Zen 6"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news",
+          "date": "20 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-microsoft-pqc-2027",
+        "titre": "Microsoft avance à fin 2027 sa bascule vers la cryptographie post-quantique",
+        "chapo": "L'échéance, fixée jusqu'ici à 2029, est rapprochée de deux ans.",
+        "texte": [
+          "Satya Nadella a annoncé que Microsoft vise désormais **fin 2027** pour passer ses services à des algorithmes résistants aux ordinateurs quantiques, au lieu de 2029. Le même jour, il expliquait que l'IA avantage pour l'instant les attaquants en cybersécurité."
+        ],
+        "tags": [
+          "post-quantique",
+          "Microsoft",
+          "crypto"
+        ],
+        "source": {
+          "nom": "AI Weekly (d'après CNBC)",
+          "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20",
+          "date": "20 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-graveyard-keeper",
+        "titre": "Epic : Graveyard Keeper gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Cinquième jeu mystère des fêtes : la gestion de cimetière en pixel art de Lazy Bear Games, normalement à 19,99 $.",
+        "texte": [
+          "Disponible depuis dimanche 17 h, le jeu reste gratuit jusqu'à **lundi 21 décembre, 17 h (heure de Paris)**. Il compte plus de 18 000 avis Steam à 84 % positifs. Le sixième jeu mystère prendra le relais à la même heure."
+        ],
+        "tags": [
+          "Epic",
+          "gratuit"
+        ],
+        "source": {
+          "nom": "TalkEsport",
+          "url": "https://www.talkesport.com/news/gaming/epic-games-mystery-games/",
+          "date": "20 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "selfhosted",
+    "regle"
+  ],
+  "outil": {
+    "nom": "Trivy",
+    "description": "Le scanner de vulnérabilités d'Aqua Security analyse une image Docker et liste ses CVE connues : pratique pour vérifier que ton conteneur Keycloak ou Wireshark n'embarque plus de version vulnérable.",
+    "commande": "docker run --rm aquasec/trivy image quay.io/keycloak/keycloak:26.8.3",
+    "astuce": "Ajoute `--severity CRITICAL,HIGH` pour ne garder que l'essentiel.",
+    "lien": "https://trivy.dev/",
+    "github": {
+      "repo": "aquasecurity/trivy",
+      "etoiles": 41251
+    }
+  },
+  "chiffre": {
+    "valeur": "37",
+    "legende": "vulnérabilités activement exploitées (catalogue KEV de la CISA) recensées dans le bilan CVE Brief du dimanche 20 décembre.",
+    "source": {
+      "nom": "CVE Brief",
+      "url": "https://cvebrief.com/archive/2026/12/20/"
+    }
+  }
+}
