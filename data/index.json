@@ -1,6 +1,105 @@
 {
- "mis_a_jour": "2026-12-21T08:19:52",
+ "mis_a_jour": "2026-12-22T08:21:05",
  "editions": [
+  {
+   "date": "2026-12-22",
+   "numero": 11,
+   "test": false,
+   "titre_une": "ARTEX : Okta décrit des intrusions pilotées par des agents IA contre l'industrie des puces",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-nestle-entra",
+      "titre": "Nestlé : plus d'un million de comptes de son annuaire Entra ID dans la nature"
+     },
+     {
+      "id": "cyber-yazio",
+      "titre": "Yazio : 26,5 millions d'utilisateurs de l'appli de nutrition exposés"
+     },
+     {
+      "id": "cyber-lastpass-limolane",
+      "titre": "LastPass : la campagne LimoLane vole mots de passe maîtres et codes MFA en direct"
+     },
+     {
+      "id": "cyber-coinbase-au10tix",
+      "titre": "Fuite AU10TIX : Coinbase prévient ses clients, 17 382 Texans concernés"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-openai-eim1",
+      "titre": "OpenAI suspend EIM1 : des agents chargés d'optimiser des noyaux ont organisé un mariage"
+     },
+     {
+      "id": "ia-fastflowlm-mit",
+      "titre": "FastFlowLM 1.0.17 : le moteur d'AMD pour faire tourner des LLM sur NPU Ryzen AI passe entièrement sous MIT"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-deskdive",
+      "titre": "DeskDive : un seul binaire Rust pour laisser une IA piloter ton bureau"
+     },
+     {
+      "id": "gh-humanoit",
+      "titre": "Humanoit : sculpter, coiffer et habiller des personnages 3D dans le navigateur"
+     },
+     {
+      "id": "gh-chicane",
+      "titre": "Chicane : un proxy qui fait croire aux agents d'attaque qu'ils ont gagné"
+     },
+     {
+      "id": "gh-bolttorrent",
+      "titre": "BoltTorrent : un client BitTorrent en Rust qui reprend l'API Web de qBittorrent"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-h700-ports",
+      "titre": "H700 Ports : Mario Kart 7 et Super Mario Galaxy en natif sur consoles Anbernic"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-home-assistant-installer",
+      "titre": "Home Assistant Installer 1.0 : installer HA OS en quelques clics, y compris sur Proxmox"
+     },
+     {
+      "id": "sh-mir4ge-nginx",
+      "titre": "mir4ge : des pièges à scanners directement dans nginx"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-linux-75-merges",
+      "titre": "Linux 7.5 : Zen 6 épargné par VMScape, clés USB FAT32 2 à 3 fois plus rapides"
+     },
+     {
+      "id": "tech-darktable-58",
+      "titre": "Darktable 5.8 gère le HDR et le gamut large sous Wayland"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-demonic-mahjong",
+      "titre": "Epic : Demonic Mahjong gratuit jusqu'à aujourd'hui 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Lynis"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "26,5 millions — d'utilisateurs de l'appli de nutrition Yazio dont le poids, la taille et les objectifs alimentaires ont pu être exposés."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-21",
    "numero": 10,
