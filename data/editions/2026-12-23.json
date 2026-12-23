@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-23",
+  "numero": 12,
+  "periode": {
+    "debut": "2026-12-22T00:00:00+01:00",
+    "fin": "2026-12-23T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-23T08:27:00+01:00",
+  "tldr": [
+    {
+      "texte": "Ivanti : les identifiants partagés de son ITSM cloud sont à considérer comme compromis, Microsoft relie l'affaire à la campagne IA Storm-3429.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "W3C piraté via une faille critique (CVSS 9,8) du validateur Nu HTML Checker : tous les mots de passe réinitialisés.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Apple corrige une 0-day iOS dans MobileBackup, peut-être exploitée contre des cibles précises : passe en 27.3.1.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "OpenWrt 25.12.7 bouche une faille de 13 ans dans uhttpd qui donne root sans mot de passe.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "Claude Opus 5.6 / Sonnet 5.6 et GPT-6.2 Cyber sortent, avec des capacités offensives en hausse.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "Linux 7.3 est confirmé comme noyau LTS de l'année.",
+      "rubrique": "tech"
+    }
+  ],
+  "une": {
+    "id": "une-ivanti-storm-3429",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "titre": "Ivanti : identifiants clients compromis, Microsoft pointe une campagne d'agents IA",
+    "chapo": "Après la coupure de son ITSM cloud, Ivanti demande de faire tourner tous les secrets partagés, et Microsoft relie les abus à Storm-3429.",
+    "texte": [
+      "Nouveau dans ce dossier (Ivanti avait mis en pause ses environnements **ITSM cloud** le 20 décembre) : dans une mise à jour du **22 décembre**, l'éditeur reconnaît qu'une base contenant des identifiants partagés par les clients a été consultée. Ces identifiants doivent être **considérés comme compromis** et changés. Ivanti affirme qu'aucune 0-day n'a été utilisée et parle de tentatives d'exploitation chez des centaines de clients.",
+      "De son côté, **Microsoft** suit l'activité sous le nom **Storm-3429**. Depuis le 19 décembre, l'attaquant utilise des identifiants d'applications volés, liés aux intégrations Ivanti dans **Entra ID**, pour interroger **Microsoft Graph**, fouiller des boîtes mail et s'installer durablement. Microsoft estime que l'activité est automatisée par un framework offensif agentique ; Ivanti cite **ARTEX**, déjà évoqué hier dans le rapport d'Okta.",
+      "Le même schéma touche **Click** (ex-ClickDimensions), qui a coupé sa plateforme après l'abus de secrets d'application dans 18 tenants Microsoft 365 ou Google Workspace, selon Huntress. La tendance de décembre se confirme : ce ne sont plus les failles mais les **secrets d'applications SaaS** qui servent de porte d'entrée."
+    ],
+    "pourquoi": "Un secret d'application volé contourne la MFA des utilisateurs : il donne directement accès à Graph et aux boîtes mail. Les agents IA rendent l'exploitation de ces secrets massive et rapide.",
+    "action": "Si ton entreprise utilise Ivanti ITSM ou Click : bloquer le trafic entrant des principaux de service concernés, faire tourner d'abord les identifiants mail et identité, puis vérifier dans Entra ID les connexions des principaux de service et tout secret ajouté récemment.",
+    "tags": [
+      "Ivanti",
+      "Storm-3429",
+      "Entra ID",
+      "ARTEX"
+    ],
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "date": "22 déc. 2026"
+    },
+    "image": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1600/ivanti-hacks.jpg",
+      "credit": "Image : The Hacker News",
+      "alt": "Illustration de l'attaque contre Ivanti"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-w3c-validator",
+        "criticite": "critique",
+        "titre": "Le W3C piraté via son propre validateur HTML",
+        "chapo": "Une faille critique du Nu HTML Checker a permis d'exécuter des commandes sur les serveurs du W3C et d'y copier des hachés de mots de passe.",
+        "texte": [
+          "L'avis **GHSA-h42g-x9f9-rgvr** (CVSS **9,8**, pas de CVE) touche le **Nu HTML Checker** avant la version **26.12.22**, quand il lance des commandes via le Saxon 9.1 embarqué : `vnu.jar`, `vnu.war`, le paquet npm `vnu-jar` et **l'image Docker**. L'artefact Maven avec Saxon-HE permet seulement de lire des fichiers.",
+          "L'attaquant s'en est servi les 19 et 20 décembre contre les serveurs du W3C ; l'organisme a réinitialisé les mots de passe de tous les comptes."
+        ],
+        "pourquoi": "Le validateur est souvent auto-hébergé en CI ou en conteneur : une instance exposée devient une porte d'entrée.",
+        "tags": [
+          "GHSA-h42g-x9f9-rgvr",
+          "CVSS 9.8",
+          "exploitée"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+          "date": "22 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1600/www.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration du piratage du W3C"
+        }
+      },
+      {
+        "id": "cyber-apple-mobilebackup",
+        "criticite": "elevee",
+        "titre": "Apple corrige une 0-day iOS dans MobileBackup",
+        "chapo": "CVE-2026-145459 permet d'exécuter du code via une base SQLite piégée et aurait servi contre des cibles précises.",
+        "texte": [
+          "La faille (CVSS **7,0**) a été signalée par Maddie Stone (OpenAI) et Bill Marczak (Citizen Lab), ce qui laisse penser à un logiciel espion commercial. Apple dit qu'elle *a pu être exploitée* sur les versions antérieures à iOS 27.3.",
+          "Le lot corrige aussi une fuite d'adresse IP avec Private Relay dans WebKit (CVE-2026-145443) et un défaut de validation de certificats dans BoringSSL (CVE-2026-114015, CVSS 8,1). Versions corrigées : **iOS/iPadOS 27.3.1**, 18.7.13, macOS 27.3.1, Safari 27.3.1, etc."
+        ],
+        "pourquoi": "Une 0-day exploitée sur iPhone : la mise à jour est la seule protection.",
+        "tags": [
+          "CVE-2026-145459",
+          "0-day",
+          "iOS 27.3.1"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+          "date": "22 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Un iPhone"
+        }
+      },
+      {
+        "id": "cyber-pymilvus",
+        "criticite": "elevee",
+        "titre": "PyMilvus 3.0.6 piégé via la chaîne de publication du projet",
+        "chapo": "Une version malveillante du client Python de Milvus a vécu environ 30 minutes sur PyPI avec un voleur d'identifiants.",
+        "texte": [
+          "La version **3.0.6** a été publiée depuis un seul commit par le compte d'automatisation du projet, avec Trusted Publishing : elle venait donc d'un pipeline légitime. Le code visait les identifiants cloud, de forge et d'outils IA.",
+          "Un bug a empêché l'envoi des données, selon les chercheurs. La dernière version saine est **3.0.5** ; si la 3.0.6 a été installée, mieux vaut quand même changer les secrets présents sur la machine."
+        ],
+        "pourquoi": "Trusted Publishing ne protège pas si le pipeline lui-même est détourné.",
+        "tags": [
+          "PyPI",
+          "supply chain",
+          "pymilvus"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+          "date": "22 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1600/python-code.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Du code Python à l'écran"
+        }
+      },
+      {
+        "id": "cyber-click-secrets",
+        "criticite": "elevee",
+        "titre": "Click (ex-ClickDimensions) coupe sa plateforme après l'abus de secrets dans 18 tenants",
+        "chapo": "Les secrets d'application des clients ont servi à obtenir des jetons pour Dataverse, Azure Resource Manager et Graph.",
+        "texte": [
+          "Huntress a observé l'abus dans **18 tenants** Microsoft 365 ou Google Workspace. Dans l'un d'eux, l'attaquant a pris le compte du propriétaire de l'application, protégé par mot de passe seul, et ajouté six nouveaux secrets sur trois applications.",
+          "Les clients en ligne doivent supprimer le secret client dans Entra ID **sans en saisir de nouveau** avant d'être prévenus ; les clients sur site doivent changer le mot de passe du compte de service."
+        ],
+        "tags": [
+          "Entra ID",
+          "OAuth",
+          "SaaS"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+          "date": "22 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1600/click-down.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de la panne de Click"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-opus56-gpt62cyber",
+        "titre": "Claude Opus 5.6, Sonnet 5.6 et GPT-6.2 Cyber : la course aux capacités offensives",
+        "chapo": "Anthropic et OpenAI sortent de nouveaux modèles le même jour, avec des scores d'exploitation en nette hausse.",
+        "texte": [
+          "Anthropic publie **Claude Opus 5.6** et **Sonnet 5.6**, garde ses classifieurs qui bloquent par exemple l'écriture d'exploits, mais réduit d'au moins 60 % les faux positifs pour son offre de défense. Un nouveau classifieur renvoie les questions sur la recherche en pré-entraînement de LLM vers Opus 5.5, un choix discuté.",
+          "OpenAI réserve **GPT-6.2 Cyber** à certains clients : il annonce **82,7 %** de réussite sur ExploitBench PLUS (exécution de code dans Chrome). Le modèle aurait aidé sur la 0-day iOS corrigée par Apple, ainsi que sur des failles de routeur et de pare-feu non détaillées."
+        ],
+        "tags": [
+          "Claude",
+          "GPT-6.2 Cyber",
+          "offensif"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+          "date": "22 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgT11upDYYjwq5jq7hNk_ZCwH7PVAbsuaJ2hxw-BktLunoqggm1iPu6I-wFECfvo3As0IcnqnFfhyRTwfZjOE1pVwk62dbwBUmpSRx7Jy6KMF8jqzV8EPUB7tW4pX1rXEkCjIXwjcoL2ESrWjCnPznSd6A5apgCzrVhqpIzokCxwru8q5F3J-DzwXKva4nl/s1600/gpt-6.2.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration des nouveaux modèles d'IA"
+        }
+      },
+      {
+        "id": "ia-mopmonk",
+        "titre": "MopMonk : un LLM de sécurité qui fait progresser DeepSeek de 58 % sur ExploitGym",
+        "chapo": "Tophant présente une préversion fine-tunée sur DeepSeek-V4.1-Flash pour l'exploitation de failles.",
+        "texte": [
+          "**MopMonk-DS-1.0-Preview** résout **211 des 869** cibles d'ExploitGym, soit 24,3 %, contre 15,3 % pour le modèle de base. C'est un modèle spécialisé bien moins gros que les modèles de pointe, mais le gain montre ce qu'un entraînement ciblé apporte en offensif."
+        ],
+        "tags": [
+          "ExploitGym",
+          "DeepSeek"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+          "date": "22 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-hostfall",
+        "titre": "HostFall : une évasion de VM QEMU complète, de l'invité à l'hôte",
+        "chapo": "Une chaîne de trois défauts connus mène à l'exécution de commandes sur l'hôte avec le QEMU 10.2.1 d'Ubuntu 26.04.1 LTS.",
+        "texte": [
+          "Depuis un processus privilégié dans un invité Linux x86_64, la chaîne combine une lecture hors limites dans `usb-ccid` (CVE-2026-18204, pour casser l'ASLR), une DMA ré-entrante (CVE-2026-144214) et un use-after-free de virtio-gpu, jusqu'à appeler `system()` dans le processus QEMU de l'hôte.",
+          "Les trois défauts sont corrigés dans QEMU 11.x ; c'est le paquet LTS qui porte encore le code vulnérable. Intéressant pour comprendre pourquoi un hyperviseur à jour compte, Proxmox compris."
+        ],
+        "tags": [
+          "QEMU",
+          "VM escape",
+          "C++"
+        ],
+        "github": {
+          "repo": "x86byte/HostFall",
+          "etoiles": 65,
+          "langage": "C++",
+          "licence": "MIT",
+          "cree_le": "17/12/2026"
+        },
+        "attention": "Dépôt de moins d'une semaine, auteur peu connu, code d'exploitation : à lire, à ne lancer que dans un labo isolé.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/x86byte/HostFall",
+          "date": "17 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-thufur",
+        "titre": "Thufur : des VM avec accélération graphique, pilotables par un agent via MCP",
+        "chapo": "Une appli native par plateforme, avec son propre VMM, un traducteur d'architecture et un mode « sans bordure ».",
+        "texte": [
+          "Thufur reconnaît l'image d'installation et configure la VM tout seul, fait passer DirectX de l'invité Windows sur le GPU via Metal ou Vulkan, partage presse-papiers, fichiers et périphériques USB, et sait sauvegarder une VM en cours. Une CLI `thufur` et un serveur MCP permettent à un agent de démarrer des VM, taper, cliquer et faire des captures.",
+          "Licence double Apache 2.0 / GPL v3+."
+        ],
+        "tags": [
+          "virtualisation",
+          "Rust",
+          "MCP"
+        ],
+        "github": {
+          "repo": "zhs852/thufur",
+          "etoiles": 100,
+          "langage": "Rust",
+          "licence": "Apache-2.0 / GPL-3.0",
+          "cree_le": "16/12/2026"
+        },
+        "attention": "Projet de moins de 30 jours.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/zhs852/thufur",
+          "date": "16 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-divemakeup",
+        "titre": "Dive Makeup : une alternative open source à OpenAI Skydive, en Go",
+        "chapo": "Un assistant qui voit l'écran et peut piloter le bureau, pour macOS 14+, Windows 10/11 et Linux (Wayland et X11).",
+        "texte": [
+          "Dans la vague des clones de Skydive apparus cette semaine, celui-ci se distingue par sa taille (environ 30 Mo), un code 100 % Go sans CGO et un **mode par défaut en lecture seule** : il explique et montre avant d'avoir le droit de cliquer."
+        ],
+        "tags": [
+          "Go",
+          "computer use",
+          "Linux"
+        ],
+        "github": {
+          "repo": "web-casa/divemakeup",
+          "etoiles": 1361,
+          "langage": "Go",
+          "licence": "Apache-2.0",
+          "cree_le": "17/12/2026"
+        },
+        "attention": "Projet de moins de 30 jours qui demande l'accès à l'écran : vérifier les permissions avant de l'installer.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/web-casa/divemakeup",
+          "date": "17 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [],
+    "selfhosted": [
+      {
+        "id": "sh-openwrt-uhttpd",
+        "criticite": "critique",
+        "titre": "OpenWrt : une faille de 13 ans dans uhttpd donne root sans se connecter",
+        "chapo": "GHSA-788h-w5m4-j5xv (CVSS 9,8) touche toutes les versions qui embarquent uhttpd-mod-ubus ; corrigée dans 25.12.7.",
+        "texte": [
+          "Le serveur web **uhttpd**, utilisé par défaut avec LuCI, permet l'exécution de commandes en root **avant toute authentification** : changer le mot de passe admin ne sert à rien. La démonstration a été faite sur 25.12.6 (armsr/armv8), mais toutes les versions sont à considérer exploitables. Pas d'exploitation connue à ce jour.",
+          "Correctif : **OpenWrt 25.12.7** ou les snapshots depuis le 6 novembre (uhttpd 2026.11.05~93b05e0b ou plus). La branche 24.10 est en fin de vie. En attendant : interface web limitée au LAN de confiance, ou uhttpd coupé et administration en SSH."
+        ],
+        "pourquoi": "Un routeur compromis voit passer tout le trafic du homelab.",
+        "tags": [
+          "OpenWrt",
+          "uhttpd",
+          "CVSS 9.8"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+          "date": "22 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQZyn-hu0frkBBpl6flDjh0MDOykIeAa2U78HtYsy2HfGh6Ciw8UHhOChwPIQmktVhji8T4MUo3ZkxQYtzlzxE6nztLlVFeB-5Q0Vls3SIc-L1vcLh3iBolL676Z8YjoFDIiUTdrRMzvOfuZ4xBD3CWcBkD8LVaLKmhUKzveaYrie9y_b_3_e-kwLN3wo/s1600/openwrt-hack.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de la faille OpenWrt"
+        }
+      },
+      {
+        "id": "sh-webmin-pam",
+        "criticite": "critique",
+        "titre": "Webmin jusqu'à 2.680 : contournement d'authentification PAM, pas encore de version corrigée",
+        "chapo": "CVE-2026-156569 (CVSS 3.1 : 9,8) permet de forger une connexion root, mais seulement avec une configuration PAM précise.",
+        "texte": [
+          "Selon une analyse publiée sur GitHub, un attaquant non authentifié peut obtenir une session root sur Webmin **2.680 et antérieures**. D'après le commit de correctif, il faut que les conversations PAM complètes (`pam_conv=1`) **et** les utilisateurs PAM seuls (`pamany=`) soient activés dans `/etc/webmin/miniserv.conf`.",
+          "Le correctif est dans le code mais aucune version publiée ne l'inclut encore. Pas d'exploitation connue. Vérifie ces deux réglages et ne laisse pas Webmin exposé sur Internet."
+        ],
+        "tags": [
+          "CVE-2026-156569",
+          "Webmin",
+          "PAM"
+        ],
+        "attention": "Source : analyse d'un chercheur tiers, pas un avis officiel de Webmin.",
+        "source": {
+          "nom": "GitHub (0x45dd)",
+          "url": "https://github.com/0x45dd/CVE-2026-156569",
+          "date": "22 déc. 2026"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-linux-73-lts",
+        "titre": "Linux 7.3 confirmé comme noyau LTS de 2026",
+        "chapo": "C'est la branche à long terme de l'année, alors que 7.4 vient de sortir et que la fenêtre de fusion de 7.5 bat son plein.",
+        "texte": [
+          "Pour un serveur ou un NAS, c'est la branche à viser pour avoir des correctifs pendant des années. Côté 7.5, Phoronix note aussi une compilation du noyau plus rapide, un `dyndbg` bien plus rapide et le boost ACPI CPPC activé par défaut."
+        ],
+        "tags": [
+          "Linux 7.3",
+          "LTS"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Linux-7.3-LTS-Confirmed",
+          "date": "22 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-mesa-2633",
+        "titre": "Mesa 26.3.3, l'une des plus grosses versions correctives de son histoire",
+        "chapo": "Une mise à jour stable de la pile graphique open source à surveiller dans les dépôts.",
+        "texte": [
+          "Phoronix la décrit comme peut-être la plus grosse version de maintenance de Mesa jamais publiée. Pour le jeu sous Linux avec une Radeon (RADV), c'est la mise à jour à guetter dans ta distribution."
+        ],
+        "tags": [
+          "Mesa",
+          "RADV",
+          "pilotes"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Mesa-26.3.3-Released",
+          "date": "22 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-litebox",
+        "titre": "Microsoft publie une nouvelle version de LiteBox, son OS-bibliothèque en Rust",
+        "chapo": "LiteBox fait tourner des programmes Linux non modifiés sous Windows, isolés grâce à la sécurité basée sur la virtualisation.",
+        "texte": [
+          "Le projet open source vise l'isolation : il s'appuie sur Linux Virtualization Based Security et prend en charge AMD SEV-SNP. Une approche différente de WSL, centrée sur le bac à sable plutôt que sur le confort de développement."
+        ],
+        "tags": [
+          "Rust",
+          "Windows",
+          "sandbox"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Microsoft-LiteBox-0.2",
+          "date": "22 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-mystere",
+        "titre": "Epic : nouveau jeu mystère à 17 h, Dungeon Clawler annoncé jusque-là",
+        "chapo": "Les jeux mystères d'Epic changent chaque jour à 17 h (heure de Paris) jusqu'au 7 janvier.",
+        "texte": [
+          "D'après Tech ARP, **Dungeon Clawler** occupe le créneau du 22 au 23 décembre, donc jusqu'à **aujourd'hui 17 h**. Le site se contredit en partie et Epic ne l'a pas confirmé : vérifie sur le store avant. Le jeu du 23 au 24, présenté comme spécial réveillon, sera dévoilé à 17 h."
+        ],
+        "tags": [
+          "Epic",
+          "gratuit"
+        ],
+        "source": {
+          "nom": "Tech ARP",
+          "url": "https://www.techarp.com/gaming/epic-games-free-mystery-games-list-2026/",
+          "date": "23 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.techarp.com/wp-content/uploads/2026/12/Epic-Games-Christmas-2026-and-New-Year-2027-Holiday-Giveaway-Dungeon-Clawler.jpg",
+          "credit": "Image : Tech ARP",
+          "alt": "Visuel de Dungeon Clawler offert sur Epic"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "jeux",
+    "regle"
+  ],
+  "outil": {
+    "nom": "pip-audit",
+    "description": "Analyse les paquets Python installés ou un requirements.txt et signale les versions qui ont des failles connues (base PyPA / OSV). Utile après l'affaire PyMilvus.",
+    "commande": "python -m pip install pip-audit && pip-audit -r requirements.txt",
+    "astuce": "Lancé sans argument, `pip-audit` audite l'environnement courant ; ajoute `--fix` pour monter vers des versions corrigées.",
+    "lien": "https://github.com/pypa/pip-audit",
+    "github": {
+      "repo": "pypa/pip-audit"
+    }
+  },
+  "chiffre": {
+    "valeur": "13 ans",
+    "legende": "L'âge du code vulnérable dans uhttpd, le serveur web d'OpenWrt, corrigé dans la 25.12.7.",
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+    }
+  }
+}

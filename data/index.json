@@ -1,6 +1,100 @@
 {
- "mis_a_jour": "2026-12-22T08:21:05",
+ "mis_a_jour": "2026-12-23T08:19:23",
  "editions": [
+  {
+   "date": "2026-12-23",
+   "numero": 12,
+   "test": false,
+   "titre_une": "Ivanti : identifiants clients compromis, Microsoft pointe une campagne d'agents IA",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-w3c-validator",
+      "titre": "Le W3C piraté via son propre validateur HTML"
+     },
+     {
+      "id": "cyber-apple-mobilebackup",
+      "titre": "Apple corrige une 0-day iOS dans MobileBackup"
+     },
+     {
+      "id": "cyber-pymilvus",
+      "titre": "PyMilvus 3.0.6 piégé via la chaîne de publication du projet"
+     },
+     {
+      "id": "cyber-click-secrets",
+      "titre": "Click (ex-ClickDimensions) coupe sa plateforme après l'abus de secrets dans 18 tenants"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-opus56-gpt62cyber",
+      "titre": "Claude Opus 5.6, Sonnet 5.6 et GPT-6.2 Cyber : la course aux capacités offensives"
+     },
+     {
+      "id": "ia-mopmonk",
+      "titre": "MopMonk : un LLM de sécurité qui fait progresser DeepSeek de 58 % sur ExploitGym"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-hostfall",
+      "titre": "HostFall : une évasion de VM QEMU complète, de l'invité à l'hôte"
+     },
+     {
+      "id": "gh-thufur",
+      "titre": "Thufur : des VM avec accélération graphique, pilotables par un agent via MCP"
+     },
+     {
+      "id": "gh-divemakeup",
+      "titre": "Dive Makeup : une alternative open source à OpenAI Skydive, en Go"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-openwrt-uhttpd",
+      "titre": "OpenWrt : une faille de 13 ans dans uhttpd donne root sans se connecter"
+     },
+     {
+      "id": "sh-webmin-pam",
+      "titre": "Webmin jusqu'à 2.680 : contournement d'authentification PAM, pas encore de version corrigée"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-linux-73-lts",
+      "titre": "Linux 7.3 confirmé comme noyau LTS de 2026"
+     },
+     {
+      "id": "tech-mesa-2633",
+      "titre": "Mesa 26.3.3, l'une des plus grosses versions correctives de son histoire"
+     },
+     {
+      "id": "tech-litebox",
+      "titre": "Microsoft publie une nouvelle version de LiteBox, son OS-bibliothèque en Rust"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-mystere",
+      "titre": "Epic : nouveau jeu mystère à 17 h, Dungeon Clawler annoncé jusque-là"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "pip-audit"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "13 ans — L'âge du code vulnérable dans uhttpd, le serveur web d'OpenWrt, corrigé dans la 25.12.7."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-22",
    "numero": 11,
