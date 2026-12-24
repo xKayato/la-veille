@@ -1,6 +1,80 @@
 {
- "mis_a_jour": "2026-12-23T08:19:23",
+ "mis_a_jour": "2026-12-24T08:19:55",
  "editions": [
+  {
+   "date": "2026-12-24",
+   "numero": 13,
+   "test": false,
+   "titre_une": "Forgejo : une faille critique d'Actions exploitée pour voler les secrets des dépôts",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-servicenow-kev",
+      "titre": "ServiceNow AI Platform : la sortie de bac à sable entre au catalogue KEV"
+     },
+     {
+      "id": "cyber-trellix-hx",
+      "titre": "Trellix HX : une 0-day exploitée sur les appliances exposées"
+     },
+     {
+      "id": "cyber-kev-movabletype-catdv",
+      "titre": "Movable Type et Quantum CatDV : quatre failles exploitées ajoutées au KEV"
+     }
+    ],
+    "ia": [],
+    "github": [
+     {
+      "id": "gh-chipcell",
+      "titre": "ChipCell : une station de base LTE sur une seule puce ESP32-S31"
+     },
+     {
+      "id": "gh-phonelink",
+      "titre": "PhoneLink : ton vieux Android devient une deuxième ligne, entièrement auto-hébergée"
+     },
+     {
+      "id": "gh-incusium",
+      "titre": "Incusium : Windows 11 avec le vrai GPU et KDE natif sur le même PC, sans redémarrer"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-recomp-23-dec",
+      "titre": "Recompilations : Blue Dragon, Gran Turismo 4 et ICO publient de nouvelles versions"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-npmplus-traversal",
+      "titre": "NPMplus : une traversée de chemin livre la base et les clés sans authentification"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-kernel-548-cve",
+      "titre": "Noyau Linux : 548 CVE en une journée, dont un bug de 14 ans dans TUN"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-fortune-seller",
+      "titre": "Epic : Fortune Seller gratuit jusqu'à aujourd'hui 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Trivy"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "548 — CVE du noyau Linux publiées en une seule journée, le 22 décembre : 71 % de plus que les deux semaines précédentes réunies."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-23",
    "numero": 12,

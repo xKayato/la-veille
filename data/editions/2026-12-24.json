@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-24",
+  "numero": 13,
+  "periode": {
+    "debut": "2026-12-23T00:00:00+01:00",
+    "fin": "2026-12-24T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-24T08:24:00+01:00",
+  "tldr": [
+    {
+      "texte": "Forgejo 17.0.5 / 15.0.15 corrige une faille critique (CVSS 9,9) exploitée contre Codeberg : les workflows d'Actions pouvaient lire les secrets des dépôts.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "ServiceNow : la sortie de bac à sable de l'AI Platform entre au catalogue KEV de la CISA, échéance fédérale le 25 décembre.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Trellix confirme une 0-day exploitée sur ses appliances HX exposées à Internet.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "CISA ajoute quatre failles exploitées de Movable Type et Quantum CatDV au KEV.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "548 CVE du noyau Linux publiées en une journée, dont un bug de 14 ans dans le pilote TUN.",
+      "rubrique": "tech"
+    },
+    {
+      "texte": "Epic : Fortune Seller gratuit jusqu'à aujourd'hui 17 h, puis le jeu spécial Noël.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-forgejo-actions-secrets",
+    "rubrique": "selfhosted",
+    "criticite": "critique",
+    "titre": "Forgejo : une faille critique d'Actions exploitée pour voler les secrets des dépôts",
+    "chapo": "Forgejo publie en urgence les versions 17.0.5 et 15.0.15 pour corriger CVE-2026-159194 (CVSS 9,9), déjà utilisée contre l'organisation Forgejo sur Codeberg.",
+    "texte": [
+      "Lors de la création d'une *pull request*, Forgejo ne vérifiait pas que la branche de base était bien une branche ordinaire. En passant une référence Git inattendue, un attaquant pouvait faire tourner **son propre workflow** sous l'événement `pull_request_target`, celui qui a accès aux **secrets du dépôt**. Il faut être connecté, mais un simple compte suffit sur une instance ouverte aux inscriptions.",
+      "La faille a servi pour de vrai : selon Codeberg (billet du 22 décembre), un contributeur de Forgejo l'a utilisée contre l'organisation Forgejo hébergée chez eux, et Codeberg a coupé temporairement Forgejo Actions. Les versions publiées le **23 décembre** corrigent aussi deux failles plus modestes (CVE-2026-159196, CVSS 3,7 et CVE-2026-159197, CVSS 4,2, accès SSH à un mauvais compte avec une CA de confiance) et ferment un chemin d'écriture laissé après le correctif d'exécution de code de 15.0.14 / 17.0.4.",
+      "Sont touchées toutes les versions avant **15.0.15** et de **16.0.0 à 17.0.4**. La faille n'est pas au catalogue KEV de la CISA à ce stade."
+    ],
+    "pourquoi": "Beaucoup de homelabs font tourner Forgejo (ou Gitea) en Docker avec des runners Actions qui détiennent des jetons de registre, des clés SSH ou des identifiants cloud. Un secret lu par un workflow piégé, c'est tout le reste de l'infra qui suit.",
+    "action": "Mets à jour l'image (`codeberg.org/forgejo/forgejo:17.0.5` ou `15.0.15`), puis fais tourner les secrets des dépôts qui ont des workflows `pull_request_target`. En attendant, ferme les inscriptions publiques ou désactive Actions.",
+    "tags": [
+      "Forgejo",
+      "CVE-2026-159194",
+      "CVSS 9.9",
+      "Actions"
+    ],
+    "source": {
+      "nom": "ForeThreat",
+      "url": "https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/",
+      "date": "23 déc. 2026"
+    },
+    "image": {
+      "url": "https://forethreat.com/media/2026/12/9a27fbc41459a738-forgejo-159194-hero.jpg",
+      "credit": "Image : ForeThreat",
+      "alt": "Illustration de la faille Forgejo CVE-2026-159194"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-servicenow-kev",
+        "criticite": "critique",
+        "titre": "ServiceNow AI Platform : la sortie de bac à sable entre au catalogue KEV",
+        "chapo": "Déjà évoquée le 18 décembre, CVE-2026-138442 est désormais confirmée exploitée par la CISA, avec une échéance fédérale au 25 décembre.",
+        "texte": [
+          "Ce qui change : la CISA a ajouté le 22 décembre **CVE-2026-138442** (CVSS 9,3 selon SC World) à son catalogue **KEV**, et ServiceNow parle publiquement d'une 0-day. La faille permet à un attaquant **non authentifié** de sortir du bac à sable des scripts et d'exécuter du code sur une instance non corrigée.",
+          "Les instances hébergées ont été mises à jour par l'éditeur ; les clients **auto-hébergés** et les partenaires doivent appliquer le correctif eux-mêmes (article KB3241765). C'est la deuxième sortie de bac à sable pré-authentification exploitée dans ce produit cette année, après CVE-2026-6875 en juillet. Le même ajout KEV concerne la 0-day iOS MobileBackup vue hier."
+        ],
+        "pourquoi": "Une plateforme ITSM concentre les identifiants et les intégrations de toute l'entreprise : c'est une cible prioritaire, comme l'a montré l'affaire Ivanti.",
+        "tags": [
+          "ServiceNow",
+          "CVE-2026-138442",
+          "KEV"
+        ],
+        "source": {
+          "nom": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+          "date": "23 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/23/servicenow.jpg",
+          "credit": "Image : BleepingComputer",
+          "alt": "Logo ServiceNow"
+        }
+      },
+      {
+        "id": "cyber-trellix-hx",
+        "criticite": "elevee",
+        "titre": "Trellix HX : une 0-day exploitée sur les appliances exposées",
+        "chapo": "Trellix confirme qu'un attaquant non authentifié a pu prendre le contrôle d'appliances HX joignables depuis Internet.",
+        "texte": [
+          "L'avis de Trellix liste trois failles : **CVE-2026-13403** (exécution de commandes à distance sans authentification), **CVE-2026-107105** (envoi de fichiers non autorisé) et **CVE-2026-107101** (fuite d'informations). L'éditeur a vérifié l'exploitation le 5 décembre après des signalements de quelques clients, sans préciser laquelle des trois a servi.",
+          "Les correctifs passent par le *Security Content* : **999.108** ou plus pour HX 10.0.x et 5.3.3, **999.109** pour 5.3.0 à 5.3.2. Pour HX-DMZ 10.0.4 et 10.0.5, Trellix conseille de **débrancher l'appliance** puis d'installer le HX-DMZ Hotfix 1. Vérifie la version réellement installée plutôt que de compter sur la mise à jour automatique."
+        ],
+        "pourquoi": "Un outil EDR compromis donne à l'attaquant une vue et un levier sur tout le parc qu'il protège.",
+        "tags": [
+          "Trellix",
+          "0-day",
+          "EDR"
+        ],
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/trellix-hx-zero-day-vulnerability/",
+          "date": "23 déc. 2026"
+        },
+        "image": {
+          "url": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261223-775a6d8120-Trellix-HX-Zero-Day-Vulnerability.webp/Featuredimage",
+          "credit": "Image : GBHackers",
+          "alt": "Illustration de la 0-day Trellix HX"
+        }
+      },
+      {
+        "id": "cyber-kev-movabletype-catdv",
+        "criticite": "elevee",
+        "titre": "Movable Type et Quantum CatDV : quatre failles exploitées ajoutées au KEV",
+        "chapo": "La CISA fixe au 26 décembre l'échéance fédérale pour ces failles, dont une injection de commandes sans authentification dans Movable Type.",
+        "texte": [
+          "Côté **Movable Type**, CVE-2026-125615 est une injection de commandes dans l'assistant d'installation `mt-wizard.cgi`, exploitable sans compte et **toujours active si le fichier est resté sur le serveur** après l'installation ; CVE-2026-144980 est une fuite d'informations via l'API Data. Il faut passer en 9.3.3, 9.0.13 ou 8.8.9 (Premium 2.21).",
+          "Côté **Quantum CatDV Server**, CVE-2026-156441 et CVE-2026-156442 ont été exploitées comme 0-days contre un client en version 10.8.0 : comptes administrateurs créés et fichiers écrits via les rapports. Correctif : **10.8.1**. Le KEV recommande une analyse forensique pour les deux failles CatDV et l'injection Movable Type."
+        ],
+        "tags": [
+          "KEV",
+          "Movable Type",
+          "CatDV"
+        ],
+        "source": {
+          "nom": "Mallory",
+          "url": "https://mallory.ai/stories/01a2a483-62ad-7bd8-b781-c326e184129d",
+          "date": "23 déc. 2026"
+        },
+        "image": {
+          "url": "https://mallory-core-public-images.s3.us-east-2.amazonaws.com/cisa-adds-exploited-movable-type-and-quantum-catdv-flaws-to-kev.png",
+          "credit": "Image : Mallory",
+          "alt": "Illustration de l'ajout au catalogue KEV"
+        }
+      }
+    ],
+    "ia": [],
+    "github": [
+      {
+        "id": "gh-chipcell",
+        "titre": "ChipCell : une station de base LTE sur une seule puce ESP32-S31",
+        "chapo": "Le même microcontrôleur émet le signal 4G, authentifie une carte SIM de test et sert une page web au téléphone.",
+        "texte": [
+          "Les auteurs ont fait se connecter un iPhone 16 et un vivo S17t en LTE (bande 41, 5 MHz TDD) à la carte, Wi-Fi coupé, pour charger une page de 660 octets servie par l'ESP32-S31. Ils documentent aussi la rétro-ingénierie du filtre d'émission de la puce. Une suite logique de NoModem, vu le 19 décembre.",
+          "Le README insiste : émission radio, donc **uniquement en cage blindée** et avec les autorisations requises. À lire comme projet de recherche, pas à flasher chez soi."
+        ],
+        "tags": [
+          "ESP32",
+          "LTE",
+          "C"
+        ],
+        "github": {
+          "repo": "whstudio123/ChipCell",
+          "etoiles": 1100,
+          "langage": "C",
+          "licence": "GPL-3.0",
+          "cree_le": "21/12/2026"
+        },
+        "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code avant de l'exécuter. Émission radio : illégal hors labo blindé.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/whstudio123/ChipCell",
+          "date": "21 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-phonelink",
+        "titre": "PhoneLink : ton vieux Android devient une deuxième ligne, entièrement auto-hébergée",
+        "chapo": "Les cartes SIM et eSIM restent dans un téléphone à la maison ; le téléphone principal reçoit appels et SMS via WebRTC.",
+        "texte": [
+          "Un serveur, un hôte (l'Android de secours) et un client : les appels passent en WebRTC/Opus via ton propre relais **coturn**, les SMS (et codes de validation) arrivent avec notification plein écran, et on peut changer d'eSIM à distance. Aucun service tiers ni FCM.",
+          "Projet en chinois, pensé d'abord pour les marques Android chinoises. Il touche au téléphone de façon intrusive (capture audio des appels) : à réserver à un appareil dédié."
+        ],
+        "tags": [
+          "self-hosted",
+          "Android",
+          "WebRTC",
+          "Java"
+        ],
+        "github": {
+          "repo": "shellus/phonelink",
+          "etoiles": 779,
+          "langage": "Java",
+          "licence": "MIT",
+          "cree_le": "18/12/2026"
+        },
+        "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code avant de l'exécuter.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/shellus/phonelink",
+          "date": "18 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-incusium",
+        "titre": "Incusium : Windows 11 avec le vrai GPU et KDE natif sur le même PC, sans redémarrer",
+        "chapo": "Un guide scripté qui transforme un PC Linux en hôte Incus : VM Windows en passthrough GPU pour jouer, conteneur Plasma pour le reste.",
+        "texte": [
+          "Une commande (`incusium win11 desktop`, `incusium fedora headless`…) bascule l'écran entre une **VM Windows 11** qui récupère la carte graphique, l'USB et le Bluetooth, et un **conteneur KDE Plasma** à vitesse native. Un disque NTFS partagé sert de bibliothèque Steam pour Windows et Proton.",
+          "Le guide est écrit pour être rejoué par un agent IA, avec validation humaine des étapes risquées. Encore confidentiel (une douzaine d'étoiles) mais très ciblé pour qui joue sur PC et bidouille la virtualisation."
+        ],
+        "tags": [
+          "Incus",
+          "GPU passthrough",
+          "Gaming"
+        ],
+        "github": {
+          "repo": "aleskxyz/incusium",
+          "etoiles": 12,
+          "langage": "Python",
+          "licence": "GPL-3.0",
+          "cree_le": "18/12/2026"
+        },
+        "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code avant de l'exécuter. Modifie profondément l'hôte : à tester sur une machine sauvegardée.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/aleskxyz/incusium",
+          "date": "18 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-recomp-23-dec",
+        "titre": "Recompilations : Blue Dragon, Gran Turismo 4 et ICO publient de nouvelles versions",
+        "chapo": "Treize projets de recompilation ou de portage ont livré une version le 23 décembre, selon le suivi de Recomp Haven.",
+        "texte": [
+          "Parmi eux : **re:Blue** (Blue Dragon, Xbox 360), **GT4Recomp** (Gran Turismo 4, PS2), **ico-pc** (portage PC, Steam Deck, Android et Mac de la décompilation d'ICO, PS2), mais aussi des recomps de New Super Mario Bros. U, Super Metroid, Army of Two et des deux premiers Virtua Fighter.",
+          "Ces projets ne contiennent aucune donnée de jeu : il faut **ta propre copie** du jeu original, extraite de ton disque ou de ta console. Les détails de chaque version sont sur la page *Releases* de chaque dépôt."
+        ],
+        "tags": [
+          "recomp",
+          "décompilation",
+          "PS2",
+          "Xbox 360"
+        ],
+        "source": {
+          "nom": "Recomp Haven",
+          "url": "https://recomphaven.com/releases/",
+          "date": "23 déc. 2026"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-npmplus-traversal",
+        "criticite": "elevee",
+        "titre": "NPMplus : une traversée de chemin livre la base et les clés sans authentification",
+        "chapo": "CVE-2026-102738 (jusqu'à CVSS 10) touche les versions de NPMplus publiées entre fin décembre 2025 et juillet 2026.",
+        "texte": [
+          "Dans la configuration nginx par défaut de ce fork de Nginx Proxy Manager, un `alias` mal aligné sur `/images/gravatar` laisse lire les fichiers d'un dossier au-dessus, sous `/data/npmplus/` : clé privée de signature JWT (`keys.json`), base `database.sqlite` avec les hachages bcrypt des admins, et **identifiants d'API DNS** en clair si tu utilises des certificats DNS-01.",
+          "Touchées : versions **2025-12-29-b1 à avant 2026-07-23-r1** ; corrigé en **2026-07-23-r1**. Le correctif est ancien mais le CVE n'a été publié que cette semaine (listé le 23 décembre) ; aucune exploitation confirmée."
+        ],
+        "pourquoi": "Un reverse proxy est par définition exposé à Internet, et des clés API DNS volées permettent d'émettre des certificats pour ton domaine.",
+        "tags": [
+          "NPMplus",
+          "CVE-2026-102738",
+          "nginx"
+        ],
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/23/",
+          "date": "23 déc. 2026"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-kernel-548-cve",
+        "criticite": "surveiller",
+        "titre": "Noyau Linux : 548 CVE en une journée, dont un bug de 14 ans dans TUN",
+        "chapo": "Le projet noyau a publié 548 avis le 22 décembre, plus que les deux semaines précédentes réunies.",
+        "texte": [
+          "Le plus ancien, **CVE-2026-146388**, date de Linux 3.6 (2012) : à la fermeture d'un périphérique TUN, un pointeur reste vers de la mémoire libérée. Un utilisateur local capable de créer des espaces de noms utilisateur et réseau peut alors lire 8 octets à n'importe quelle adresse du noyau. Aucune attaque n'est signalée.",
+          "Corrigé en **7.4**, **7.3.10**, **6.18.69**, **6.12.123**, **6.6.166** et **6.1.196** ; 5.15 et 5.10 dépendent désormais des distributions. Quatre avis supplémentaires sont arrivés le 23 (mremap, OverlayFS)."
+        ],
+        "tags": [
+          "Linux",
+          "CVE",
+          "TUN"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+          "date": "23 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjGvqn6S_IkpV5t-PU3-D4jnqFEr7rWpPTO4Mv-cmlQikqf6Gq2AMEZ1LMuwTBL4dhHlC7bU_I77tG0eBl-NeBdDFmtSgOdvcz8l0_2QKmSOiAFtSkrU3g9DWOWCeZITVbbTkiltmd8Do2nkZiUVel1Jw9F7a7hDc6nOoQixPDYaWp98LdP63euPhNNhVo/s1600/linux-kernel.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration du noyau Linux"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-fortune-seller",
+        "titre": "Epic : Fortune Seller gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Le jeu mystère du 23 au 24 décembre est un roguelike de gestion de boutique ; le jeu « spécial Noël » arrive à 17 h.",
+        "texte": [
+          "D'après Tech ARP, **Fortune Seller** (Kiwick) est offert sur l'Epic Games Store jusqu'au changement quotidien de **17 h (heure de Paris)** aujourd'hui. Le jeu du 24 au 25 décembre n'est pas encore connu. Vérifie sur le store avant de compter dessus."
+        ],
+        "tags": [
+          "Epic",
+          "gratuit"
+        ],
+        "source": {
+          "nom": "Tech ARP",
+          "url": "https://www.techarp.com/gaming/epic-games-free-mystery-games-list-2026/",
+          "date": "23 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.techarp.com/wp-content/uploads/2026/12/Epic-Games-Christmas-2026-and-New-Year-2027-Holiday-Giveaway-Fortune-Seller.jpg",
+          "credit": "Image : Tech ARP",
+          "alt": "Visuel de Fortune Seller offert sur Epic"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "ia",
+    "regle"
+  ],
+  "outil": {
+    "nom": "Trivy",
+    "description": "Scanner de vulnérabilités d'Aqua Security : images Docker, systèmes de fichiers, dépôts Git et fichiers d'IaC. Pratique pour voir si les images de ton NAS (Forgejo compris) traînent des CVE connues.",
+    "commande": "docker run --rm aquasec/trivy image codeberg.org/forgejo/forgejo:17.0.5",
+    "astuce": "Ajoute `--severity CRITICAL,HIGH` pour ne garder que l'essentiel, et monte `-v /var/run/docker.sock:/var/run/docker.sock` pour scanner tes images locales.",
+    "lien": "https://github.com/aquasecurity/trivy",
+    "github": {
+      "repo": "aquasecurity/trivy"
+    }
+  },
+  "chiffre": {
+    "valeur": "548",
+    "legende": "CVE du noyau Linux publiées en une seule journée, le 22 décembre : 71 % de plus que les deux semaines précédentes réunies.",
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+    }
+  }
+}
