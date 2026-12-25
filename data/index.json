@@ -1,6 +1,96 @@
 {
- "mis_a_jour": "2026-12-24T08:19:55",
+ "mis_a_jour": "2026-12-25T08:19:13",
  "editions": [
+  {
+   "date": "2026-12-25",
+   "numero": 14,
+   "test": false,
+   "titre_une": "anacron : une porte dérobée cachée un an dans le paquet Debian",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-argocd-repo-server",
+      "titre": "Argo CD : trois failles critiques, dont deux exécutions de code dans repo-server"
+     },
+     {
+      "id": "cyber-facilemanager-sqli",
+      "titre": "facileManager : une injection SQL notée 10 sur 10, sans authentification"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-hy41-flash",
+      "titre": "Tencent publie Hy4.1 flash : 220 milliards de paramètres, 12 milliards actifs"
+     },
+     {
+      "id": "ia-lz4-ai",
+      "titre": "LZ4 1.12 : beaucoup de code généré par IA, et des questions"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-alma",
+      "titre": "Alma : un client pour suivre tous tes agents de code depuis le bureau ou le téléphone"
+     },
+     {
+      "id": "gh-reva",
+      "titre": "REVA : un atelier de rétro-ingénierie auto-hébergé, avec bac à sable Docker par fichier"
+     },
+     {
+      "id": "gh-nginr",
+      "titre": "nginr : un serveur web et reverse proxy en Rust, entre nginx et Caddy"
+     },
+     {
+      "id": "gh-homelab-os",
+      "titre": "HomeLab OS : une console web pour une passerelle OpenWrt"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-open-webui-0135",
+      "titre": "Open WebUI 0.13.5 : une page piégée pouvait piloter ton serveur de terminal"
+     },
+     {
+      "id": "sh-distrobox-2",
+      "titre": "Distrobox 2.0 : réécrit en Go, un seul binaire"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-linux75-zen4",
+      "titre": "Linux 7.5 : 67 lignes supprimées, des performances en plus pour Zen 4 et plus ancien"
+     },
+     {
+      "id": "tech-mold-31",
+      "titre": "Mold 3.1 : l'éditeur de liens rapide arrive sur macOS et Windows"
+     },
+     {
+      "id": "tech-rust-1101",
+      "titre": "Rust 1.101 : des optimisations réglables fonction par fonction"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-sea-of-stars",
+      "titre": "Epic : Sea of Stars offert jusqu'à 17 h aujourd'hui"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "clewless"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "285 — CVE publiées le seul 24 décembre, dont 19 critiques : pas de trêve de Noël pour les correctifs."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-24",
    "numero": 13,

@@ -1,0 +1,407 @@
+{
+ "date": "2026-12-25",
+ "numero": 14,
+ "periode": {
+  "debut": "2026-12-24T00:00:00+01:00",
+  "fin": "2026-12-25T08:30:00+01:00"
+ },
+ "genere_le": "2026-12-25T08:19:07+01:00",
+ "tldr": [
+  {
+   "texte": "anacron : un paquet Debian piégé depuis un an exécutait en root un fichier déposé dans /tmp ; Debian sid/testing, Ubuntu 26.10/27.04 et Kali touchés.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "Argo CD : trois failles critiques (CVSS 9,0 à 9,4) dont deux exécutions de code dans repo-server ; passe en 3.4.19, 3.5.13 ou 3.6.7.",
+   "rubrique": "cyber"
+  },
+  {
+   "texte": "Open WebUI 0.13.5 corrige une faille (CVSS 9,6) qui donnait accès au serveur de terminal via une simple page piégée.",
+   "rubrique": "selfhosted"
+  },
+  {
+   "texte": "Tencent publie Hy4.1 flash en poids ouverts : 220 milliards de paramètres, 12 milliards actifs, contexte d'un million de jetons.",
+   "rubrique": "ia"
+  },
+  {
+   "texte": "Distrobox 2.0, réécrit en Go, arrive pour Noël : un seul binaire, mais les applications exportées sont à recréer.",
+   "rubrique": "selfhosted"
+  },
+  {
+   "texte": "Epic : Sea of Stars offert jusqu'à 17 h aujourd'hui, puis nouveau jeu mystère.",
+   "rubrique": "bonsplans"
+  }
+ ],
+ "une": {
+  "id": "une-anacron-backdoor",
+  "rubrique": "cyber",
+  "criticite": "elevee",
+  "titre": "anacron : une porte dérobée cachée un an dans le paquet Debian",
+  "chapo": "CVE-2026-159651 : une modification d'empaquetage d'anacron, présente depuis la version 2.3-46, exécutait en root le contenu d'un fichier précis déposé dans /tmp.",
+  "texte": [
+   "Révélée le 24 décembre sur la liste oss-security par l'équipe sécurité de Google, la porte dérobée vient d'un commit d'empaquetage Debian intitulé « add support for checking scripts », livré pour la première fois dans **anacron 2.3-46** (décembre 2025). Le code cherche un fichier `/tmp/anacron-XXXXXXX` d'exactement 4 Ko : si son empreinte SHA-256 correspond à celle cachée dans le binaire, son contenu est **exécuté en root**. La charge utile attendue n'est pas connue.",
+   "Sont touchées les versions **2.3-46 à 2.3-53** : Debian unstable et testing (corrigées en **2.3-53.1**, qui annule le commit), **Ubuntu 26.10 et 27.04** (2.3-50ubuntu1, correctifs en cours), **Kali rolling** et Raspbian testing. Debian 13 *trixie*, Debian 12 et Ubuntu 26.04 LTS et antérieures ne sont **pas** concernées. Le score CVSS est de 7,0 : il faut un accès local et pouvoir écrire dans /tmp.",
+   "Aucune exploitation n'est signalée à ce stade et la faille n'est pas au catalogue KEV de la CISA. Mais une porte dérobée qui a passé un an dans une distribution majeure sans être vue rappelle l'affaire xz de 2024 : la question n'est plus seulement le code amont, mais aussi les patchs ajoutés par les mainteneurs de paquets."
+  ],
+  "pourquoi": "Un accès local banal (compte de service, conteneur avec /tmp partagé, utilisateur web) suffisait à devenir root sur toute machine Kali ou Debian testing équipée d'anacron.",
+  "action": "Vérifie avec `apt-cache policy anacron` : entre 2.3-46 et 2.3-53, mets à jour (Debian 2.3-53.1) ou désinstalle anacron si tu n'en as pas besoin, et cherche des fichiers `/tmp/anacron-*`.",
+  "tags": [
+   "CVE-2026-159651",
+   "Debian",
+   "Ubuntu",
+   "Kali",
+   "chaîne d'approvisionnement"
+  ],
+  "source": {
+   "nom": "Rescana",
+   "url": "https://www.rescana.com/post/anacron-cve-2026-159651-upstream-supply-chain-backdoor-root-execution-ubuntu-kali-upgrade-now",
+   "date": "25 déc. 2026"
+  },
+  "image": {
+   "url": "https://www.rescana.com/post/img/anacron-cve-2026-159651-upstream-supply-chain-backdoor-root-execution-ubuntu-kali-upgrade-now-cover-v1.png",
+   "credit": "Image : Rescana",
+   "alt": "Illustration de l'avis sur la porte dérobée d'anacron"
+  }
+ },
+ "rubriques": {
+  "cyber": [
+   {
+    "id": "cyber-argocd-repo-server",
+    "criticite": "critique",
+    "titre": "Argo CD : trois failles critiques, dont deux exécutions de code dans repo-server",
+    "chapo": "Publiées le 24 décembre, CVE-2026-159562, CVE-2026-159564 (CVSS 9,4) et CVE-2026-159580 (CVSS 9,0) visent l'outil GitOps de Kubernetes.",
+    "texte": [
+     "La première exploite des **liens symboliques** commités dans un dépôt suivi : repo-server les suit jusque dans le dossier `.git` du clone, ce qui permet de glisser une configuration Git qui **exécute des commandes** au prochain *fetch*. Il suffit de pouvoir pousser dans un dépôt surveillé. La deuxième est une injection d'argument : un utilisateur connecté avec le droit `applications, get` peut placer `--post-renderer=/bin/sh` dans le `releaseName` d'un chart Helm (Kustomize avec `--enable-helm`).",
+     "Corrigé en **3.4.19, 3.5.13 et 3.6.7** (sorties le 15 décembre). La branche **2.x n'a pas de correctif** pour ces deux RCE. La troisième faille, plus ancienne, laisse un non-admin gérant des ApplicationSets faire fuiter `argocd-secret` (corrigée en 2.10.0). Aucune n'est signalée exploitée ni au catalogue KEV."
+    ],
+    "pourquoi": "repo-server détient les identifiants Git et souvent l'accès au cluster : une RCE y vaut une prise de contrôle de la chaîne de déploiement.",
+    "tags": [
+     "CVE-2026-159562",
+     "CVE-2026-159564",
+     "CVSS 9.4",
+     "Kubernetes"
+    ],
+    "source": {
+     "nom": "cve.now",
+     "url": "https://cve.now/CVE-2026-159562",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "cyber-facilemanager-sqli",
+    "criticite": "elevee",
+    "titre": "facileManager : une injection SQL notée 10 sur 10, sans authentification",
+    "chapo": "CVE-2026-159443 touche admin-servers.php, la page de gestion des serveurs de cet outil web d'administration DNS et DHCP.",
+    "texte": [
+     "La faille fait partie des 19 CVE critiques publiées le 24 décembre. Elle permet une **injection SQL sans authentification**, d'où son score CVSS maximal. Un correctif est disponible selon cve.now. La veille, une autre faille notée 10 (CVE-2026-159152) exposait les clés SSH via l'installateur client du même projet.",
+     "Pas d'exploitation signalée à ce stade. Si tu fais tourner facileManager pour piloter BIND ou ISC DHCP, mets-le à jour et ne laisse pas son interface exposée sur Internet."
+    ],
+    "tags": [
+     "CVE-2026-159443",
+     "CVSS 10",
+     "SQLi"
+    ],
+    "source": {
+     "nom": "cve.now",
+     "url": "https://cve.now/archive/2026-12-24",
+     "date": "24 déc. 2026"
+    }
+   }
+  ],
+  "ia": [
+   {
+    "id": "ia-hy41-flash",
+    "titre": "Tencent publie Hy4.1 flash : 220 milliards de paramètres, 12 milliards actifs",
+    "chapo": "Le modèle multimodal en poids ouverts accepte texte et images et un contexte d'un million de jetons.",
+    "texte": [
+     "Mis en ligne le 24 décembre, **Hy4.1 flash** est présenté comme le modèle Hy le plus économique de Tencent : architecture **MoE** (16 experts sur 512 activés par jeton, plus un partagé), 12 milliards de paramètres actifs sur 220, attention hybride (creuse et à fenêtre glissante) et un petit modèle de brouillon intégré (DFly2.1) pour le décodage spéculatif.",
+     "Les poids sont sur Hugging Face, avec des versions GGUF et INT4, et le dépôt documente vLLM et SGLang. Attention, la licence est la **Tencent Hy License**, pas une licence open source classique : lis ses restrictions avant un usage commercial."
+    ],
+    "tags": [
+     "Tencent",
+     "open weights",
+     "MoE"
+    ],
+    "source": {
+     "nom": "GitHub — Tencent-Hunyuan",
+     "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "ia-lz4-ai",
+    "titre": "LZ4 1.12 : beaucoup de code généré par IA, et des questions",
+    "chapo": "La bibliothèque de compression sort une version moins de deux mois après la 1.11, avec de nets gains de performance.",
+    "texte": [
+     "Selon les notes de version relayées par Phoronix, **une grande partie des changements de LZ4 1.12 a été générée par IA**. Les gains de vitesse sont réels à court terme, mais Phoronix s'interroge sur la maintenance à long terme d'un composant présent dans le noyau Linux, les systèmes de fichiers et d'innombrables outils.",
+     "Le même jour, coreboot 26.12 a d'ailleurs mis à jour ses règles sur l'usage des LLM dans les contributions : les projets open source fixent leurs limites au fil de l'eau."
+    ],
+    "tags": [
+     "LZ4",
+     "code IA",
+     "open source"
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/LZ4-1.12-Released",
+     "date": "24 déc. 2026"
+    }
+   }
+  ],
+  "github": [
+   {
+    "id": "gh-alma",
+    "titre": "Alma : un client pour suivre tous tes agents de code depuis le bureau ou le téléphone",
+    "chapo": "Le projet de yetone affiche chaque agent Claude Code, Codex ou pi comme une conversation et signale celui qui attend une réponse.",
+    "texte": [
+     "Client graphique de *herdr*, Alma tourne sur macOS, Windows, Linux, iPhone et Android. Le téléphone se connecte au bureau via un **relais chiffré de bout en bout**, et l'application a aussi son propre agent (plusieurs fournisseurs de modèles, MCP, navigateur intégré, mémoire locale).",
+     "Le dépôt, ouvert le 24 décembre, contient tout : application de bureau en Go, serveur Node.js, apps iOS et Android natives et serveur de relais. Pratique si tu laisses tourner des agents sur une machine et veux répondre depuis ton canapé."
+    ],
+    "tags": [
+     "agents",
+     "Go",
+     "multiplateforme"
+    ],
+    "github": {
+     "repo": "yetone/alma",
+     "etoiles": 2711,
+     "langage": "Go",
+     "licence": "MIT",
+     "cree_le": "24/12/2026"
+    },
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/yetone/alma",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "gh-reva",
+    "titre": "REVA : un atelier de rétro-ingénierie auto-hébergé, avec bac à sable Docker par fichier",
+    "chapo": "Tu déposes un binaire, un firmware ou une archive, et une IA pilote de vrais outils de RE dans un conteneur isolé.",
+    "texte": [
+     "Chaque session obtient son **propre conteneur Docker, sans réseau ni montage de l'hôte** par défaut. L'IA y lance décompilation, désassemblage, références croisées, recherche de chaînes, `checksec`, binwalk ou ROPgadget, et garde preuves et conclusions dans un même espace de travail avec graphe d'appels et courbe d'entropie.",
+     "Intéressant pour analyser un firmware de NAS ou un exécutable douteux sans le lancer sur ta machine, à condition de garder l'instance en local."
+    ],
+    "tags": [
+     "reverse engineering",
+     "Docker",
+     "MCP"
+    ],
+    "github": {
+     "repo": "EynaExp/reva",
+     "etoiles": 22,
+     "langage": "JavaScript",
+     "licence": "MIT",
+     "cree_le": "24/12/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code (et le script d'installation) avant de l'exécuter.",
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/EynaExp/reva",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "gh-nginr",
+    "titre": "nginr : un serveur web et reverse proxy en Rust, entre nginx et Caddy",
+    "chapo": "Un binaire unique qui reprend le modèle de workers d'nginx et le HTTPS automatique de Caddy.",
+    "texte": [
+     "Un worker par cœur, chacun avec ses sockets, ses caches et son pool d'amont ; certificats HTTPS automatiques, configuration de quelques lignes et erreurs qui indiquent fichier et ligne. Le projet se réclame de Pingora, le proxy Rust de Cloudflare, pour la sûreté mémoire.",
+     "Le badge du README indique un statut « early » : à tester en labo plutôt que devant tes services, et l'installation par `curl | sh` mérite une relecture du script."
+    ],
+    "tags": [
+     "Rust",
+     "reverse proxy",
+     "HTTPS"
+    ],
+    "github": {
+     "repo": "svviitzerland/nginr",
+     "etoiles": 45,
+     "langage": "Rust",
+     "licence": "Apache-2.0",
+     "cree_le": "20/12/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code (et le script d'installation) avant de l'exécuter.",
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/svviitzerland/nginr",
+     "date": "20 déc. 2026"
+    }
+   },
+   {
+    "id": "gh-homelab-os",
+    "titre": "HomeLab OS : une console web pour une passerelle OpenWrt",
+    "chapo": "Débit par appareil, contrôle parental, Docker, Samba et retour arrière automatique si une modification réseau te coupe l'accès.",
+    "texte": [
+     "Un programme Go et une interface web, sans base externe ni compte cloud. La console gère pauses, limites de débit et quotas via nftables, affiche une topologie et un historique, et sauvegarde avant chaque modification réseau : sans confirmation, un démon séparé revient en arrière. Une interface MCP (désactivée par défaut) est prévue pour les assistants IA.",
+     "L'auteur prévient : c'est écrit pour **son** matériel (mini-PC x86 sous OpenWrt et point d'accès Xiaomi). Une démo en ligne avec des données fictives permet de se faire une idée. README surtout en chinois, version anglaise disponible."
+    ],
+    "tags": [
+     "OpenWrt",
+     "Go",
+     "homelab"
+    ],
+    "github": {
+     "repo": "imetn/homelab-os",
+     "etoiles": 605,
+     "langage": "Go",
+     "cree_le": "23/12/2026"
+    },
+    "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code (et le script d'installation) avant de l'exécuter.",
+    "source": {
+     "nom": "GitHub",
+     "url": "https://github.com/imetn/homelab-os",
+     "date": "23 déc. 2026"
+    }
+   }
+  ],
+  "jeux": [],
+  "selfhosted": [
+   {
+    "id": "sh-open-webui-0135",
+    "criticite": "critique",
+    "titre": "Open WebUI 0.13.5 : une page piégée pouvait piloter ton serveur de terminal",
+    "chapo": "CVE-2026-154786 (CVSS 9,6) touche les versions 0.13.0 à 0.13.4 qui ont une connexion à un serveur de terminal.",
+    "texte": [
+     "Le proxy d'aperçu de l'onglet navigateur normalisait le chemin **après** avoir ajouté son préfixe. Une page contrôlée par l'attaquant, ouverte par un utilisateur ayant accès au terminal configuré, pouvait sortir du dossier d'aperçu et appeler l'API du terminal avec les identifiants de la connexion : **lire, écrire, supprimer des fichiers et lancer des commandes** sous le compte du service.",
+     "Seules les instances où un admin a configuré un serveur de terminal sont exposées. L'autorisation d'aperçu n'expirait pas. Correctif : **0.13.5**."
+    ],
+    "pourquoi": "Open WebUI est très répandu dans les homelabs pour discuter avec des modèles locaux, souvent en Docker et parfois exposé.",
+    "tags": [
+     "CVE-2026-154786",
+     "CVSS 9.6",
+     "Open WebUI"
+    ],
+    "source": {
+     "nom": "cve.now",
+     "url": "https://cve.now/CVE-2026-154786",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "sh-distrobox-2",
+    "titre": "Distrobox 2.0 : réécrit en Go, un seul binaire",
+    "chapo": "Phoronix annonce la sortie pour Noël de la nouvelle génération de l'outil qui fait tourner n'importe quelle distribution dans un conteneur Podman ou Docker.",
+    "texte": [
+     "La v2 est une **réécriture complète en Go**. Les commandes séparées `distrobox-enter` ou `distrobox-create` disparaissent au profit de `distrobox enter` et `distrobox create` ; arguments, manifestes et fichiers de configuration gardent la même interface.",
+     "**Changement cassant** : les conteneurs v1 fonctionnent, mais les applications et binaires **exportés doivent être recréés**. La page officielle recommandait encore la v1 pour la production tant que la v2 n'a pas atteint la parité de fonctions : vérifie les notes de version avant de migrer."
+    ],
+    "tags": [
+     "Distrobox",
+     "Go",
+     "conteneurs"
+    ],
+    "source": {
+     "nom": "distrobox.it",
+     "url": "https://distrobox.it/posts/announcing_distrobox_next/",
+     "date": "25 déc. 2026"
+    },
+    "image": {
+     "url": "https://distrobox.it/assets/card.webp",
+     "credit": "Image : Distrobox",
+     "alt": "Carte de présentation de Distrobox"
+    }
+   }
+  ],
+  "tech": [
+   {
+    "id": "tech-linux75-zen4",
+    "titre": "Linux 7.5 : 67 lignes supprimées, des performances en plus pour Zen 4 et plus ancien",
+    "chapo": "Un correctif de la branche x86/mm fusionné pour Linux 7.5 profite aux processeurs AMD Zen 4 et antérieurs.",
+    "texte": [
+     "Phoronix met en avant ce patch qui **retire 67 lignes** de code de gestion mémoire x86 et améliore les performances des Ryzen et EPYC jusqu'à Zen 4. Le même cycle apporte un indicateur pour les outils de déduplication de fichiers (`FIDEDUPERANGE`), des optimisations CRC pour ARM64 et la détection de liquide sur les ports USB-C de certains chargeurs."
+    ],
+    "tags": [
+     "Linux 7.5",
+     "AMD",
+     "Zen 4"
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-7.5-x86-mm",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "tech-mold-31",
+    "titre": "Mold 3.1 : l'éditeur de liens rapide arrive sur macOS et Windows",
+    "chapo": "Réécrit en Rust, Mold ne se limite plus à Linux.",
+    "texte": [
+     "Mold, l'éditeur de liens connu pour accélérer fortement les builds sous Linux, sait désormais lier sur **macOS et Windows**, avec des résultats très rapides selon Phoronix. Utile pour les gros projets C, C++ ou Rust où l'édition de liens domine le temps de compilation incrémentale."
+    ],
+    "tags": [
+     "Mold",
+     "Rust",
+     "toolchain"
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Mold-3.1-Linker",
+     "date": "24 déc. 2026"
+    }
+   },
+   {
+    "id": "tech-rust-1101",
+    "titre": "Rust 1.101 : des optimisations réglables fonction par fonction",
+    "chapo": "La nouvelle version stable du langage permet de configurer le niveau d'optimisation par fonction.",
+    "texte": [
+     "Rust 1.101 est sortie le 24 décembre. Sa nouveauté phare : choisir les **optimisations fonction par fonction**, par exemple pour garder un chemin critique optimisé dans un build de débogage, ou l'inverse."
+    ],
+    "tags": [
+     "Rust",
+     "compilateur"
+    ],
+    "source": {
+     "nom": "Phoronix",
+     "url": "https://www.phoronix.com/news/Rust-1.101",
+     "date": "24 déc. 2026"
+    }
+   }
+  ],
+  "regle": [],
+  "bonsplans": [
+   {
+    "id": "bp-epic-sea-of-stars",
+    "titre": "Epic : Sea of Stars offert jusqu'à 17 h aujourd'hui",
+    "chapo": "Le jeu mystère du 24 décembre est Sea of Stars: Sunset Edition, à récupérer avant 17 h (heure de Paris).",
+    "texte": [
+     "Le RPG au tour par tour de Sabotage reste gratuit sur l'Epic Games Store jusqu'à aujourd'hui **17 h**, heure à laquelle un nouveau jeu mystère prend le relais (un par jour jusqu'au 31 décembre, puis une semaine finale à partir du 1er janvier). Un jeu récupéré pendant sa fenêtre reste dans ta bibliothèque."
+    ],
+    "tags": [
+     "Epic",
+     "gratuit",
+     "jusqu'au 25/12 17 h"
+    ],
+    "source": {
+     "nom": "TechARP",
+     "url": "https://www.techarp.com/gaming/epic-games-free-mystery-games-list-2026/",
+     "date": "24 déc. 2026"
+    }
+   }
+  ]
+ },
+ "vides": [
+  "jeux",
+  "regle"
+ ],
+ "outil": {
+  "nom": "clewless",
+  "description": "Reverse proxy de *déception* open source (Escape) : il laisse passer les vraies routes de ton application et sert de fausses routes, faux fichiers et fausses failles construits à partir de ton API, pour égarer les agents de pentest automatisés et enregistrer leur parcours dans un tableau de bord local.",
+  "commande": "docker run --rm ghcr.io/escape-technologies/clewless:v0.2.0 -version\nclewless -upstream http://127.0.0.1:3000 -log requests.jsonl",
+  "astuce": "Le tableau de bord (127.0.0.1:8090) n'a pas d'authentification : garde-le en local. Les leurres restent visibles par n'importe quel client qui les demande, teste d'abord sur ta propre appli.",
+  "lien": "https://github.com/Escape-Technologies/clewless",
+  "github": {
+   "repo": "Escape-Technologies/clewless",
+   "etoiles": 23
+  }
+ },
+ "chiffre": {
+  "valeur": "285",
+  "legende": "CVE publiées le seul 24 décembre, dont 19 critiques : pas de trêve de Noël pour les correctifs.",
+  "source": {
+   "nom": "cve.now",
+   "url": "https://cve.now/archive/2026-12-24"
+  }
+ }
+}
