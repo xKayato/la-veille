@@ -1,6 +1,92 @@
 {
- "mis_a_jour": "2026-12-25T08:19:13",
+ "mis_a_jour": "2026-12-26T08:18:57",
  "editions": [
+  {
+   "date": "2026-12-26",
+   "numero": 15,
+   "test": false,
+   "titre_une": "Adminer 6.3.4 : une faille critique côté PostgreSQL, l'image Docker officielle pas encore à jour",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-coinbase-depots",
+      "titre": "Coinbase : un bug dans le traitement des dépôts exploité le jour de Noël"
+     },
+     {
+      "id": "cyber-apple-boringfail",
+      "titre": "Apple CVE-2026-114015 : l'interception TLS des appareils non à jour devient un outil public"
+     },
+     {
+      "id": "cyber-strongswan-620",
+      "titre": "strongSwan 6.2.0 corrige un possible contournement d'authentification"
+     }
+    ],
+    "ia": [],
+    "github": [
+     {
+      "id": "gh-smooth",
+      "titre": "Smooth : une barre des tâches et un menu Démarrer de remplacement pour Windows 11, en Rust"
+     },
+     {
+      "id": "gh-gocker",
+      "titre": "Gocker : un PaaS auto-hébergé en un binaire Go, qui sait importer Coolify et Dokploy"
+     },
+     {
+      "id": "gh-dragoman",
+      "titre": "dragoman : tes switchs Cisco, MikroTik ou OpenWrt dans un contrôleur UniFi"
+     },
+     {
+      "id": "gh-canary-lite",
+      "titre": "canary-lite : un serveur de jetons canari auto-hébergé, en Rust"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-missing-link-recomp",
+      "titre": "The Missing Link Recompiled : le célèbre hack d'Ocarina of Time devient un portage PC natif"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-websoft9-247",
+      "titre": "Websoft9 avant 2.4.7 : d'un conteneur compromis au démon Docker de l'hôte"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-mesa-gfxstream",
+      "titre": "Mesa 27.0 supprime GFXSTREAM, le Vulkan pour VM de Google"
+     },
+     {
+      "id": "tech-svt-av2",
+      "titre": "SVT-AV2 0.1 : première version officielle de l'encodeur AV2"
+     },
+     {
+      "id": "tech-linux75-esmtp",
+      "titre": "Linux 7.5 active la protection SMT renforcée d'AMD pour les VM invitées"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-deathloop",
+      "titre": "Epic : Deathloop gratuit jusqu'à aujourd'hui vers 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Rustgres"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "85,6 M$ — Estimation par Lookonchain des fonds retirés à Coinbase via le bug de traitement des dépôts, le jour de Noël. Coinbase n'a pas confirmé ce montant."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-25",
    "numero": 14,

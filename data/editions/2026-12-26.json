@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-26",
+  "numero": 15,
+  "periode": {
+    "debut": "2026-12-25T00:00:00+01:00",
+    "fin": "2026-12-26T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-26T08:27:00+01:00",
+  "tldr": [
+    {
+      "texte": "**Adminer 6.3.4** corrige une faille PostgreSQL décrite comme une RCE sans authentification ; l'image Docker officielle est encore en 6.3.2.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Coinbase** : un bug de traitement des dépôts exploité le jour de Noël, environ 85,6 M$ partis selon Lookonchain.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "Apple CVE-2026-114015 : une PR mitmproxy rend l'interception TLS d'iPhone non à jour accessible à tous.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Websoft9** avant 2.4.7 : un conteneur compromis peut piloter le démon Docker de l'hôte.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "Mesa 27.0 supprime GFXSTREAM : 123 495 lignes en moins, place à Venus pour Vulkan en VM.",
+      "rubrique": "tech"
+    },
+    {
+      "texte": "Epic : **Deathloop** gratuit jusqu'à aujourd'hui vers 17 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-adminer-634",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "titre": "Adminer 6.3.4 : une faille critique côté PostgreSQL, l'image Docker officielle pas encore à jour",
+    "chapo": "Le gestionnaire de bases en un fichier PHP a publié le 25 décembre une version corrective ; l'image Docker officielle reste en 6.3.2.",
+    "texte": [
+      "Adminer est sorti en **6.3.4** le jour de Noël. Le journal des modifications mentionne deux avis de sécurité : un correctif sur le découpage des requêtes dans « SQL command / Import » (GHSA-g58q-jvwr-x3pg) et l'interdiction du caractère NUL dans le nom de base pour le pilote **PostgreSQL PDO** (GHSA-ppcf-545x-q33p).",
+      "D'après le résumé de The Hacker News relayé par les agrégateurs de veille, il s'agit d'une **exécution de code à distance sans authentification** dans le code de connexion PostgreSQL, notée 9,8. Les détails techniques n'étaient pas encore lisibles ce matin : traite-la comme critique en attendant.",
+      "Point clé pour les homelabs : l'image Docker officielle `adminer` pointe toujours sur **6.3.2** (tags `latest`, `6`, `standalone`, `fastcgi`). Elle n'a donc ni ce correctif, ni celui de la 6.3.3 du 18 décembre (GHSA-g5w4-6gc3-67v9). Un `docker pull` ne suffit pas aujourd'hui."
+    ],
+    "pourquoi": "Adminer est souvent lancé « vite fait » dans un compose à côté d'une base, et parfois laissé exposé. Une RCE avant connexion donne la main sur le conteneur et sur les identifiants de base qui transitent par lui.",
+    "action": "Arrête les conteneurs Adminer dont tu n'as pas besoin (`docker ps --filter ancestor=adminer`). Sinon, ne l'expose qu'en local ou derrière une authentification Traefik, et surveille la mise à jour de l'image officielle vers 6.3.4.",
+    "tags": [
+      "Adminer",
+      "PostgreSQL",
+      "GHSA-ppcf-545x-q33p",
+      "Docker"
+    ],
+    "source": {
+      "nom": "Adminer (journal des modifications)",
+      "url": "https://github.com/vrana/adminer/blob/master/CHANGELOG.md",
+      "date": "25 déc. 2026"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-coinbase-depots",
+        "criticite": "elevee",
+        "titre": "Coinbase : un bug dans le traitement des dépôts exploité le jour de Noël",
+        "chapo": "La plateforme a détecté et corrigé le défaut le 25 décembre au matin ; les analystes on-chain estiment la perte à 85,6 millions de dollars.",
+        "texte": [
+          "Un attaquant a exploité un défaut du logiciel de **traitement des dépôts** de Coinbase pour retirer des fonds appartenant à l'entreprise. Coinbase parle d'une « petite somme » de trésorerie, affirme que les fonds clients ne sont pas touchés et que l'attaquant n'a pas accédé à ses systèmes ni à des comptes.",
+          "Les retraits, surtout en USDC et un peu en cbBTC, ont été convertis : Lookonchain compte 42 454 ETH et 18,68 millions de DAI, PeckShield environ 38 192 ETH. Le contrôle qui a lâché (validation, confirmations, idempotence, rapprochement des soldes) n'a pas été précisé. Le correctif ne peut pas annuler les transferts déjà réglés on-chain."
+        ],
+        "pourquoi": "Pas de clé volée ni de portefeuille chaud compromis : c'est une erreur de logique métier, le genre de bug que les tests unitaires ratent et qui coûte le plus cher.",
+        "tags": [
+          "Coinbase",
+          "crypto",
+          "logique métier"
+        ],
+        "image": {
+          "url": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261226-ece67e75b4-Coinbase-Confirms-Christmas-Day-Exploit_-Estimated-_85.6-Million-Stolen.webp/Featuredimage",
+          "credit": "Image : GBHackers",
+          "alt": "Illustration de l'article sur l'exploitation de Coinbase"
+        },
+        "source": {
+          "nom": "GBHackers",
+          "url": "https://gbhackers.com/coinbase-confirms-christmas-day-exploit/",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-apple-boringfail",
+        "criticite": "elevee",
+        "titre": "Apple CVE-2026-114015 : l'interception TLS des appareils non à jour devient un outil public",
+        "chapo": "Une PR mitmproxy et un portage OpenWrt reproduisent la faille de validation de certificat corrigée dans iOS et macOS 27.3.1.",
+        "texte": [
+          "La faille (CWE-295, CVSS 8,1) touche le pont entre `libboringssl` et `Security.framework` : une chaîne de certificats volontairement malformée est acceptée. Tout ce qui passe par la pile réseau d'Apple (Safari, apps en `NSURLSession`, composants système) peut alors être intercepté par un intermédiaire réseau.",
+          "La PR mitmproxy n°8731 ajoute une option `--boringfail`, et un dépôt GitHub en propose une version Go pour routeurs OpenWrt. Versions corrigées : iOS 18.7.13 et 27.3.1, macOS Sequoia 15.8.5, Tahoe 26.7.5 et 27.3.1, entre autres. Sur iOS, Chrome et Firefox sont concernés aussi, car ils utilisent la pile du système."
+        ],
+        "pourquoi": "Avec un outil prêt à l'emploi, un Wi-Fi public piégé suffit pour lire le trafic HTTPS d'un iPhone pas à jour.",
+        "tags": [
+          "CVE-2026-114015",
+          "CVSS 8.1",
+          "iOS",
+          "macOS",
+          "TLS"
+        ],
+        "source": {
+          "nom": "GitHub (mitmcap, PoC)",
+          "url": "https://github.com/Mr-xn/mitmcap-CVE-2026-114015",
+          "date": "23 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-strongswan-620",
+        "criticite": "surveiller",
+        "titre": "strongSwan 6.2.0 corrige un possible contournement d'authentification",
+        "chapo": "Un lot de CVE publié le 25 décembre vise l'analyse des certificats X.509 et PT-TLS du VPN IPsec.",
+        "texte": [
+          "La plus grave, **CVE-2026-132820** (CVSS 8,2), concerne l'analyse des OID dans les certificats X.509 et pourrait mener à un contournement d'authentification. D'autres failles (CVE-2026-132817, CVE-2026-132813, CVSS 7,5) visent notamment le protocole PT-TLS.",
+          "Toutes les versions antérieures à **6.2.0** sont concernées. Aucune exploitation n'est signalée. Si tu as un tunnel IPsec sur ton routeur ou ton NAS, vérifie la version fournie par ta distribution."
+        ],
+        "tags": [
+          "strongSwan",
+          "CVE-2026-132820",
+          "CVSS 8.2",
+          "IPsec"
+        ],
+        "source": {
+          "nom": "cve.day",
+          "url": "https://cve.day/CVE-2026-132820",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "ia": [],
+    "github": [
+      {
+        "id": "gh-smooth",
+        "titre": "Smooth : une barre des tâches et un menu Démarrer de remplacement pour Windows 11, en Rust",
+        "chapo": "Un seul programme natif remplace la barre, le menu Démarrer, Alt+Tab et les réglages rapides.",
+        "texte": [
+          "Smooth affiche une barre flottante faite d'« îlots » (apps, météo, CPU, mémoire, disques, réseau…) et une pastille centrale qui s'agrandit en panneau : lecteur, minuteur, presse-papiers, notifications, agenda. Il utilise le compositeur de Windows, sans moteur web ni service en arrière-plan.",
+          "Le projet est en version 0.5. La commande `smooth --try` le lance à côté de la barre normale sans rien modifier."
+        ],
+        "tags": [
+          "Windows 11",
+          "Rust",
+          "shell"
+        ],
+        "github": {
+          "repo": "fursonek/smooth",
+          "etoiles": 3647,
+          "langage": "Rust",
+          "licence": "GPL-3.0",
+          "cree_le": "24/12/2026"
+        },
+        "attention": "Dépôt créé le 24 décembre par un auteur peu connu, et il remplace un composant du système : teste avec `--try` d'abord.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/fursonek/smooth",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-gocker",
+        "titre": "Gocker : un PaaS auto-hébergé en un binaire Go, qui sait importer Coolify et Dokploy",
+        "chapo": "Mettre une app en ligne depuis un dépôt Git ou un zip, sans écrire de Dockerfile.",
+        "texte": [
+          "Gocker détecte Go, Node, Python, PHP, Rust, Java, .NET et d'autres langages, déploie sans coupure et revient en arrière en un clic. Il lance aussi des fichiers Compose, une commande `docker run` collée telle quelle, et des bases prêtes à l'emploi (PostgreSQL, Redis, n8n…).",
+          "Il gère plusieurs machines par SSH et sait reprendre les apps, bases et certificats d'une instance **Coolify** ou **Dokploy** existante sans rien y supprimer."
+        ],
+        "tags": [
+          "self-hosted",
+          "Docker",
+          "PaaS",
+          "Go"
+        ],
+        "github": {
+          "repo": "boracomet/gocker",
+          "etoiles": 232,
+          "langage": "Go",
+          "licence": "Apache-2.0",
+          "cree_le": "22/12/2026"
+        },
+        "attention": "Dépôt de moins d'une semaine, d'un auteur inconnu : à essayer sur une machine de test.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/boracomet/gocker",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-dragoman",
+        "titre": "dragoman : tes switchs Cisco, MikroTik ou OpenWrt dans un contrôleur UniFi",
+        "chapo": "Le switch apparaît dans UniFi Network comme un switch UniFi : ports, trafic, clients, VLAN.",
+        "texte": [
+          "Le support est déclaré fonctionnel sur Cisco Catalyst 3850 et sur OpenWrt (Realtek RTL9302D). MikroTik RouterOS 7 et SwOS Lite, TP-Link Easy Smart, Juniper, Brocade/Ruckus ou EdgeSwitch sont des « points de départ » encore peu testés.",
+          "Projet communautaire non affilié à Ubiquiti, sans firmware ni code Ubiquiti."
+        ],
+        "tags": [
+          "homelab",
+          "UniFi",
+          "réseau",
+          "Python"
+        ],
+        "github": {
+          "repo": "wmcparla/dragoman",
+          "etoiles": 190,
+          "langage": "Python",
+          "licence": "GPL-3.0",
+          "cree_le": "21/12/2026"
+        },
+        "attention": "Dépôt très récent : commence par un port inutilisé avant de toucher un switch en production.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/wmcparla/dragoman",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-canary-lite",
+        "titre": "canary-lite : un serveur de jetons canari auto-hébergé, en Rust",
+        "chapo": "Une URL piège à planter dans un fichier sensible : si quelqu'un l'ouvre, tu reçois une alerte Discord.",
+        "texte": [
+          "L'alerte donne l'heure, l'adresse IP et l'agent utilisateur. Un jeton peut aussi prendre la forme d'un document Word qui déclenche l'alerte à l'ouverture.",
+          "Binaires pour Linux x86-64 et ARM64, macOS et Windows, avec un mode `demo` hors ligne. Pratique pour savoir si quelqu'un fouille dans ton NAS ou tes sauvegardes."
+        ],
+        "tags": [
+          "sécurité",
+          "canary token",
+          "Rust"
+        ],
+        "github": {
+          "repo": "Alameen1433/canary-lite",
+          "etoiles": 32,
+          "langage": "Rust",
+          "licence": "MIT",
+          "cree_le": "22/12/2026"
+        },
+        "attention": "Dépôt récent d'un auteur inconnu : vérifie le SHA-256 des archives avant de les lancer.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Alameen1433/canary-lite",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-missing-link-recomp",
+        "titre": "The Missing Link Recompiled : le célèbre hack d'Ocarina of Time devient un portage PC natif",
+        "chapo": "Le moddeur zel. avait annoncé la sortie pour le 25 décembre.",
+        "texte": [
+          "*The Missing Link* est un hack de 2020 d'Ocarina of Time mené par Kaze Emanuar, dont le dépôt d'origine avait été retiré par Nintendo. Cette recompilation en fait un exécutable PC natif, en 4K et 60 i/s d'après la bande-annonce du 12 décembre, qui reprend l'histoire, la musique et les objets du hack.",
+          "Rappel : ce genre de projet ne fournit pas le jeu. Il te faut ta propre copie légale d'Ocarina of Time, et aucun fichier de jeu n'est lié ici."
+        ],
+        "tags": [
+          "recompilation",
+          "N64",
+          "Zelda"
+        ],
+        "image": {
+          "url": "https://foro3d.com/2026/diciembre/imagenes/the-missing-link-recompiled-llegara-a-pc-el-25-de-diciembre.webp",
+          "credit": "Image : Foro3D",
+          "alt": "Visuel de The Missing Link Recompiled"
+        },
+        "source": {
+          "nom": "Foro3D",
+          "url": "https://foro3d.com/en/2026/diciembre/the-missing-link-recompiled-llegara-a-pc-el-25-de-diciembre.html",
+          "date": "22 déc. 2026"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-websoft9-247",
+        "criticite": "elevee",
+        "titre": "Websoft9 avant 2.4.7 : d'un conteneur compromis au démon Docker de l'hôte",
+        "chapo": "Deux failles dans l'API apphub de ce magasin d'apps auto-hébergé, notées 8,8 (CVSS 3.1).",
+        "texte": [
+          "**CVE-2026-160024** : la vérification de clé d'API est sautée pour plusieurs routes (`/integrations/`, `/apps/`, `/settings/`, terminal hôte). **CVE-2026-160025** : une clé `x-api-key` connue de tous est livrée dans `config.ini`.",
+          "Un attaquant qui contrôle une app hébergée sur le réseau Docker partagé peut ainsi obtenir des sessions admin Portainer, Gitea et Nginx Proxy Manager, ouvrir le terminal de l'hôte et piloter Docker. Corrigé en **2.4.7**."
+        ],
+        "pourquoi": "C'est le scénario du homelab : une app vulnérable parmi d'autres devient la porte d'entrée vers toute la machine.",
+        "tags": [
+          "Websoft9",
+          "CVE-2026-160024",
+          "CVE-2026-160025",
+          "Docker"
+        ],
+        "source": {
+          "nom": "cve.day",
+          "url": "https://cve.day/CVE-2026-160024",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-mesa-gfxstream",
+        "titre": "Mesa 27.0 supprime GFXSTREAM, le Vulkan pour VM de Google",
+        "chapo": "123 495 lignes de code en moins : Venus devient la voie à suivre pour Vulkan dans les machines virtuelles.",
+        "texte": [
+          "Le pilote, intégré à Mesa par Google il y a environ deux ans, n'était plus entretenu. Sa suppression a été fusionnée le jour de Noël ; un correctif séparé le marque obsolète dans la branche stable actuelle.",
+          "Certaines configurations de l'émulateur Android pourraient en pâtir. Mesa 27.0 est attendu vers le milieu du premier trimestre 2027."
+        ],
+        "tags": [
+          "Mesa",
+          "Vulkan",
+          "virtualisation"
+        ],
+        "image": {
+          "url": "https://www.phoronix.net/image.php?id=2026&image=gfxstream_removed",
+          "credit": "Image : Phoronix",
+          "alt": "Illustration Phoronix sur la suppression de GFXSTREAM"
+        },
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Mesa-27.0-Drops-GFXSTREAM",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-svt-av2",
+        "titre": "SVT-AV2 0.1 : première version officielle de l'encodeur AV2",
+        "chapo": "L'encodeur logiciel d'AOMedia, porté notamment par Intel, publie sa toute première version.",
+        "texte": [
+          "SVT-AV2 vise le futur format vidéo AV2 et tourne sur processeur, au moins en x86_64 et ARM64. Des tests de performances sur CPU sont annoncés par Phoronix."
+        ],
+        "tags": [
+          "AV2",
+          "vidéo",
+          "encodage"
+        ],
+        "image": {
+          "url": "https://www.phoronix.net/image.php?id=2026&image=svtav2",
+          "credit": "Image : Phoronix",
+          "alt": "Logo SVT-AV2"
+        },
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/SVT-AV2-0.1",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-linux75-esmtp",
+        "titre": "Linux 7.5 active la protection SMT renforcée d'AMD pour les VM invitées",
+        "chapo": "Le support invité d'Enhanced SMT Protection (ESMTP) arrive pour les machines virtuelles SEV-SNP.",
+        "texte": [
+          "Cette fonction des processeurs AMD vise à limiter les attaques entre fils SMT d'un même cœur pour les VM chiffrées SEV-SNP. Elle intègre la fenêtre de fusion de Linux 7.5, avec d'autres nouveautés comme la détection simplifiée du profil RISC-V RVA23."
+        ],
+        "tags": [
+          "Linux 7.5",
+          "AMD",
+          "SEV-SNP"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-deathloop",
+        "titre": "Epic : Deathloop gratuit jusqu'à aujourd'hui vers 17 h",
+        "chapo": "Dixième jeu du calendrier de fin d'année d'Epic, à récupérer avant le changement quotidien.",
+        "texte": [
+          "Le jeu d'Arkane est offert depuis hier. La bascule quotidienne se fait à 11 h heure de New York, soit **17 h à Paris** : l'heure exacte de fin n'est pas affichée par les sources, donc ne traîne pas. Le jeu suivant sera révélé à ce moment-là.",
+          "Les soldes de fin d'année d'Epic courent jusqu'au 7 janvier 2027."
+        ],
+        "tags": [
+          "Epic Games",
+          "gratuit",
+          "Deathloop"
+        ],
+        "image": {
+          "url": "https://static.beebom.com/wp-content/uploads/2026/12/Epic-Games-Free-games-for-Holiday-season-2026.jpg",
+          "credit": "Image : Beebom",
+          "alt": "Visuel des jeux gratuits Epic de fin d'année"
+        },
+        "source": {
+          "nom": "Beebom",
+          "url": "https://beebom.com/epic-games-holiday-free-games-2026/",
+          "date": "25 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "ia",
+    "regle"
+  ],
+  "outil": {
+    "nom": "Rustgres",
+    "description": "Un éditeur SQL web pour PostgreSQL dans une image Docker de 4,3 Mo : arborescence du schéma, historique des requêtes, et chaque modification affichée en SQL avant d'être appliquée. Une alternative légère à Adminer ou pgAdmin.",
+    "commande": "docker run -d --name rustgres -p 127.0.0.1:8432:8432 -v rustgres:/data --add-host host.docker.internal:host-gateway -e RUSTGRES_PASSWORD=choisis-en-un ghcr.io/ricardojvsoares/rustgres",
+    "astuce": "La commande ne publie le port que sur 127.0.0.1 : garde ce réflexe pour tout outil d'administration de base, et passe par un tunnel SSH ou Traefik avec authentification pour y accéder à distance. Le projet est très récent : à tester avant d'en faire ton outil principal.",
+    "lien": "https://github.com/ricardojvsoares/Rustgres",
+    "github": {
+      "repo": "ricardojvsoares/Rustgres",
+      "etoiles": 17
+    }
+  },
+  "chiffre": {
+    "valeur": "85,6 M$",
+    "legende": "Estimation par Lookonchain des fonds retirés à Coinbase via le bug de traitement des dépôts, le jour de Noël. Coinbase n'a pas confirmé ce montant.",
+    "source": {
+      "nom": "GBHackers",
+      "url": "https://gbhackers.com/coinbase-confirms-christmas-day-exploit/"
+    }
+  }
+}
