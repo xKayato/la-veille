@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-27",
+  "numero": 16,
+  "periode": {
+    "debut": "2026-12-26T00:00:00+01:00",
+    "fin": "2026-12-27T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-27T08:34:00+01:00",
+  "tldr": [
+    {
+      "texte": "**authentik** : un JWT fédéré pouvait se faire passer pour n'importe quel utilisateur existant ; corrigé en 2026.5.9 et 2026.8.7.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Blackboard** coupe sa plateforme d'enseignement dans le monde entier après un incident de sécurité.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Apache MINA SSHD** 2.21.0 corrige une série de failles d'authentification SSH (CVSS 8,1).",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Teable** et **rConfig**, deux outils auto-hébergeables, reçoivent des CVE notées 8,1 et 7,8.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "**PocketNT** fait tourner des programmes Windows ARM64 directement sur Android, sans VM ni traduction.",
+      "rubrique": "github"
+    },
+    {
+      "texte": "Epic : **UNBEATABLE** gratuit jusqu'à aujourd'hui 17 h, puis douzième jeu mystère.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-authentik-jwt-federe",
+    "rubrique": "cyber",
+    "criticite": "elevee",
+    "titre": "authentik : un jeton fédéré pouvait se faire passer pour n'importe quel compte",
+    "chapo": "Le fournisseur d'identité auto-hébergé corrige une faille d'usurpation dans ses fournisseurs OAuth2 : passe en 2026.5.9 ou 2026.8.7.",
+    "texte": [
+      "L'avis **GHSA-6v2c-352p-ghmw**, enregistré comme **CVE-2026-160087** (CVSS 8,7 selon CVE Brief), concerne les fournisseurs OAuth2 qui acceptent des JWT émis par des **sources OIDC fédérées**. authentik rattachait ces jetons à un utilisateur existant en se fiant uniquement au **nom d'utilisateur** qu'ils contenaient.",
+      "Conséquence : quiconque peut obtenir de la source fédérée un jeton portant le nom de son choix peut agir comme n'importe quel compte existant, partout où les jetons de ce fournisseur sont acceptés. Effet de bord notable, le compte visé est en plus **converti en compte de service**.",
+      "Seules les instances qui utilisent cette fonction de JWT fédérés sont touchées. Les versions corrigées sont **2026.5.9** et **2026.8.7** ; l'éditeur ne propose pas de contournement, seulement de s'assurer que les utilisateurs de l'IdP fédéré ne peuvent pas choisir leur nom ou pseudo d'ici la mise à jour."
+    ],
+    "pourquoi": "authentik est souvent le SSO central d'un homelab, devant Traefik, Portainer, Grafana ou Home Assistant. Une usurpation à ce niveau ouvre d'un coup toutes les applications protégées.",
+    "action": "Vérifie ta version (`docker compose images` dans le dossier d'authentik), puis mets à jour l'image `ghcr.io/goauthentik/server` vers 2026.8.7 (ou 2026.5.9). Si tu n'utilises pas de JWT fédérés dans un fournisseur OAuth2, tu n'es pas exposé, mais la mise à jour reste conseillée.",
+    "tags": [
+      "authentik",
+      "CVE-2026-160087",
+      "OAuth2",
+      "SSO"
+    ],
+    "source": {
+      "nom": "authentik (avis de sécurité)",
+      "url": "https://docs.goauthentik.io/security/advisories/GHSA-6v2c-352p-ghmw/",
+      "date": "26 déc. 2026"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-blackboard-panne",
+        "criticite": "elevee",
+        "titre": "Blackboard met sa plateforme hors ligne dans le monde entier après un incident de sécurité",
+        "chapo": "Le service d'enseignement en ligne a été coupé le 26 décembre, le temps d'enquêter.",
+        "texte": [
+          "Blackboard a retiré son LMS du réseau à l'échelle mondiale le 26 décembre pour enquêter sur un **incident de sécurité**. Étudiants et enseignants n'ont plus accès aux cours et documents, avec un impact signalé notamment dans des établissements belges à quelques semaines des examens.",
+          "Aucune information n'a encore été donnée sur la nature de l'attaque, le nombre de comptes concernés ou une date de retour. Le scénario rappelle la coupure de Canvas en mai, elle aussi tombée en pleine période d'examens."
+        ],
+        "pourquoi": "Couper volontairement une plateforme mondiale est une décision lourde : elle suggère que l'éditeur ne savait pas encore jusqu'où l'intrus était allé.",
+        "tags": [
+          "Blackboard",
+          "éducation",
+          "incident"
+        ],
+        "source": {
+          "nom": "CyberSecurityTracker (d'après DataBreaches.net)",
+          "url": "https://cybersecuritytracker.ai/s/17523/",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-mina-sshd-221",
+        "criticite": "elevee",
+        "titre": "Apache MINA SSHD 2.21.0 corrige une série de failles d'authentification",
+        "chapo": "La bibliothèque SSH en Java, embarquée dans de nombreux produits, publie un lot de six CVE.",
+        "texte": [
+          "Les deux plus sérieuses sont notées **8,1** : CVE-2026-113878, une étape manquante dans l'authentification `gssapi-with-mic`, et CVE-2026-145781, qui accepte plusieurs messages `SSH_MSG_SERVICE_REQUEST` là où un seul est prévu. S'y ajoutent un déni de service par épuisement mémoire **avant authentification** (CVE-2026-133125, 7,5) et des fuites de ressources en SCP et SFTP.",
+          "Sont touchées les versions 0.6.0 à 2.20.1 et 3.0.0-M1 à M7. Corrigé en **2.21.0** et **3.0.0-M8**. Aucune exploitation n'est signalée."
+        ],
+        "pourquoi": "MINA SSHD n'est presque jamais installé seul : il est caché dans des serveurs Git, des IDE ou des outils d'administration Java. Il faudra suivre les mises à jour de ces produits.",
+        "tags": [
+          "Apache MINA SSHD",
+          "CVE-2026-113878",
+          "CVSS 8.1",
+          "Java"
+        ],
+        "source": {
+          "nom": "CyberSecurityTracker (d'après oss-security)",
+          "url": "https://cybersecuritytracker.ai/s/17533/",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-dell-system-update",
+        "criticite": "surveiller",
+        "titre": "Dell System Update : trois failles corrigées dans la version 2.3.0.2",
+        "chapo": "L'outil de mise à jour des pilotes et du BIOS des PC Dell pouvait servir à élever ses privilèges.",
+        "texte": [
+          "CVE-2026-128932 (8,0) vient de permissions incorrectes et permet une élévation de privilèges locale. CVE-2026-128946 (7,7) est un dépassement de tas, et CVE-2026-152239 (7,6) une injection de commandes système.",
+          "Toutes sont corrigées dans **Dell System Update 2.3.0.2**. Si tu utilises un portable ou un poste Dell, lance l'outil ou passe par Dell Command | Update pour vérifier la version installée."
+        ],
+        "tags": [
+          "Dell",
+          "Windows",
+          "CVE-2026-128932"
+        ],
+        "source": {
+          "nom": "CVE Brief (archive du 26 déc.)",
+          "url": "https://cvebrief.com/archive/2026/12/26/",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-sqlite-fts5",
+        "criticite": "surveiller",
+        "titre": "SQLite : un dépassement de tas dans FTS5, corrigé en 3.55.0",
+        "chapo": "Une base de données piégée suffit à déclencher la faille dans le module de recherche plein texte.",
+        "texte": [
+          "CVE-2026-159452 (CVSS 7,8) touche l'extension **FTS5** de SQLite : ouvrir et interroger une base volontairement malformée provoque une écriture hors limites dans le tas. Les versions antérieures à **3.55.0** sont concernées.",
+          "SQLite étant intégré partout (navigateurs, applis, conteneurs), la correction arrivera surtout par les mises à jour de ta distribution et des logiciels qui l'embarquent. Un rappel : la 0-day iOS MobileBackup de la semaine passait déjà par une base SQLite piégée."
+        ],
+        "tags": [
+          "SQLite",
+          "CVE-2026-159452",
+          "FTS5"
+        ],
+        "source": {
+          "nom": "CVE Brief (archive du 26 déc.)",
+          "url": "https://cvebrief.com/archive/2026/12/26/",
+          "date": "26 déc. 2026"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-mistral5-nano-vibe",
+        "titre": "Mistral 5 Nano gagne 11 points en codage agentique après une mise à jour de Vibe",
+        "chapo": "Le petit modèle de Mistral passe de 31 à 42 sur l'indice des agents de code d'Artificial Analysis.",
+        "texte": [
+          "La mise à jour de **Vibe**, l'agent de code de Mistral, fait bondir Mistral 5 Nano sur le *Coding Agent Index* d'Artificial Analysis, de **31 à 42 points**. Le modèle n'a pas changé : c'est l'outillage autour qui fait la différence.",
+          "C'est un rappel utile quand on compare des modèles : un score d'agent mesure un couple modèle + harnais, pas un modèle seul."
+        ],
+        "tags": [
+          "Mistral",
+          "agents",
+          "benchmark"
+        ],
+        "source": {
+          "nom": "AI eNews (d'après The Decoder)",
+          "url": "https://aienews.org/digest/2026-12-26/",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-rsibench",
+        "titre": "RSIBench : mesurer la capacité d'un modèle à s'améliorer lui-même",
+        "chapo": "Un nouveau banc d'essai de 100 tâches compare sept modèles de pointe sur l'auto-amélioration.",
+        "texte": [
+          "RSIBench propose **100 tâches** où un modèle doit améliorer son propre système. Sur les sept modèles testés, Claude Opus 5 gagne **8,33 points** grâce à ses propres améliorations, contre **0,55 point** pour GPT-5.5.",
+          "Dans la même veine, RSI-Galaxy fait passer la moyenne ReAct de 73,55 % à 79,10 % avec DeepSeek-V4.1-Flash. Ce sont des travaux de recherche, pas des produits, mais ils donnent une première mesure d'un sujet surtout débattu jusqu'ici."
+        ],
+        "tags": [
+          "recherche",
+          "auto-amélioration",
+          "benchmark"
+        ],
+        "source": {
+          "nom": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.41450",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-facestealer",
+        "titre": "FaceStealer : des pirates nord-coréens ont utilisé quatre chatbots américains à chaque étape",
+        "chapo": "Selon le Wall Street Journal, Gemini, ChatGPT, Claude et Grok ont servi tout au long d'une escroquerie crypto.",
+        "texte": [
+          "L'enquête rapportée par le WSJ décrit une campagne nord-coréenne baptisée **FaceStealer** qui s'est appuyée sur les grands assistants américains pour presque toutes les étapes, de l'ingénierie sociale au code. Le FBI chiffre le vol à **plus de 400 millions de dollars** en cryptomonnaies.",
+          "Le même jour, la douane sud-coréenne a signalé une attaque soupçonnée d'être assistée par IA, avec des données d'environ 860 000 voyageurs exposées ; l'implication de l'IA n'y est pas confirmée."
+        ],
+        "tags": [
+          "Corée du Nord",
+          "crypto",
+          "IA offensive"
+        ],
+        "source": {
+          "nom": "AI eNews (d'après The Next Web)",
+          "url": "https://aienews.org/digest/2026-12-26/",
+          "date": "26 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-pocketnt",
+        "titre": "PocketNT : des programmes Windows ARM64 en natif sur Android",
+        "chapo": "Un noyau NT en mode utilisateur charge les vrais exécutables et DLL de Microsoft dans des processus Android.",
+        "texte": [
+          "PocketNT répond lui-même aux appels système des programmes Windows ARM64 : **pas de VM, pas de traduction d'instructions, pas de JIT**. Les programmes s'affichent comme des fenêtres Android, et les fichiers du téléphone apparaissent comme un lecteur.",
+          "La version 0.1.0 n'a été testée que sur un **Pixel 10 Pro** avec Windows 11 Pro 26H2, et beaucoup de programmes ne démarrent pas encore. L'appli télécharge Windows elle-même pendant l'installation."
+        ],
+        "attention": "Dépôt créé le 26 décembre ; projet très jeune, testé sur un seul appareil.",
+        "tags": [
+          "Android",
+          "Windows",
+          "ARM64",
+          "C++"
+        ],
+        "github": {
+          "repo": "everettjf/PocketNT",
+          "etoiles": 763,
+          "langage": "C++",
+          "licence": "GPL-3.0",
+          "cree_le": "26/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/everettjf/PocketNT",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-blood-browser",
+        "titre": "Blood Browser : un navigateur headless complet dans un fichier de 26 Mo, sans Chromium",
+        "chapo": "Écrit de zéro dans le langage Blood, il vise le scraping et l'automatisation.",
+        "texte": [
+          "Le navigateur produit du HTML, du Markdown et des captures d'écran, et se pilote avec des API compatibles **Playwright** et **Puppeteer**. Il tourne sous Linux et macOS, sous licence MIT.",
+          "Intérêt : remplacer un Chromium headless de plusieurs centaines de Mo dans un conteneur de scraping. Reste à voir sa compatibilité avec les sites lourds en JavaScript."
+        ],
+        "attention": "Dépôt créé le 25 décembre ; langage Blood encore très jeune.",
+        "tags": [
+          "navigateur",
+          "scraping",
+          "Blood"
+        ],
+        "github": {
+          "repo": "context-dot-dev/blood-browser",
+          "etoiles": 2409,
+          "langage": "JavaScript",
+          "licence": "MIT",
+          "cree_le": "25/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/context-dot-dev/blood-browser",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-bloodshot",
+        "titre": "Bloodshot : un studio de cinéma 3D entièrement en code",
+        "chapo": "Modélisation, path tracing, simulation, montage et mixage son réunis, compilés en un binaire d'environ 5 Mo.",
+        "texte": [
+          "Chaque film s'écrit en Blood et se compile en un exécutable natif sans bibliothèque tierce. Le rendu est **déterministe** : chaque image peut être calculée indépendamment, dans n'importe quel ordre ou sur plusieurs machines, avec exactement les mêmes pixels.",
+          "Le path tracing utilise MetalRT sur Apple Silicon, avec un mode CPU/WGSL headless sous Linux. Version 0.1.0, sans compatibilité garantie avant la 1.0."
+        ],
+        "attention": "Dépôt créé le 25 décembre ; version 0.1.0 qui va beaucoup changer.",
+        "tags": [
+          "3D",
+          "rendu",
+          "Blood"
+        ],
+        "github": {
+          "repo": "anomalyco/bloodshot",
+          "etoiles": 3368,
+          "langage": "C",
+          "licence": "MIT",
+          "cree_le": "25/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/anomalyco/bloodshot",
+          "date": "25 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-cantic-maze",
+        "titre": "Cantic Maze : déconnecter les attaquants de ton site sans qu'ils le sachent",
+        "chapo": "Le module repère les visiteurs qui cherchent une faille et leur retire discrètement leur session.",
+        "texte": [
+          "Plutôt que de bloquer, Cantic Maze observe les réponses de ton site. Dès qu'un visiteur sonde clairement les accès, il reçoit ce que verrait un inconnu non connecté, sans page de blocage. S'il insiste, il tombe sur une **fausse entreprise** : fausses commandes, fausses factures, fausses clés.",
+          "Une démo locale se lance avec `npx @cantic/maze@latest demo`, et trois exemples Docker Compose sont fournis. Les auteurs précisent que l'outil ne corrige pas tes failles et ne remplace pas un pare-feu."
+        ],
+        "attention": "Dépôt de moins de 30 jours d'un auteur peu connu : lis le code avant de l'intégrer.",
+        "tags": [
+          "sécurité web",
+          "leurre",
+          "Docker"
+        ],
+        "github": {
+          "repo": "vzdr/cantic-maze",
+          "etoiles": 77,
+          "langage": "TypeScript",
+          "licence": "Apache-2.0",
+          "cree_le": "24/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/vzdr/cantic-maze",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-agentaudit",
+        "titre": "agentaudit : vérifier un dépôt avant de l'ouvrir dans VS Code ou un agent IA",
+        "chapo": "Il lit les tâches automatiques, hooks et serveurs MCP d'un dépôt cloné et dit ce qu'ils feraient, sans rien exécuter.",
+        "texte": [
+          "Le piège visé est réel : un fichier déguisé en police qui est en fait un script, lancé par une tâche VS Code cachée à l'ouverture du dossier. Sur 287 dépôts publics ayant une tâche lancée à l'ouverture, l'auteur dit en avoir trouvé **51** configurés ainsi.",
+          "Écrit en Rust sans dépendance tierce, il n'ouvre aucune connexion réseau, sort en `--json` et renvoie un code d'erreur sur un résultat grave. Il audite aussi ta propre config : clés exposées, permissions trop larges, serveurs MCP non épinglés."
+        ],
+        "attention": "Dépôt de moins de 30 jours d'un auteur inconnu ; vérifie les sommes de contrôle des binaires.",
+        "tags": [
+          "Rust",
+          "VS Code",
+          "MCP",
+          "supply chain"
+        ],
+        "github": {
+          "repo": "abdelrahmanwesamgad/agentaudit",
+          "etoiles": 257,
+          "langage": "Rust",
+          "licence": "non précisée",
+          "cree_le": "21/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/abdelrahmanwesamgad/agentaudit",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [],
+    "selfhosted": [
+      {
+        "id": "sh-teable-oauth",
+        "criticite": "elevee",
+        "titre": "Teable : prise de contrôle de compte via la connexion Apple",
+        "chapo": "L'alternative open source à Airtable faisait confiance à un e-mail non signé lors du retour OAuth d'Apple.",
+        "texte": [
+          "CVE-2026-160088 (CVSS 8,1) : au retour de la connexion « Sign in with Apple », Teable acceptait une adresse e-mail que rien ne garantissait. Un attaquant pouvait ainsi se connecter au compte d'un autre utilisateur portant cette adresse.",
+          "Aucune version corrigée n'est indiquée dans l'avis publié. Si ton instance auto-hébergée a activé la connexion Apple, désactive-la en attendant et surveille les nouvelles images."
+        ],
+        "tags": [
+          "Teable",
+          "CVE-2026-160088",
+          "OAuth"
+        ],
+        "source": {
+          "nom": "CVE Brief (archive du 26 déc.)",
+          "url": "https://cvebrief.com/archive/2026/12/26/",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "sh-rconfig-lpe",
+        "criticite": "surveiller",
+        "titre": "rConfig 8.0.0 à 8.3.10 : élévation de privilèges via la config Apache",
+        "chapo": "Le gestionnaire de configurations réseau laisse un fichier de configuration Apache modifiable.",
+        "texte": [
+          "CVE-2026-159436 (CVSS 7,8) touche rConfig Core de la 8.0.0 à la 8.3.10 : un utilisateur local peut modifier une configuration Apache accessible en écriture et obtenir plus de droits sur le serveur.",
+          "C'est une faille locale, mais rConfig stocke les identifiants de tes switchs et routeurs : un compte compromis sur la machine pourrait remonter jusqu'à eux. Aucune version corrigée n'est encore indiquée."
+        ],
+        "tags": [
+          "rConfig",
+          "CVE-2026-159436",
+          "réseau"
+        ],
+        "source": {
+          "nom": "CVE Brief (archive du 26 déc.)",
+          "url": "https://cvebrief.com/archive/2026/12/26/",
+          "date": "26 déc. 2026"
+        }
+      }
+    ],
+    "tech": [],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-unbeatable",
+        "titre": "Epic : UNBEATABLE gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Onzième jeu mystère des fêtes, le jeu de rythme de D-CELL GAMES (27,99 $ d'habitude) est à récupérer avant le changement.",
+        "texte": [
+          "UNBEATABLE est gratuit sur l'Epic Games Store jusqu'au **dimanche 27 décembre à 17 h (heure de Paris)**. Le douzième jeu mystère prendra le relais à la même heure.",
+          "La campagne de fin d'année d'Epic dure jusqu'au 7 janvier, avec des promotions jusqu'à -75 %."
+        ],
+        "tags": [
+          "Epic",
+          "gratuit",
+          "jusqu'à 17 h"
+        ],
+        "source": {
+          "nom": "ActualApp",
+          "url": "https://www.actualapp.com/fr/jeux/jeux-gratuits-epic-games-noel-2026",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "bp-weekend-gratuits",
+        "titre": "Steam, GOG, Xbox : les autres cadeaux du week-end",
+        "chapo": "Un épisode gratuit de OneShot et le pack Godzilla de Dave the Diver à prendre avant le 31 décembre.",
+        "texte": [
+          "Sur Steam, **OneShot: The Pancake Episode**, un court épisode d'une demi-heure sorti pour les 10 ans du jeu, est gratuit et ne demande pas le jeu de base. Le **pack Godzilla de Dave the Diver** (DLC, Steam et Xbox) quitte les boutiques le **31 décembre** et reste dans ta bibliothèque une fois récupéré.",
+          "Côté Prime Gaming, Unrailed! est disponible sur Epic, et Construction Simulator 3 arrive le 29 décembre sous forme de code GOG. Les soldes d'hiver Steam courent jusqu'au lundi 4 janvier à 19 h."
+        ],
+        "tags": [
+          "Steam",
+          "Prime Gaming",
+          "DLC"
+        ],
+        "source": {
+          "nom": "Le Palais des Goodies",
+          "url": "https://www.palais-des-goodies.fr/blog/actualites-jeux-video/jeux-gratuits-week-end-26-27-decembre-2026.html",
+          "date": "26 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "jeux",
+    "tech",
+    "regle"
+  ],
+  "outil": {
+    "nom": "ssh-audit",
+    "description": "Audite un serveur ou un client SSH : algorithmes d'échange de clés, chiffrements, MAC, empreintes et versions connues comme vulnérables, avec des recommandations de durcissement.",
+    "commande": "pip3 install ssh-audit && ssh-audit 192.168.1.10",
+    "astuce": "Pas envie d'installer Python ? `docker run -it --rm -p 2222:2222 docker.io/positronsecurity/ssh-audit 192.168.1.10`. Lance-le sur ton NAS et tes conteneurs SSH après chaque mise à jour, surtout avec le lot de failles de MINA SSHD.",
+    "lien": "https://github.com/jtesta/ssh-audit",
+    "github": {
+      "repo": "jtesta/ssh-audit",
+      "etoiles": 4414
+    }
+  },
+  "chiffre": {
+    "valeur": "26 Mo",
+    "legende": "La taille de Blood Browser, un navigateur headless complet compatible Playwright et Puppeteer, écrit sans une ligne de Chromium.",
+    "source": {
+      "nom": "GitHub (context-dot-dev/blood-browser)",
+      "url": "https://github.com/context-dot-dev/blood-browser"
+    }
+  }
+}

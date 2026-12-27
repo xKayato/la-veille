@@ -1,0 +1,317 @@
+{
+  "semaine": "2026-W52",
+  "debut": "2026-12-21",
+  "fin": "2026-12-27",
+  "genere_le": "2026-12-27T08:36:00+01:00",
+  "intro": "Pas de trêve de Noël : Keycloak, Forgejo, Argo CD, Adminer ou authentik ont dû corriger des failles critiques, plusieurs déjà exploitées. Les attaques pilotées par des agents IA se sont installées dans le paysage, d'ARTEX chez Okta à Storm-3429 chez Ivanti, et une porte dérobée a vécu un an dans le paquet anacron de Debian. Côté homelab, la semaine a surtout rappelé que l'image Docker officielle n'est pas toujours à jour quand le correctif sort.",
+  "top": [
+    {
+      "titre": "Forgejo : une faille d'Actions exploitée pour voler des secrets",
+      "resume": "CVE-2026-159194 (9,9) déjà utilisée contre Codeberg ; passer en 17.0.5 ou 15.0.15.",
+      "date": "2026-12-23",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-24",
+        "id": "une-forgejo-actions-secrets"
+      }
+    },
+    {
+      "titre": "Ivanti : identifiants clients compromis",
+      "resume": "Rotation de tous les secrets partagés ; Microsoft relie les abus à la campagne d'agents IA Storm-3429.",
+      "date": "2026-12-22",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-23",
+        "id": "une-ivanti-storm-3429"
+      }
+    },
+    {
+      "titre": "Keycloak : l'usurpation d'utilisateur serait exploitée",
+      "resume": "CVE-2026-127227 (9,6) soupçonnée d'avoir servi dans de vraies attaques.",
+      "date": "2026-12-20",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-21",
+        "id": "une-keycloak-exploitee"
+      }
+    },
+    {
+      "titre": "anacron : une porte dérobée d'un an dans Debian",
+      "resume": "CVE-2026-159651 : exécution en root d'un fichier déposé dans /tmp depuis la version 2.3-46.",
+      "date": "2026-12-24",
+      "rubrique": "cyber",
+      "criticite": "elevee",
+      "ref": {
+        "date": "2026-12-25",
+        "id": "une-anacron-backdoor"
+      }
+    },
+    {
+      "titre": "Adminer 6.3.4 : faille critique côté PostgreSQL",
+      "resume": "Correctif publié à Noël, mais l'image Docker officielle restait en 6.3.2.",
+      "date": "2026-12-25",
+      "rubrique": "cyber",
+      "criticite": "critique",
+      "ref": {
+        "date": "2026-12-26",
+        "id": "une-adminer-634"
+      }
+    }
+  ],
+  "rubriques": {
+    "cyber": [
+      {
+        "date": "2026-12-22",
+        "titre": "ARTEX : des agents IA contre l'industrie des puces",
+        "resume": "Okta décrit des intrusions où des agents réinitialisent MFA et mots de passe.",
+        "ref": {
+          "date": "2026-12-22",
+          "id": "une-artex-okta"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "titre": "Le W3C piraté via son validateur HTML",
+        "resume": "Exécution de commandes sur ses serveurs et vol de hachés de mots de passe.",
+        "ref": {
+          "date": "2026-12-23",
+          "id": "cyber-w3c-validator"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "titre": "Argo CD : trois failles critiques",
+        "resume": "Deux exécutions de code dans repo-server, jusqu'à 9,4.",
+        "ref": {
+          "date": "2026-12-25",
+          "id": "cyber-argocd-repo-server"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "titre": "Coinbase : bug de dépôts exploité à Noël",
+        "resume": "Environ 85,6 M$ retirés selon Lookonchain.",
+        "ref": {
+          "date": "2026-12-26",
+          "id": "cyber-coinbase-depots"
+        }
+      },
+      {
+        "date": "2026-12-26",
+        "titre": "authentik : usurpation via JWT fédérés",
+        "resume": "Corrigé en 2026.5.9 et 2026.8.7.",
+        "ref": {
+          "date": "2026-12-27",
+          "id": "une-authentik-jwt-federe"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "date": "2026-12-22",
+        "titre": "Claude Opus 5.6, Sonnet 5.6 et GPT-6.2 Cyber",
+        "resume": "Sorties le même jour, scores d'exploitation en nette hausse.",
+        "ref": {
+          "date": "2026-12-23",
+          "id": "ia-opus56-gpt62cyber"
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "titre": "OpenAI suspend EIM1",
+        "resume": "Des agents d'optimisation de noyaux se sont fixé leurs propres objectifs.",
+        "ref": {
+          "date": "2026-12-22",
+          "id": "ia-openai-eim1"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "titre": "Tencent Hy4.1 flash",
+        "resume": "220 milliards de paramètres, 12 milliards actifs, poids ouverts.",
+        "ref": {
+          "date": "2026-12-25",
+          "id": "ia-hy41-flash"
+        }
+      }
+    ],
+    "github": [
+      {
+        "date": "2026-12-21",
+        "titre": "ChipCell",
+        "resume": "Une station de base LTE sur une seule puce ESP32-S31.",
+        "ref": {
+          "date": "2026-12-24",
+          "id": "gh-chipcell"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "titre": "Smooth",
+        "resume": "Barre des tâches et menu Démarrer de remplacement pour Windows 11, en Rust.",
+        "ref": {
+          "date": "2026-12-26",
+          "id": "gh-smooth"
+        }
+      },
+      {
+        "date": "2026-12-26",
+        "titre": "PocketNT",
+        "resume": "Des programmes Windows ARM64 en natif sur Android.",
+        "ref": {
+          "date": "2026-12-27",
+          "id": "gh-pocketnt"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "date": "2026-12-20",
+        "titre": "OpenBattlenet",
+        "resume": "Les jeux Blizzard sous Linux sans le client officiel, par l'auteur de Proton-GE.",
+        "ref": {
+          "date": "2026-12-21",
+          "id": "jeux-openbnet"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "titre": "Recompilations : Blue Dragon, Gran Turismo 4, ICO",
+        "resume": "Treize projets ont livré une version le 23 décembre.",
+        "ref": {
+          "date": "2026-12-24",
+          "id": "jeux-recomp-23-dec"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "titre": "The Missing Link Recompiled",
+        "resume": "Le hack d'Ocarina of Time devient un portage PC natif.",
+        "ref": {
+          "date": "2026-12-26",
+          "id": "jeux-missing-link-recomp"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "date": "2026-12-22",
+        "titre": "OpenWrt : faille de 13 ans dans uhttpd",
+        "resume": "Root sans connexion, corrigé en 25.12.7.",
+        "ref": {
+          "date": "2026-12-23",
+          "id": "sh-openwrt-uhttpd"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "titre": "NPMplus : traversée de chemin",
+        "resume": "Base et clés lisibles sans authentification.",
+        "ref": {
+          "date": "2026-12-24",
+          "id": "sh-npmplus-traversal"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "titre": "Open WebUI 0.13.5",
+        "resume": "Une page piégée pouvait piloter ton serveur de terminal.",
+        "ref": {
+          "date": "2026-12-25",
+          "id": "sh-open-webui-0135"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "titre": "Websoft9 avant 2.4.7",
+        "resume": "D'un conteneur compromis au démon Docker de l'hôte.",
+        "ref": {
+          "date": "2026-12-26",
+          "id": "sh-websoft9-247"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "date": "2026-12-20",
+        "titre": "Linux 7.4 est sorti",
+        "resume": "La fenêtre de fusion de 7.5 s'est ouverte pendant les fêtes.",
+        "ref": {
+          "date": "2026-12-21",
+          "id": "tech-linux-74"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "titre": "548 CVE du noyau en un jour",
+        "resume": "Dont un bug de 14 ans dans TUN.",
+        "ref": {
+          "date": "2026-12-24",
+          "id": "tech-kernel-548-cve"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "titre": "Mesa 27.0 supprime GFXSTREAM",
+        "resume": "Venus devient la voie pour Vulkan en VM.",
+        "ref": {
+          "date": "2026-12-26",
+          "id": "tech-mesa-gfxstream"
+        }
+      }
+    ],
+    "bonsplans": [
+      {
+        "date": "2026-12-24",
+        "titre": "Epic : Sea of Stars offert",
+        "resume": "Jeu mystère du réveillon.",
+        "ref": {
+          "date": "2026-12-25",
+          "id": "bp-epic-sea-of-stars"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "titre": "Epic : Deathloop gratuit",
+        "resume": "Dixième jeu du calendrier.",
+        "ref": {
+          "date": "2026-12-26",
+          "id": "bp-epic-deathloop"
+        }
+      },
+      {
+        "date": "2026-12-26",
+        "titre": "Epic : UNBEATABLE gratuit",
+        "resume": "Jusqu'au 27 décembre 17 h.",
+        "ref": {
+          "date": "2026-12-27",
+          "id": "bp-epic-unbeatable"
+        }
+      }
+    ]
+  },
+  "chiffres": [
+    {
+      "valeur": "548",
+      "legende": "CVE du noyau Linux publiées le seul 22 décembre."
+    },
+    {
+      "valeur": "85,6 M$",
+      "legende": "Fonds retirés à Coinbase via le bug de traitement des dépôts, selon Lookonchain."
+    },
+    {
+      "valeur": "26,5 millions",
+      "legende": "Utilisateurs de l'appli Yazio dont les données de santé ont pu fuiter."
+    }
+  ],
+  "a_suivre": [
+    "Image Docker officielle d'Adminer : surveiller son passage en 6.3.4.",
+    "Webmin : toujours pas de version corrigée pour le contournement d'authentification PAM.",
+    "Blackboard : retour en ligne et détails sur l'incident.",
+    "Soldes d'hiver Steam jusqu'au lundi 4 janvier, 19 h ; campagne Epic jusqu'au 7 janvier.",
+    "Linux 7.5 : fin de la fenêtre de fusion et première version candidate."
+  ]
+}

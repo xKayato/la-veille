@@ -1,6 +1,103 @@
 {
- "mis_a_jour": "2026-12-26T08:18:57",
+ "mis_a_jour": "2026-12-27T08:27:45",
  "editions": [
+  {
+   "date": "2026-12-27",
+   "numero": 16,
+   "test": false,
+   "titre_une": "authentik : un jeton fédéré pouvait se faire passer pour n'importe quel compte",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-blackboard-panne",
+      "titre": "Blackboard met sa plateforme hors ligne dans le monde entier après un incident de sécurité"
+     },
+     {
+      "id": "cyber-mina-sshd-221",
+      "titre": "Apache MINA SSHD 2.21.0 corrige une série de failles d'authentification"
+     },
+     {
+      "id": "cyber-dell-system-update",
+      "titre": "Dell System Update : trois failles corrigées dans la version 2.3.0.2"
+     },
+     {
+      "id": "cyber-sqlite-fts5",
+      "titre": "SQLite : un dépassement de tas dans FTS5, corrigé en 3.55.0"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-mistral5-nano-vibe",
+      "titre": "Mistral 5 Nano gagne 11 points en codage agentique après une mise à jour de Vibe"
+     },
+     {
+      "id": "ia-rsibench",
+      "titre": "RSIBench : mesurer la capacité d'un modèle à s'améliorer lui-même"
+     },
+     {
+      "id": "ia-facestealer",
+      "titre": "FaceStealer : des pirates nord-coréens ont utilisé quatre chatbots américains à chaque étape"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-pocketnt",
+      "titre": "PocketNT : des programmes Windows ARM64 en natif sur Android"
+     },
+     {
+      "id": "gh-blood-browser",
+      "titre": "Blood Browser : un navigateur headless complet dans un fichier de 26 Mo, sans Chromium"
+     },
+     {
+      "id": "gh-bloodshot",
+      "titre": "Bloodshot : un studio de cinéma 3D entièrement en code"
+     },
+     {
+      "id": "gh-cantic-maze",
+      "titre": "Cantic Maze : déconnecter les attaquants de ton site sans qu'ils le sachent"
+     },
+     {
+      "id": "gh-agentaudit",
+      "titre": "agentaudit : vérifier un dépôt avant de l'ouvrir dans VS Code ou un agent IA"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-teable-oauth",
+      "titre": "Teable : prise de contrôle de compte via la connexion Apple"
+     },
+     {
+      "id": "sh-rconfig-lpe",
+      "titre": "rConfig 8.0.0 à 8.3.10 : élévation de privilèges via la config Apache"
+     }
+    ],
+    "tech": [],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-unbeatable",
+      "titre": "Epic : UNBEATABLE gratuit jusqu'à aujourd'hui 17 h"
+     },
+     {
+      "id": "bp-weekend-gratuits",
+      "titre": "Steam, GOG, Xbox : les autres cadeaux du week-end"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "ssh-audit"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "26 Mo — La taille de Blood Browser, un navigateur headless complet compatible Playwright et Puppeteer, écrit sans une ligne de Chromium."
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-26",
    "numero": 15,
@@ -1580,6 +1677,12 @@
   }
  ],
  "recaps": [
+  {
+   "semaine": "2026-W52",
+   "debut": "2026-12-21",
+   "fin": "2026-12-27",
+   "test": false
+  },
   {
    "semaine": "2026-W51",
    "debut": "2026-12-14",
