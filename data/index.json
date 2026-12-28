@@ -1,6 +1,117 @@
 {
- "mis_a_jour": "2026-12-27T08:27:45",
+ "mis_a_jour": "2026-12-28T08:21:09",
  "editions": [
+  {
+   "date": "2026-12-28",
+   "numero": 17,
+   "test": false,
+   "titre_une": "Cacti : n'importe qui peut se créer un compte admin derrière nginx + PHP-FPM, sans correctif",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-activemq-websocket",
+      "titre": "Apache ActiveMQ : exécution de code sans authentification si le connecteur WebSocket est actif"
+     },
+     {
+      "id": "cyber-halopsa-halo2shell",
+      "titre": "HaloPSA « Halo2Shell » : un exploit public donnait un accès SYSTEM, Halo a coupé tout son cloud"
+     },
+     {
+      "id": "cyber-vim-modelines",
+      "titre": "Vim 9.2.1611 corrige six failles, dont une qui passe malgré modelinestrict"
+     },
+     {
+      "id": "cyber-mistral-vibe-sandbox",
+      "titre": "Mistral AI : un intrus est entré dans des bacs à sable Vibe, l'exposition du code client reste floue"
+     },
+     {
+      "id": "cyber-wordpress-batch-rest",
+      "titre": "WordPress : près d'un milliard de requêtes contre une faille du cœur en un trimestre"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-openai-bsd-forte",
+      "titre": "OpenAI dit que son IA a prouvé la forme forte de la conjecture de Birch et Swinnerton-Dyer"
+     },
+     {
+      "id": "ia-gemini-cryptanalyse",
+      "titre": "Google interdit à Gemini d'aider à affaiblir la cryptographie courante"
+     },
+     {
+      "id": "ia-gcc-llm-skills",
+      "titre": "GCC : un mainteneur publie des « skills » LLM pour trier bugs et patchs"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-pxechamp",
+      "titre": "PXEChamp : installer n'importe quel PC par le réseau, depuis le navigateur"
+     },
+     {
+      "id": "gh-t3os",
+      "titre": "t3os : un système « headless » fait pour faire tourner des agents de code"
+     },
+     {
+      "id": "gh-nightshift-pve",
+      "titre": "Nightshift : mettre à jour tout un cluster Proxmox en une nuit"
+     },
+     {
+      "id": "gh-sonde",
+      "titre": "Sonde : une station OSINT et d'audit de périmètre dans un seul binaire"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-chrono-trigger-recomp",
+      "titre": "Chrono Trigger devient un portage PC natif grâce à une décompilation"
+     },
+     {
+      "id": "jeux-fallout4-rtx",
+      "titre": "Fallout 4 : le mod path tracing RTX Remix devient gratuit pour tous"
+     }
+    ],
+    "selfhosted": [],
+    "tech": [
+     {
+      "id": "tech-intel-jay-mesa",
+      "titre": "Intel Jay : le nouveau compilateur de shaders de Mesa mis à l'épreuve sous Linux"
+     },
+     {
+      "id": "tech-linux75-strix-halo",
+      "titre": "Linux 7.5 : premiers tests sur AMD Strix Halo, sans régression"
+     }
+    ],
+    "regle": [
+     {
+      "id": "regle-match-act",
+      "titre": "MATCH Act : Trump ne signera pas, mais la loi passera quand même"
+     }
+    ],
+    "bonsplans": [
+     {
+      "id": "bp-epic-monument-valley-3",
+      "titre": "Epic : Monument Valley 3 gratuit jusqu'à aujourd'hui 17 h"
+     },
+     {
+      "id": "bp-steam-soldes-hiver",
+      "titre": "Soldes d'hiver Steam : encore une semaine, jusqu'au 4 janvier 19 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "Vim : vérifier ta version et couper les modelines"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "999 713 493 — requêtes d'exploitation bloquées par Wordfence en un trimestre contre une seule faille du cœur de WordPress"
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-27",
    "numero": 16,

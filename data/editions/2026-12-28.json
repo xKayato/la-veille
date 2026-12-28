@@ -1,0 +1,561 @@
+{
+  "date": "2026-12-28",
+  "numero": 17,
+  "periode": {
+    "debut": "2026-12-27T00:00:00+01:00",
+    "fin": "2026-12-28T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-28T08:24:00+01:00",
+  "tldr": [
+    {
+      "texte": "**Cacti** : un compte admin créable sans authentification derrière nginx + PHP-FPM, PoC public, pas de correctif.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**ActiveMQ** : RCE sans authentification via WebSocket, passe en 5.19.13 ou 6.4.1.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**HaloPSA** : l'exploit Halo2Shell a forcé Halo à couper son cloud ; auto-hébergé, mets à jour.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**OpenAI** affirme avoir prouvé la forme forte de la conjecture de Birch et Swinnerton-Dyer, sans vérification indépendante.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "**PXEChamp** installe tes PC par le réseau depuis le navigateur, sans clé USB.",
+      "rubrique": "github"
+    },
+    {
+      "texte": "**Monument Valley 3** gratuit sur Epic jusqu'à 17 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-cacti-nginx-admin",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "titre": "Cacti : n'importe qui peut se créer un compte admin derrière nginx + PHP-FPM, sans correctif",
+    "chapo": "Un avis GitHub noté 9,8 vise Cacti 1.2.0 à 1.2.31, un PoC est public et aucune version corrigée n'existe encore : la parade passe par la config PHP ou nginx.",
+    "texte": [
+      "L'avis **GHSA-qpc4-4j9q-wc9g**, publié le 27 décembre, décrit un contournement d'authentification (CWE-288) noté **CVSS 9,8** dans l'outil de supervision réseau Cacti. Il touche les versions **1.2.0 à 1.2.31** ainsi que la branche de développement. Aucun identifiant CVE n'a encore été attribué.",
+      "La faille n'apparaît que dans une configuration précise, mais très répandue : **nginx qui transmet les requêtes PHP à PHP-FPM sans vérifier que le script demandé existe**. Un attaquant non authentifié peut alors créer un compte administrateur. Un chercheur a publié une preuve de concept ; aucune exploitation n'a été constatée pour l'instant.",
+      "Il n'y a **pas de version corrigée** à ce jour. Les mesures proposées : passer `cgi.fix_pathinfo=0` dans PHP, ou ajouter dans nginx un contrôle d'existence du script (`try_files $uri =404;` dans le bloc PHP). Attention, ces réglages n'effacent pas un compte admin déjà créé."
+    ],
+    "pourquoi": "Cacti tourne souvent dans les homelabs et les petits réseaux pour grapher SNMP, routeurs et NAS, et l'image nginx + PHP-FPM est la façon la plus courante de le conteneuriser. Avec un PoC public et zéro correctif, une instance exposée est une cible facile.",
+    "action": "Si ton Cacti tourne derrière nginx + PHP-FPM : applique `cgi.fix_pathinfo=0` ou `try_files $uri =404;`, coupe l'accès depuis Internet, puis vérifie la liste des comptes administrateurs et supprime ceux que tu ne connais pas.",
+    "tags": [
+      "GHSA-qpc4-4j9q-wc9g",
+      "CVSS 9.8",
+      "PoC public",
+      "Pas de correctif"
+    ],
+    "source": {
+      "nom": "Brandefense",
+      "url": "https://brandefense.io/security-news/cacti-nginx-php-fpm-authentication-bypass/",
+      "date": "28 déc. 2026"
+    },
+    "image": {
+      "url": "https://brandefense.io/wp-content/uploads/2026/12/pcpub-cover-55949.webp",
+      "credit": "Image : Brandefense",
+      "alt": "Illustration de l'avis Cacti"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-activemq-websocket",
+        "titre": "Apache ActiveMQ : exécution de code sans authentification si le connecteur WebSocket est actif",
+        "chapo": "CVE-2026-149118 est corrigée en 5.19.13 et 6.4.1 ; certaines mises à jour passées ont pu activer WebSocket sans que tu le saches.",
+        "texte": [
+          "Une requête de connexion forgée fait charger au broker une configuration contrôlée par l'attaquant, **avant toute vérification du client** : le code s'exécute alors avec les droits d'ActiveMQ. Sont touchées les versions **5.14.0 à 5.19.12** et **6.0.0 à 6.4.0** ; le projet la juge critique, sans score CVSS publié pour l'instant.",
+          "Condition : un connecteur WS ou WSS doit être activé et joignable. Il est désactivé par défaut, mais les versions **5.19.6 et 6.2.5** l'activaient sur le port **61614**, sur toutes les interfaces, et une configuration héritée de ces versions peut l'avoir conservé. Une seconde faille, CVE-2026-149146, permet de contourner les droits sur les abonnements durables avec jokers. Pas d'exploitation connue."
+        ],
+        "pourquoi": "ActiveMQ a déjà été massivement exploité (CVE-2023-46604). Un connecteur ouvert « par accident » sur 61614 est exactement le genre d'exposition que les scanners trouvent vite.",
+        "criticite": "critique",
+        "tags": [
+          "CVE-2026-149118",
+          "ActiveMQ",
+          "RCE",
+          "port 61614"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8mer-0He-iARnEp2YtRHZN9ESmCxTyeaVte-p0r8NKElnDC0FqTJmHAgxKCadvtMOIfKMKMeR_Q3ST8YQoGHPGhiW06QMxSyV6tjVdm-Qk5teh0aBi1TVgX74bp0FXD0_Qop1qlCnK_-PmOZkEwVSZ62NLu215v2j-MKesia5B-zMJWkxwCGaeTADTB0/s1600/activemq.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Logo Apache ActiveMQ"
+        }
+      },
+      {
+        "id": "cyber-halopsa-halo2shell",
+        "titre": "HaloPSA « Halo2Shell » : un exploit public donnait un accès SYSTEM, Halo a coupé tout son cloud",
+        "chapo": "Publié dimanche soir, l'exploit visait les serveurs HaloPSA sans authentification ; le service hébergé est revenu corrigé ce matin, les instances auto-hébergées doivent se mettre à jour.",
+        "texte": [
+          "Un chercheur a publié dimanche vers 21 h 35 (Paris) un exploit baptisé **Halo2Shell** contre HaloPSA, l'outil de ticketing et de gestion très utilisé par les prestataires informatiques (MSP). Il permet d'obtenir un accès **SYSTEM** sans être authentifié ; le chercheur l'évalue à **9,8**, sans CVE attribuée. Halo a coupé tous ses clients hébergés à 23 h 37, puis annoncé un correctif peu après minuit.",
+          "Selon How2Shout, toutes les instances hébergées étaient corrigées et remises en ligne à **7 h 25** ce lundi. Huntress n'a pas observé d'exploitation et donne des indicateurs : user-agent `Halo2Shell/1.0` dans les journaux IIS, applications API nommées `HALOPSA-OP-*`. Les installations sur site doivent appliquer le correctif elles-mêmes ; en attendant, des règles WAF sur les POST vers `/api/tickets` et `/api/kbarticle/vote` limitent le risque."
+        ],
+        "pourquoi": "Un PSA contient les accès de tous les clients d'un MSP : c'est la porte d'entrée rêvée pour une attaque en chaîne, comme l'a montré Kaseya en 2021.",
+        "criticite": "critique",
+        "tags": [
+          "HaloPSA",
+          "Halo2Shell",
+          "exploit public",
+          "MSP"
+        ],
+        "source": {
+          "nom": "Huntress",
+          "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+          "date": "27 déc. 2026"
+        },
+        "image": {
+          "url": "https://images.huntress.com/asset/file/266936e4b61b4dd6821599adf741b9db",
+          "credit": "Image : Huntress",
+          "alt": "Illustration de l'article Huntress sur Halo2Shell"
+        }
+      },
+      {
+        "id": "cyber-vim-modelines",
+        "titre": "Vim 9.2.1611 corrige six failles, dont une qui passe malgré modelinestrict",
+        "chapo": "Ouvrir un simple README dans certains terminaux pouvait suffire à exécuter des commandes : mets Vim à jour.",
+        "texte": [
+          "La plus sérieuse, **CVE-2026-160591** (CVSS 4.0 : **8,5**), exploite les modelines de terminal : il suffit d'ouvrir un fichier texte piégé dans un terminal qui répond aux requêtes de position du curseur. L'option `modelinestrict` ne bloque pas l'attaque. Le Vim graphique n'est pas concerné par celle-ci.",
+          "Cinq autres CVE notées 5,7 visent `gf`/findfile, netrw, vimgoto et les fichiers de type Ruby et Cucumber. Elles concernent les systèmes de type Unix. Il faut passer en **Vim 9.2.1611 ou plus** ; en attendant, `set nomodeline`, et évite netrw et `gf` dans des dépôts que tu ne connais pas. Pas d'exploitation connue."
+        ],
+        "pourquoi": "Cloner un dépôt et ouvrir son README dans Vim est un geste quotidien : la frontière entre « lire » et « exécuter » ne devrait pas tomber aussi facilement.",
+        "criticite": "elevee",
+        "tags": [
+          "CVE-2026-160591",
+          "CVSS 8.5",
+          "Vim",
+          "Linux"
+        ],
+        "source": {
+          "nom": "SecurityOnline",
+          "url": "https://securityonline.info/vim-9-2-1611-fixes-6-command-execution-flaws/",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://securityonline.info/wp-content/uploads/2026/12/vim-9-2-1611-fixes-6-command-execution-flaws.webp",
+          "credit": "Image : SecurityOnline",
+          "alt": "Illustration de l'article sur Vim 9.2.1611"
+        }
+      },
+      {
+        "id": "cyber-mistral-vibe-sandbox",
+        "titre": "Mistral AI : un intrus est entré dans des bacs à sable Vibe, l'exposition du code client reste floue",
+        "chapo": "Seules les sandboxes créées les 3 et 4 novembre étaient accessibles, mais Mistral ne sait pas dire ce qui a été copié.",
+        "texte": [
+          "Les bacs à sable visés pouvaient contenir du **code de dépôts GitHub**, des fichiers envoyés et l'historique des sessions de l'agent de code Vibe. Mistral dit avoir contenu l'accès en quelques heures et révoqué les identifiants système volés, tout en reconnaissant ne pas pouvoir confirmer précisément ce qui se trouvait dans chaque sandbox ni ce qui a été copié.",
+          "Aucun avis n'apparaît pour l'instant sur la page d'avis de sécurité de l'entreprise. Les recommandations relayées : renouveler les secrets passés par Vibe, réduire les droits de l'application GitHub de Mistral et conserver les journaux."
+        ],
+        "pourquoi": "Les agents de code manipulent des dépôts privés et des secrets : leurs environnements d'exécution deviennent une cible de choix, même chez un acteur européen.",
+        "criticite": "elevee",
+        "tags": [
+          "Mistral",
+          "Vibe",
+          "fuite",
+          "agents IA"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtW8O3HgmtWeY1ndp7d5OYijfB9pWGkghbf_AaklfBARbOzm1NX2FterhcEOM4aOqK_4j77UA5tEst36jpAsQH2uXOM4QrsXyOMTBa_7J875os3ieuK-sX6InddyJYPz_YsyT_MOibgAN6Yz-2BPqOfyYppwiBGniO8LMNtSAG46_PwnYvBmtv3Ij0WLQ/s1600/mistral.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur Mistral Vibe"
+        }
+      },
+      {
+        "id": "cyber-wordpress-batch-rest",
+        "titre": "WordPress : près d'un milliard de requêtes contre une faille du cœur en un trimestre",
+        "chapo": "Le rapport trimestriel de Wordfence place la confusion de routes de l'API REST batch (WordPress 6.9 à 7.0.1) en tête des attaques.",
+        "texte": [
+          "Wordfence a bloqué **999 713 493 requêtes** visant cette faille au troisième trimestre 2026, ce qui en fait la vulnérabilité la plus attaquée de son rapport. Elle touche le traitement des requêtes groupées (batch) de l'API REST dans les versions **6.9 à 7.0.1**.",
+          "Ce chiffre compte des tentatives bloquées, pas des sites compromis. Ce n'est pas une nouvelle faille, mais un rappel : les vieilles installations non mises à jour restent bombardées en continu."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "WordPress",
+          "API REST",
+          "Wordfence"
+        ],
+        "source": {
+          "nom": "CyberPress",
+          "url": "https://cyberpress.org/wordpress-faces-billion-request-onslaught/",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261228-11715d8a09-WordPress-Faces-Billion-Request-Onslaught.webp/Featuredimage",
+          "credit": "Image : CyberPress",
+          "alt": "Illustration de l'article sur WordPress"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-openai-bsd-forte",
+        "titre": "OpenAI dit que son IA a prouvé la forme forte de la conjecture de Birch et Swinnerton-Dyer",
+        "chapo": "Six jours après la forme faible, OpenAI publie une preuve de la version forte de ce problème du Millénaire ; rien n'est encore vérifié.",
+        "texte": [
+          "Après une preuve proposée le 19 décembre pour la forme faible, OpenAI a publié sur GitHub des travaux sur la **forme forte** de la conjecture. Le modèle aurait développé **deux nouvelles théories mathématiques**, dont l'une s'étend sur quatre articles compagnons. Le mathématicien Abhishek Saha estime que chacune pourrait remplir un ou plusieurs gros livres.",
+          "Point essentiel : **aucune des deux preuves n'a été vérifiée de façon indépendante**. Si elles tiennent, ce serait le premier problème du Millénaire résolu par une IA ; d'ici là, prudence."
+        ],
+        "tags": [
+          "OpenAI",
+          "maths",
+          "Millénaire"
+        ],
+        "source": {
+          "nom": "The Decoder",
+          "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+          "date": "27 déc. 2026"
+        },
+        "image": {
+          "url": "https://the-decoder.com/wp-content/uploads/2026/09/openai_math_solutions-1200x670.png",
+          "credit": "Image : The Decoder",
+          "alt": "Illustration de l'article sur les preuves mathématiques d'OpenAI"
+        }
+      },
+      {
+        "id": "ia-gemini-cryptanalyse",
+        "titre": "Google interdit à Gemini d'aider à affaiblir la cryptographie courante",
+        "chapo": "La politique d'usage change : Carbon et Neon refuseront certaines demandes de cryptanalyse, la migration post-quantique reste permise.",
+        "texte": [
+          "Google modifie sa politique d'IA générative : ses modèles ne doivent plus servir à **réduire la sécurité de la cryptographie largement utilisée**. Les modèles Carbon et Neon sont concernés en premier, d'autres suivront. Google parle d'un nombre limité de requêtes très précises et admet de possibles refus inutiles.",
+          "Porter du code vers la cryptographie post-quantique reste autorisé. La décision arrive après un mois agité : déclaration de la NSA, de la CISA et de la Maison-Blanche le 2 décembre, puis faiblesses cryptographiques divulguées par Anthropic et OpenAI le 5 décembre."
+        ],
+        "tags": [
+          "Gemini",
+          "cryptographie",
+          "post-quantique"
+        ],
+        "source": {
+          "nom": "NewsLantern (d'après TechCrunch)",
+          "url": "https://newslantern.com/news/30756/2026-12-27/google-adds-guardrails-to-stop-gemini-from-weakening-cryptography",
+          "date": "27 déc. 2026"
+        },
+        "image": {
+          "url": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg",
+          "credit": "Image : TechCrunch",
+          "alt": "Cadenas brisé"
+        }
+      },
+      {
+        "id": "ia-gcc-llm-skills",
+        "titre": "GCC : un mainteneur publie des « skills » LLM pour trier bugs et patchs",
+        "chapo": "Jeff Law partage quatre skills non officielles pour le compilateur, alors que GCC refuse toujours le code significatif généré par IA.",
+        "texte": [
+          "Les skills automatisent des tâches de maintenance : trier les régressions P3 dans Bugzilla, suivre les patchs du port RISC-V, et relire ou classer des patchs avec l'outil Sashiko. Une cinquième, en test, repère les bugs probablement déjà corrigés. Le tout est sur GitHub (`JeffreyALaw/LLM-SKILLS`).",
+          "La politique de GCC n'a pas bougé : les contributions « légalement significatives » générées par un LLM restent interdites. L'IA sert ici au tri, pas à écrire le compilateur."
+        ],
+        "tags": [
+          "GCC",
+          "LLM",
+          "open source"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/GCC-LLM-Skills",
+          "date": "27 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-pxechamp",
+        "titre": "PXEChamp : installer n'importe quel PC par le réseau, depuis le navigateur",
+        "chapo": "Un serveur de démarrage PXE en Go qui évite la clé USB : une soixantaine d'images à jour et l'écran de la machine en direct.",
+        "texte": [
+          "Tu allumes la machine, tu choisis un système dans une page web, et PXEChamp s'occupe du reste. Le projet promet de ne **rien toucher au routeur**, embarque environ **60 images** qui se mettent à jour seules, et affiche l'écran de la machine cible dans le navigateur avec clavier, souris et console root.",
+          "Il est distribué en image Docker (ghcr.io), en paquets deb et rpm, et tourne sur Raspberry Pi. Une démo est jouable en ligne. Pratique pour réinstaller un nœud Proxmox ou un vieux PC du homelab sans brancher d'écran."
+        ],
+        "tags": [
+          "PXE",
+          "Go",
+          "homelab",
+          "Docker"
+        ],
+        "github": {
+          "repo": "wubbl0rz/pxechamp",
+          "etoiles": 22,
+          "langage": "Go",
+          "licence": "GPL-3.0",
+          "cree_le": "27/12/2026"
+        },
+        "attention": "Dépôt créé hier par un auteur peu connu : teste-le sur un réseau isolé avant de l'adopter, un serveur PXE répond à toutes les machines qui démarrent sur le réseau.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/wubbl0rz/pxechamp",
+          "date": "27 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-t3os",
+        "titre": "t3os : un système « headless » fait pour faire tourner des agents de code",
+        "chapo": "Theo (pingdotgg) publie une Ubuntu 26.04 bricolée pour transformer un vieux PC en machine dédiée aux agents IA.",
+        "texte": [
+          "L'auteur le dit lui-même : t3os n'est **pas un vrai OS**, mais une série de réglages sur Ubuntu 26.04. L'idée est d'effacer un PC de rechange pour en faire un nœud de ta « flotte » d'agents : outils préinstallés, pas de mot de passe sudo à taper, capture d'écran possible, sans les invites de permission qui bloquent les agents sur macOS.",
+          "Il affirme que cela a réduit d'environ **70 %** les erreurs liées à la machine sur ses propres postes. L'installation passe par un agent de code à qui on colle une consigne. Le dépôt prévient : alpha précoce, à manipuler avec prudence."
+        ],
+        "tags": [
+          "agents IA",
+          "Ubuntu",
+          "Python",
+          "MIT"
+        ],
+        "github": {
+          "repo": "pingdotgg/t3os",
+          "etoiles": 1670,
+          "langage": "Python",
+          "licence": "MIT",
+          "cree_le": "21/12/2026"
+        },
+        "attention": "L'installation efface le disque de la machine cible et donne de larges droits aux agents : à réserver à une machine dédiée, sans données.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/pingdotgg/t3os",
+          "date": "21 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-nightshift-pve",
+        "titre": "Nightshift : mettre à jour tout un cluster Proxmox en une nuit",
+        "chapo": "Un seul fichier Python, sans dépendance, qui met à jour conteneurs, VM Linux et Windows et hôtes, avec instantanés avant.",
+        "texte": [
+          "Installé sur un nœud, Nightshift ajoute une commande `nightshift`, une vérification quotidienne à 6 h et une **interface web sur le port 8008** avec connexion par compte Proxmox. Rien n'est mis à jour sans demande ou planification : `nightshift check all` ne fait que regarder, `nightshift run all --snapshot` prend un instantané avant chaque invité.",
+          "Il sait aussi faire passer un conteneur de Debian 12 à 13 avec retour arrière possible, et vérifie la signature de ses propres mises à jour."
+        ],
+        "tags": [
+          "Proxmox",
+          "Python",
+          "mises à jour"
+        ],
+        "github": {
+          "repo": "nightshift-pve/nightshift",
+          "etoiles": 3,
+          "langage": "Python",
+          "licence": "AGPL-3.0",
+          "cree_le": "26/12/2026"
+        },
+        "attention": "Projet de deux jours, encore confidentiel, qui s'exécute en root sur l'hôte Proxmox : lis le code avant de l'installer.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/nightshift-pve/nightshift",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-sonde",
+        "titre": "Sonde : une station OSINT et d'audit de périmètre dans un seul binaire",
+        "chapo": "Une interface terminal monochrome en Go, qui passe par Tor ou un proxy SOCKS5h par défaut.",
+        "texte": [
+          "Sonde devine le module à partir de la cible : un domaine, une IP, un pseudo, un numéro ou une CVE (`sonde example.com`, `sonde CVE-2024-3094`). Il peut sortir du JSON pour le scripting (`sonde site example.com --json -`) et propose un audit d'OPSEC local.",
+          "Les modules réseau tentent d'abord un proxy local ; `--tor` ou `--strict` bloquent toute connexion directe. Binaire statique pour Linux, macOS, Windows et FreeBSD. L'auteur le réserve aux audits autorisés."
+        ],
+        "tags": [
+          "OSINT",
+          "Go",
+          "Tor",
+          "audit"
+        ],
+        "github": {
+          "repo": "x0arch/sonde",
+          "etoiles": 30,
+          "langage": "Go",
+          "licence": "MIT",
+          "cree_le": "24/12/2026"
+        },
+        "attention": "Dépôt de quatre jours d'un auteur inconnu, qui distribue des binaires précompilés : compile-le depuis les sources ou teste-le dans une VM.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/x0arch/sonde",
+          "date": "24 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-chrono-trigger-recomp",
+        "titre": "Chrono Trigger devient un portage PC natif grâce à une décompilation",
+        "chapo": "Un fan a tiré une recompilation PC d'une décompilation « bit-exact » du jeu SNES ; il faut ta propre ROM.",
+        "texte": [
+          "Annoncé sur r/decomps, ce portage s'appuie sur une décompilation qui reproduit exactement le binaire d'origine, puis la transforme en exécutable PC. **Aucun fichier du jeu n'est fourni** : il faut ta propre ROM (US ou JP).",
+          "En option, une copie de *Final Fantasy Chronicles* sur PlayStation permet d'ajouter les cinématiques animées de cette version. Le même week-end, un remaster fan HD-2D de *Final Fantasy VI* a aussi été publié sur le même principe."
+        ],
+        "tags": [
+          "décompilation",
+          "SNES",
+          "portage PC"
+        ],
+        "source": {
+          "nom": "DSOGaming",
+          "url": "https://www.dsogaming.com/pc-ports/classic-chrono-trigger-has-been-remastered-on-pc/",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.dsogaming.com/wp-content/uploads/2026/12/Chrono-Trigger-Remastered-feature-scaled.jpg",
+          "credit": "Image : DSOGaming",
+          "alt": "Capture de Chrono Trigger Remastered"
+        }
+      },
+      {
+        "id": "jeux-fallout4-rtx",
+        "titre": "Fallout 4 : le mod path tracing RTX Remix devient gratuit pour tous",
+        "chapo": "L'alpha 1.4.0 du mod de Kim2091, jusque-là réservée aux soutiens Patreon, est publiée librement.",
+        "texte": [
+          "Le mod ajoute le **path tracing** à Fallout 4 via RTX Remix. Jusqu'ici réservé aux soutiens Patreon, il est désormais disponible pour tout le monde, avec son dépôt `Kim2091/Fallout-4-RTX`.",
+          "Il faut évidemment posséder le jeu, et une carte graphique costaude : le path tracing reste très gourmand, même sur un jeu de 2015."
+        ],
+        "tags": [
+          "mod",
+          "RTX Remix",
+          "path tracing"
+        ],
+        "source": {
+          "nom": "DSOGaming",
+          "url": "https://www.dsogaming.com/mods/fallout-4-rtx-path-tracing-mod-released-for-free-to-everyone/",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.dsogaming.com/wp-content/uploads/2026/12/Fallout-4-Path-Tracing-Mod-scaled.jpg",
+          "credit": "Image : DSOGaming",
+          "alt": "Capture de Fallout 4 avec path tracing"
+        }
+      }
+    ],
+    "selfhosted": [],
+    "tech": [
+      {
+        "id": "tech-intel-jay-mesa",
+        "titre": "Intel Jay : le nouveau compilateur de shaders de Mesa mis à l'épreuve sous Linux",
+        "chapo": "Activé par défaut pour Xe2 et Xe3 depuis Mesa 26.3, Jay remplace l'ancien compilateur BRW dans les pilotes Iris et ANV.",
+        "texte": [
+          "Phoronix a comparé Jay et BRW sur une **Arc Pro B70** (Battlemage) et sur l'iGPU Xe3 de **Panther Lake**, avec 3DMark, Cyberpunk 2077, HITMAN ou llama.cpp : le nouveau compilateur apporte des gains en jeu, en IA et en graphisme.",
+          "Pour revenir à l'ancien compilateur en cas de problème, la variable `anv_disable_jay=true` suffit."
+        ],
+        "tags": [
+          "Mesa",
+          "Intel Arc",
+          "Linux"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/review/intel-jay-linux",
+          "date": "27 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-linux75-strix-halo",
+        "titre": "Linux 7.5 : premiers tests sur AMD Strix Halo, sans régression",
+        "chapo": "Sur un Ryzen AI Max+ PRO 395, la version en développement gagne un peu en jeu léger face à Linux 7.4.",
+        "texte": [
+          "Phoronix a comparé Linux 7.5 Git (état au 24 décembre) à la série 7.4 sur un HP ZBook Ultra G1a. Petits gains d'images par seconde sur les jeux légers, résultats stables sur les tests GPU lourds ; l'auteur les attribue plutôt à l'ordonnanceur CPU qu'au pilote AMDGPU.",
+          "Côté outils, `perf` dans Linux 7.5 ajoute les métriques du data fabric de **Zen 6** et celles d'Intel Diamond Rapids et Nova Lake. La version stable est attendue fin février."
+        ],
+        "tags": [
+          "Linux 7.5",
+          "AMD",
+          "Ryzen"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks",
+          "date": "27 déc. 2026"
+        }
+      }
+    ],
+    "regle": [
+      {
+        "id": "regle-match-act",
+        "titre": "MATCH Act : Trump ne signera pas, mais la loi passera quand même",
+        "chapo": "Le texte qui durcit les exportations d'équipements de fabrication de puces vers la Chine deviendra loi sans signature, ASML en première ligne.",
+        "texte": [
+          "Adopté à l'unanimité par la Chambre le 21 décembre, le MATCH Act (dans le texte S. 6088) restreint les exportations d'outils de fabrication de semi-conducteurs vers la Chine. Le 27 décembre, Donald Trump a déclaré qu'il ne le signerait pas, sans pour autant y opposer de veto : le texte deviendra loi automatiquement après le délai de dix jours.",
+          "Le néerlandais **ASML** est particulièrement visé : la loi pourrait limiter la maintenance et la vente de ses machines de lithographie en Chine. Pékin promet une riposte, qui pourrait passer par les terres rares."
+        ],
+        "tags": [
+          "semi-conducteurs",
+          "export",
+          "ASML"
+        ],
+        "source": {
+          "nom": "Next",
+          "url": "https://next.ink/275665/match-act-donald-trump-dit-non-a-une-loi-quil-va-laisser-passer/",
+          "date": "28 déc. 2026"
+        },
+        "image": {
+          "url": "https://next.ink/wp-content/uploads/2024/12/Chine-usa-1024x496.webp",
+          "credit": "Image : Next",
+          "alt": "Illustration Chine – États-Unis"
+        }
+      }
+    ],
+    "bonsplans": [
+      {
+        "id": "bp-epic-monument-valley-3",
+        "titre": "Epic : Monument Valley 3 gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Le 12e jeu mystère de fin d'année est à récupérer avant lundi 28 décembre, 17 h (heure de Paris).",
+        "texte": [
+          "Le jeu de puzzle d'ustwo games, vendu 14,99 $, est offert sur l'Epic Games Store jusqu'au **28 décembre à 17 h** (heure de Paris). Une fois ajouté au compte, il est à toi.",
+          "Les jeux mystères continuent chaque jour jusqu'au 31 décembre ; le prochain est révélé à 17 h."
+        ],
+        "tags": [
+          "Epic",
+          "gratuit"
+        ],
+        "source": {
+          "nom": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Cozy-atmospheric-puzzler-stars-as-post-Christmas-Epic-Games-Store-mystery-free-game.1489465.0.html",
+          "date": "27 déc. 2026"
+        },
+        "image": {
+          "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Epic-Games-Store-reveals-the-12th-free-game-for-this-2026-holiday-season.jpg",
+          "credit": "Image : Notebookcheck",
+          "alt": "Visuel du jeu gratuit Epic"
+        }
+      },
+      {
+        "id": "bp-steam-soldes-hiver",
+        "titre": "Soldes d'hiver Steam : encore une semaine, jusqu'au 4 janvier 19 h",
+        "chapo": "Les soldes ont commencé le 17 décembre et se terminent le lundi 4 janvier 2027 à 19 h (heure de Paris).",
+        "texte": [
+          "Il reste une semaine pour profiter des soldes d'hiver Steam, qui s'achèvent le **4 janvier 2027 à 19 h**, heure de Paris. Pense à la liste de souhaits pour repérer les baisses sur les jeux que tu suis."
+        ],
+        "tags": [
+          "Steam",
+          "soldes"
+        ],
+        "source": {
+          "nom": "Tech Insider",
+          "url": "https://tech-insider.org/steam-winter-sale-2026-ends-jan-4-steam-awards-vote-jan-2/",
+          "date": "18 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "selfhosted"
+  ],
+  "outil": {
+    "nom": "Vim : vérifier ta version et couper les modelines",
+    "description": "En attendant Vim 9.2.1611 dans ta distribution, vérifie ta version et désactive les modelines, la porte d'entrée de CVE-2026-160591.",
+    "commande": "vim --version | head -n 2\necho 'set nomodeline' >> ~/.vimrc",
+    "astuce": "Le numéro de correctif s'affiche sur la ligne « Included patches » : il te faut 1611 ou plus dans la série 9.2. Pense aussi à `/etc/vim/vimrc.local` sur un serveur partagé.",
+    "lien": "https://securityonline.info/vim-9-2-1611-fixes-6-command-execution-flaws/"
+  },
+  "chiffre": {
+    "valeur": "999 713 493",
+    "legende": "requêtes d'exploitation bloquées par Wordfence en un trimestre contre une seule faille du cœur de WordPress",
+    "source": {
+      "nom": "CyberPress",
+      "url": "https://cyberpress.org/wordpress-faces-billion-request-onslaught/"
+    }
+  }
+}
