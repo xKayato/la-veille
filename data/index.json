@@ -1,6 +1,88 @@
 {
- "mis_a_jour": "2026-12-28T08:21:09",
+ "mis_a_jour": "2026-12-29T08:19:09",
  "editions": [
+  {
+   "date": "2026-12-29",
+   "numero": 18,
+   "test": false,
+   "titre_une": "PaperCut : des attaquants enchaînent jusqu'à quatre failles pour prendre la main sur les serveurs d'impression",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-sonicwall-sma1000-kev",
+      "titre": "SonicWall SMA1000 : la CISA ajoute le contournement d'authentification au catalogue KEV"
+     },
+     {
+      "id": "cyber-citrix-cem-fuite",
+      "titre": "Citrix Endpoint Management : un intrus a copié des données clients dans le cloud"
+     },
+     {
+      "id": "cyber-halo2shell-exploitee",
+      "titre": "Halo2Shell : l'exploitation est désormais confirmée sur des HaloPSA auto-hébergés"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-openssh-rapports-ia",
+      "titre": "OpenSSH 10.7 sort, et les rapports de failles générés par IA vont accélérer le rythme"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-open-overleaf",
+      "titre": "Open-OverLeaf : un éditeur LaTeX collaboratif à héberger chez soi"
+     },
+     {
+      "id": "gh-bungee",
+      "titre": "Bungee : un agent de bureau qu'on peut « rembobiner »"
+     },
+     {
+      "id": "gh-edock",
+      "titre": "EDock : un magasin d'applications Docker pour NAS, avec un assistant IA"
+     }
+    ],
+    "jeux": [],
+    "selfhosted": [
+     {
+      "id": "sh-mailcow-sogo",
+      "titre": "mailcow : une faille SOGo exploitée peut ouvrir toutes les boîtes du serveur"
+     },
+     {
+      "id": "sh-ansible-galaxy",
+      "titre": "Ansible Galaxy piraté : le site est hors ligne, révoque son accès à ton GitHub"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-apple-m6-linux",
+      "titre": "Apple M6 : Linux fait jeu égal avec macOS dans les premiers tests"
+     },
+     {
+      "id": "tech-linux-75-graphiques",
+      "titre": "Linux 7.5 : la fusion graphique va de RDNA5 à Crescent Island"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-alien-isolation",
+      "titre": "Epic : Alien: Isolation gratuit jusqu'à aujourd'hui 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "docker compose images : vérifier le vrai tag d'un conteneur"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "1 026 — versions de collections Ansible Galaxy publiées depuis le 7 décembre que StepSecurity a dû recontrôler une à une"
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-28",
    "numero": 17,

@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-29",
+  "numero": 18,
+  "periode": { "debut": "2026-12-28T00:00:00+01:00", "fin": "2026-12-29T08:30:00+01:00" },
+  "genere_le": "2026-12-29T08:32:00+01:00",
+  "tldr": [
+    { "texte": "**PaperCut** : attaques ciblées enchaînant jusqu'à 4 failles pour un RCE, passe en 26.0.8 ou 25.0.15 et cherche les traces.", "rubrique": "cyber" },
+    { "texte": "**mailcow** : une faille SOGo exploitée peut exposer toutes les boîtes du serveur, mets à jour en 2026-12b.", "rubrique": "selfhosted" },
+    { "texte": "**Ansible Galaxy** piraté et hors ligne : révoque l'accès OAuth de Galaxy à ton compte GitHub.", "rubrique": "selfhosted" },
+    { "texte": "**SonicWall SMA1000** entre au catalogue KEV de la CISA, échéance fédérale le 31 décembre.", "rubrique": "cyber" },
+    { "texte": "**Open-OverLeaf** : un éditeur LaTeX collaboratif à héberger soi-même, en une commande Docker.", "rubrique": "github" },
+    { "texte": "**Epic** : Alien: Isolation gratuit jusqu'à aujourd'hui 17 h.", "rubrique": "bonsplans" }
+  ],
+  "une": {
+    "id": "une-papercut-chaine-rce",
+    "rubrique": "cyber",
+    "criticite": "critique",
+    "titre": "PaperCut : des attaquants enchaînent jusqu'à quatre failles pour prendre la main sur les serveurs d'impression",
+    "chapo": "PaperCut publie en urgence les versions 26.0.8 et 25.0.15, qui corrigent sept vulnérabilités dont deux critiques, après une poignée d'attaques ciblées.",
+    "texte": [
+      "L'éditeur de gestion d'impression dit avoir connaissance d'un **petit nombre d'attaques ciblées** qui ont combiné jusqu'à quatre vulnérabilités pour obtenir une exécution de code à distance. Toutes les versions de **PaperCut NG et MF** sous Windows, Linux et macOS sont concernées ; Hive, Pocket, Mobility Print et Print Deploy ne le sont pas.",
+      "Les deux failles critiques (CVSS 4.0 **9,2**) : `CVE-2026-160619`, une désérialisation Java côté MF qui permet un RCE sans authentification, et `CVE-2026-160620`, où un nom d'utilisateur qui se normalise en celui d'un admin hérite de ses droits (NG et MF). Cinq autres failles, notées de 5,9 à 7,5, touchent l'API, les jetons des Release Stations et les scripts de conversion de numéro de carte.",
+      "Selon The Hacker News, l'alerte préalable décrivait ces attaques comme **assistées par IA** et repérées par le laboratoire de sécurité d'Anthropic ; aucun élément public ne dit encore quels modèles ont servi. Les branches 24.x et antérieures ne reçoivent aucun correctif : il faut monter en 26.0.8."
+    ],
+    "pourquoi": "PaperCut est très présent dans les écoles, les universités et les entreprises, et ses serveurs ont déjà été massivement exploités en septembre (au moins 440 instances compromises). L'éditeur prévient que la mise à jour seule n'efface pas une compromission déjà en place.",
+    "action": "Installe 26.0.8 (ou 25.0.15 pour rester en 25.x), coupe tout accès entrant depuis Internet en attendant, puis cherche les indices : comptes inconnus ou imitant un admin, fichiers `.jar` dans `server/lib-ext/`, `server.log` raccourci, connexions sortantes vers 89.124.117[.]240.",
+    "tags": ["CVE-2026-160619", "CVE-2026-160620", "CVSS 9.2", "Exploitée"],
+    "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html", "date": "29 déc. 2026" },
+    "image": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim9AOV9Ds3vDeSAyQIhf64QMoqvnfmgLPKzymlgFXQ73u8RIQNOmz6T-ZMS9z_T1dc6oBy5Byd3kg6dE5dblN6yuBnFkfyK97U614YzJXZFWHKJkoNLzBcE19mPCBzQifIdyXY-m7aRtofe5mQW8KfWCd2QCXyV_DAj4bIYCwNYg4JCftER2XMioL-9Lw/s1600/papercut-exploits.jpg",
+      "credit": "Image : The Hacker News",
+      "alt": "Illustration de l'article sur les failles PaperCut exploitées"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-sonicwall-sma1000-kev",
+        "titre": "SonicWall SMA1000 : la CISA ajoute le contournement d'authentification au catalogue KEV",
+        "chapo": "CVE-2026-152654 touche l'API REST de la console de gestion des appliances SMA 1000 ; les agences fédérales ont jusqu'au 31 décembre pour corriger.",
+        "texte": [
+          "La CISA a ajouté le 28 décembre trois failles exploitées à son catalogue **KEV**, dont `CVE-2026-152654` sur les passerelles d'accès distant **SonicWall SMA 1000**. Le défaut permet de contourner l'authentification de l'API REST de la console d'administration par un chemin alternatif. Le vecteur CVSS publié (réseau, sans privilège ni interaction) correspond à un score de **9,8** selon des trackers tiers.",
+          "Sont touchés les firmwares **12.4.3-03670 et antérieurs** ; des sources secondaires indiquent un correctif en 12.4.3-04052, à confirmer dans l'avis SNWLID-2026-0024. Les deux autres entrées du jour visent Six Apart Movable Type (`CVE-2026-139968`, injection de code) et Rocket Terminal Emulator (`CVE-2026-155261`)."
+        ],
+        "pourquoi": "Un délai de trois jours seulement signale une exploitation jugée sérieuse, et les SMA 1000 sont exposés à Internet par nature.",
+        "criticite": "critique",
+        "tags": ["CVE-2026-152654", "KEV", "SonicWall", "VPN"],
+        "source": { "nom": "Tech Insider", "url": "https://tech-insider.org/sonicwall-sma1000-cve-2026-152654-cisa-kev-3-days-due-dec-31/", "date": "29 déc. 2026" },
+        "image": {
+          "url": "https://tech-insider.org/wp-content/uploads/2026/12/sonicwall-sma1000-cve-2026-152654-cisa-kev-3-days-due-dec-31-gen.webp",
+          "credit": "Image : Tech Insider",
+          "alt": "Illustration de l'article sur SonicWall SMA1000"
+        }
+      },
+      {
+        "id": "cyber-citrix-cem-fuite",
+        "titre": "Citrix Endpoint Management : un intrus a copié des données clients dans le cloud",
+        "chapo": "Entré via une faille d'Apache Axis 1.4 déjà au catalogue KEV, l'attaquant a atteint identifiants de service, bases clients et sauvegardes.",
+        "texte": [
+          "Citrix indique qu'un attaquant a pris le contrôle d'un serveur de son service cloud **Endpoint Management (CEM)** le 24 décembre, puis a copié des données clients : noms, e-mails, numéros de mobile, détails et historique de localisation des appareils, ainsi que les jetons, certificats et identifiants configurés dans le service. La porte d'entrée est `CVE-2026-90436`, une faille d'Apache Axis 1.4 notée 9,8 par la CISA et listée au KEV depuis le 18 novembre.",
+          "Côté cloud, Citrix a corrigé et changé ses propres secrets, mais les clients doivent **renouveler eux-mêmes** clés d'API, jetons Apple VPP/DEP, certificat APNs, comptes AD/Entra liés et mots de passe Wi-Fi ou VPN poussés par politique. Les XenMobile Server sur site doivent passer au hotfix de 10.15 RP15 ou 10.16 RP10."
+        ],
+        "pourquoi": "L'intrusion a eu lieu 36 jours après l'ajout de la faille au KEV : une dépendance abandonnée (Axis 1.x ne sera pas corrigé) suffit à ouvrir un service MDM entier.",
+        "criticite": "elevee",
+        "tags": ["CVE-2026-90436", "Fuite de données", "MDM", "Citrix"],
+        "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html", "date": "29 déc. 2026" },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjzItkgrQdMSEi8Js9QP3v69889qLWwy-3pTdSvsnZcwPSPsSzQs11EUaBsDT0v-Ogdx_nSbYSarPjNqQxf7ZyEA5usfZeiNCPaCKSMh_9M7Om4gc3Be8_R5wWJo2MON8lcyTHcJxW9fNxtUmoafNyXY6GjxSLvUiKQb1qYRuOQ6275M-TO5rkuCBlRko/s1600/citrix-hacks.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur la fuite Citrix"
+        }
+      },
+      {
+        "id": "cyber-halo2shell-exploitee",
+        "titre": "Halo2Shell : l'exploitation est désormais confirmée sur des HaloPSA auto-hébergés",
+        "chapo": "Fait nouveau depuis hier : Halo confirme des attaques réelles contre les serveurs non corrigés, et Huntress compte au moins une organisation touchée.",
+        "texte": [
+          "Hier, l'éditeur avait coupé son cloud par précaution après la publication d'un exploit, sans attaque constatée. Ce lundi, **Halo confirme que Halo2Shell est exploitée** contre des instances **auto-hébergées non corrigées** ; les instances hébergées par Halo sont, elles, à jour. Huntress signale au moins une organisation compromise au 28 décembre.",
+          "La faille n'a toujours pas d'identifiant CVE. L'article publie une liste d'adresses IP utilisées par les attaquants, utile pour fouiller les journaux d'un serveur exposé."
+        ],
+        "criticite": "critique",
+        "tags": ["Halo2Shell", "HaloPSA", "Exploitée", "Pas de CVE"],
+        "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/index.html", "date": "29 déc. 2026" }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-openssh-rapports-ia",
+        "titre": "OpenSSH 10.7 sort, et les rapports de failles générés par IA vont accélérer le rythme",
+        "chapo": "Le projet s'attend à publier plus souvent à court terme, poussé par l'afflux de rapports de sécurité assistés par IA.",
+        "texte": [
+          "OpenSSH 10.7 est disponible depuis le 28 décembre. Phoronix note que la hausse récente des **rapports de sécurité produits avec l'aide d'IA** devrait se traduire par des versions plus fréquentes dans les mois qui viennent, plutôt que d'attendre la prochaine version planifiée pour regrouper les correctifs.",
+          "Le détail des changements de la 10.7 n'a pas pu être vérifié ce matin : consulte les notes de version officielles avant de mettre à jour un serveur, et surveille les paquets de ta distribution."
+        ],
+        "tags": ["OpenSSH", "IA", "Sécurité"],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/news/OpenSSH-10.7-Released", "date": "28 déc. 2026" }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-open-overleaf",
+        "titre": "Open-OverLeaf : un éditeur LaTeX collaboratif à héberger chez soi",
+        "chapo": "Coauteurs illimités, suivi des modifications, historique complet et synchro GitHub, sans abonnement : il suffit d'un conteneur.",
+        "texte": [
+          "Le projet reprend ce que les offres payantes d'Overleaf débloquent (plus de coauteurs, modifications suivies, historique, compilations longues, synchro git) et le rend gratuit, à condition de l'héberger soi-même. Il n'est **ni affilié à Overleaf ni dérivé de son code**.",
+          "L'image Docker embarque TeX Live (environ 3 Go) : `docker run -d -p 127.0.0.1:3210:3210 -v ool-data:/data ghcr.io/hariprashad-ravikumar/open-overleaf`. Un mode mono-utilisateur via `npx` existe aussi si Node.js 22.13+ et TeX sont déjà installés. Idéal pour les rapports d'alternance ou de mémoire."
+        ],
+        "tags": ["LaTeX", "self-hosted", "Docker", "TypeScript"],
+        "github": { "repo": "Hariprashad-Ravikumar/Open-OverLeaf", "etoiles": 32, "langage": "TypeScript", "licence": "MIT", "cree_le": "27/12/2026" },
+        "attention": "Dépôt créé il y a deux jours par un auteur peu connu : garde l'instance derrière ton reverse proxy avec authentification, et sauvegarde le volume de données.",
+        "source": { "nom": "GitHub", "url": "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf", "date": "27 déc. 2026" }
+      },
+      {
+        "id": "gh-bungee",
+        "titre": "Bungee : un agent de bureau qu'on peut « rembobiner »",
+        "chapo": "Tu dictes une tâche, il clique et tape dans tes applis, et chaque étape est notée pour pouvoir tout annuler.",
+        "texte": [
+          "Bungee est un agent open source pour **macOS (Apple Silicon) et Linux sous X11**. Il lit la fenêtre active, agit dans les applications sous tes yeux et enregistre chaque action avant de l'exécuter : la fonction *snap back* remet ensuite les choses dans leur état d'origine.",
+          "Il peut tourner avec un modèle local, pour que rien ne sorte de la machine, ou avec un modèle cloud et ta propre clé. Claude Code, Codex et Antigravity peuvent aussi piloter tes applications à travers lui. Distribué sur npm."
+        ],
+        "tags": ["agent", "Linux", "desktop", "TypeScript"],
+        "github": { "repo": "sherwinvishesh/bungee", "etoiles": 695, "langage": "TypeScript", "licence": "Apache-2.0", "cree_le": "23/12/2026" },
+        "attention": "Dépôt de moins d'une semaine, et un agent qui contrôle clavier et souris a accès à tout ce qui est à l'écran : teste-le dans une session ou une VM dédiée.",
+        "source": { "nom": "GitHub", "url": "https://github.com/sherwinvishesh/bungee", "date": "23 déc. 2026" }
+      },
+      {
+        "id": "gh-edock",
+        "titre": "EDock : un magasin d'applications Docker pour NAS, avec un assistant IA",
+        "chapo": "Tape le nom d'un projet, EDock cherche l'image ou le Compose officiel, le teste dans un environnement isolé puis l'installe en un clic.",
+        "texte": [
+          "Pensé pour les NAS, les serveurs Linux et Docker Desktop, EDock propose des modèles prêts à l'emploi, accepte un Compose collé à la main et sait générer un plan de déploiement à partir d'une simple demande, en fouillant Docker Hub et GitHub. Les projets multi-conteneurs se gèrent depuis la même interface.",
+          "L'interface est en chinois pour l'essentiel ; l'image est publiée sur Docker Hub (`stark324/edock`, version 1.6.1)."
+        ],
+        "tags": ["Docker", "NAS", "self-hosted", "TypeScript"],
+        "github": { "repo": "chqmoon/EDock", "etoiles": 41, "langage": "TypeScript", "licence": "MIT", "cree_le": "23/12/2026" },
+        "attention": "Dépôt récent d'un auteur inconnu, et un gestionnaire de conteneurs a besoin du socket Docker, donc des droits root sur l'hôte : ne l'installe pas sur ton NAS de production sans avoir lu le code.",
+        "source": { "nom": "GitHub", "url": "https://github.com/chqmoon/EDock", "date": "23 déc. 2026" }
+      }
+    ],
+    "jeux": [],
+    "selfhosted": [
+      {
+        "id": "sh-mailcow-sogo",
+        "titre": "mailcow : une faille SOGo exploitée peut ouvrir toutes les boîtes du serveur",
+        "chapo": "La version 2026-12b corrige une lecture de fichiers sans authentification dans le conteneur SOGo ; les 2026-12 et 2026-12a restent vulnérables.",
+        "texte": [
+          "Le projet **mailcow-dockerized** signale des attaques contre une faille de SOGo, sans CVE pour l'instant. Elle permet à n'importe qui de **lire des fichiers du conteneur SOGo sans se connecter**, dont un identifiant maître Dovecot capable d'ouvrir n'importe quelle boîte. Le nombre de serveurs touchés n'est pas connu.",
+          "Piège : versions vulnérables et corrigées affichent toutes deux **SOGo 5.12.14**. La différence est dans les images : `ghcr.io/mailcow/sogo:5.12.14-2` et `dovecot:2.3.21.1-7` sont corrigées, les tags `-1` et `-6` ne le sont pas. Si tu avais défini `DOVECOT_MASTER_PASS` à la main dans `mailcow.conf`, change-le après la mise à jour."
+        ],
+        "pourquoi": "mailcow est l'une des piles mail auto-hébergées les plus répandues en Docker : une boîte mail compromise, c'est la réinitialisation de mot de passe de tous les autres comptes.",
+        "criticite": "critique",
+        "tags": ["mailcow", "SOGo", "Exploitée", "Docker"],
+        "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html", "date": "29 déc. 2026" },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh4BX9q6Jz3hyxZIjIFXE-MRS7Q6RVLKRZcXECjjdgqyTbzWxtxlRWHXUYRoXCrxuyjeWHYDdzX26BQSa75vnjXBUrpTp0BfsN_PQu14r0v4DG-xEpDutPMglLcSMd_CQfnN9UDPSYp84KHLZQG_sqNGn__czMc6tEUSoPhuyHigNYVkL3v-AzksQi2vI/s1600/mailcow.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur la faille SOGo de mailcow"
+        }
+      },
+      {
+        "id": "sh-ansible-galaxy",
+        "titre": "Ansible Galaxy piraté : le site est hors ligne, révoque son accès à ton GitHub",
+        "chapo": "Des collections piégées ont tourné sur les serveurs de Galaxy et visaient la base contenant les jetons OAuth GitHub des utilisateurs.",
+        "texte": [
+          "Le 7 décembre, entre 09:11 et 09:22 UTC, quatorze collections ont été publiées depuis un même espace de noms pour exécuter du code sur le *worker* d'import de Galaxy. Les charges récoltaient variables d'environnement, clés AWS et jetons Kubernetes, puis interrogeaient la base pour extraire **les jetons OAuth GitHub des utilisateurs** et le hash du mot de passe admin. Rien n'établit encore qu'un jeton ait été volé ou utilisé. Galaxy est hors ligne depuis samedi ; Red Hat a désactivé l'option d'import `ansible-doc` et changé ses identifiants.",
+          "StepSecurity a recontrôlé 1 026 versions publiées depuis le 7 décembre : la plupart sont saines, mais neuf remplacements à version identique restent invérifiables, dont `artis3n.tailscale` 1.2.1. Ansible 15.2.0 attend le retour du service."
+        ],
+        "pourquoi": "Beaucoup de homelabs provisionnent leurs serveurs avec des collections Galaxy : une collection altérée s'exécute avec les droits de ton automatisation sur toutes tes machines.",
+        "criticite": "elevee",
+        "tags": ["Ansible", "Supply chain", "OAuth", "GitHub"],
+        "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html", "date": "29 déc. 2026" },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8tTLIBMATrBOc_eBCmr0LFH8q8rBmmXfNJDMssmbq55SMiWBGXrHH1Tlh447GdzD5_KDRSGwnQ7Y9ti6Ah7i4rcQqn5ABHJfKC_-2_CSjFRqUyYEH2Hr8OmUPewh5RP2aaOzbp5f23wfgN_t8dKg_-MloIwEmsdiJ3mudw7uxoMrLYhYLXGFugYThFOM/s1600/ansible.png",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur la compromission d'Ansible Galaxy"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-apple-m6-linux",
+        "titre": "Apple M6 : Linux fait jeu égal avec macOS dans les premiers tests",
+        "chapo": "Phoronix publie le premier comparatif Linux contre macOS sur M6, grâce à la bêta d'Aurora Silicon.",
+        "texte": [
+          "La distribution **Aurora Silicon**, en bêta, prend en charge les puces Apple M1 à M6, là où Asahi Linux s'arrête au M3 et où Gravity Linux vient d'ajouter le M4 en décembre. Phoronix l'a utilisée pour un premier banc d'essai sur M6 et conclut que les performances sous Linux sont **très compétitives** face à macOS."
+        ],
+        "tags": ["Apple Silicon", "Linux", "Benchmark"],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/review/apple-m6-macos-linux", "date": "28 déc. 2026" }
+      },
+      {
+        "id": "tech-linux-75-graphiques",
+        "titre": "Linux 7.5 : la fusion graphique va de RDNA5 à Crescent Island",
+        "chapo": "Les changements DRM fusionnés la semaine dernière couvrent pilotes GPU et accélérateurs IA, dont la future génération RDNA5 d'AMD.",
+        "texte": [
+          "Phoronix récapitule les ajouts graphiques de **Linux 7.5** : prise en charge en cours de RDNA5 côté AMD, de l'accélérateur IA Crescent Island côté Intel, et de divers NPU. Le même jour, Greg Kroah-Hartman a envoyé les mises à jour USB/Thunderbolt (USB4STREAM) et F2FS a gagné la prise en charge des blocs plus petits qu'une page."
+        ],
+        "tags": ["Linux 7.5", "AMD", "RDNA5", "Noyau"],
+        "source": { "nom": "Phoronix", "url": "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics", "date": "28 déc. 2026" }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-alien-isolation",
+        "titre": "Epic : Alien: Isolation gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Le jeu mystère du jour reste à récupérer jusqu'au mardi 29 décembre vers 17 h (heure de Paris).",
+        "texte": [
+          "Après Monument Valley 3, Epic offre **Alien: Isolation** dans le cadre de ses jeux mystères des fêtes. L'offre dure 24 heures et se renouvelle chaque jour à 16:00 UTC, soit **17 h à Paris**. Les cadeaux quotidiens continuent jusqu'au 31 décembre, puis une dernière offre ouvrira du 1er au 7 janvier."
+        ],
+        "tags": ["Epic Games", "Gratuit", "Horreur"],
+        "source": { "nom": "TechARP", "url": "https://techarp.com/gaming/epic-games-free-mystery-games-list-2026", "date": "28 déc. 2026" }
+      }
+    ]
+  },
+  "vides": ["jeux", "regle"],
+  "outil": {
+    "nom": "docker compose images : vérifier le vrai tag d'un conteneur",
+    "description": "Pour mailcow, le numéro de version de SOGo ne suffit pas : c'est le tag de l'image qui dit si tu es corrigé. Cette commande l'affiche service par service.",
+    "commande": "cd /opt/mailcow-dockerized\ndocker compose images sogo-mailcow dovecot-mailcow\n./update.sh",
+    "astuce": "Il te faut `sogo:5.12.14-2` et `dovecot:2.3.21.1-7`. Si tu ne peux pas mettre à jour tout de suite, `SKIP_SOGO=y` dans `mailcow.conf` puis `docker compose up -d` coupe le webmail en attendant.",
+    "lien": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+  },
+  "chiffre": {
+    "valeur": "1 026",
+    "legende": "versions de collections Ansible Galaxy publiées depuis le 7 décembre que StepSecurity a dû recontrôler une à une",
+    "source": { "nom": "The Hacker News", "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" }
+  }
+}
