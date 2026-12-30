@@ -1,6 +1,121 @@
 {
- "mis_a_jour": "2026-12-29T08:19:09",
+ "mis_a_jour": "2026-12-30T08:20:26",
  "editions": [
+  {
+   "date": "2026-12-30",
+   "numero": 19,
+   "test": false,
+   "titre_une": "ConfusedTCP : un ICMP forgé peut faire tomber un serveur Linux, et beaucoup de noyaux restent sans correctif",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-cisa-kev-glpi-nuvalidator",
+      "titre": "CISA : GLPI, CAREL boss et Nu.Validator rejoignent le catalogue KEV"
+     },
+     {
+      "id": "cyber-ui-tars-rce",
+      "titre": "UI-TARS : la faille critique de l'agent IA de ByteDance est exploitée"
+     },
+     {
+      "id": "cyber-google-gemini4-code",
+      "titre": "Google confirme le vol de code de Gemini 4 dans un environnement de test"
+     },
+     {
+      "id": "cyber-wyoming-urgence",
+      "titre": "Wyoming : état d'urgence après des intrusions assistées par IA"
+     },
+     {
+      "id": "cyber-phoenix-contact",
+      "titre": "Phoenix Contact, géant de l'automatisme industriel, touché par une cyberattaque"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-azure-arc-claude",
+      "titre": "Azure Arc : une chaîne de failles trouvée avec un agent de code"
+     },
+     {
+      "id": "ia-cornell-agents-erreurs",
+      "titre": "Agents IA : des erreurs techniques injectées les poussent à des actions risquées"
+     },
+     {
+      "id": "ia-claude-fingerprinting",
+      "titre": "Anthropic retire un module d'empreinte système de ses applis Claude"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-tinydroid",
+      "titre": "tinydroid : un émulateur Android qui tient dans 50 Mo de RAM"
+     },
+     {
+      "id": "gh-fluxdesk",
+      "titre": "FluxDesk : un bureau à distance libre, chiffré, sans compte"
+     },
+     {
+      "id": "gh-openhawk",
+      "titre": "OpenHawk : une alternative légère à PostHog"
+     },
+     {
+      "id": "gh-lux-tty",
+      "titre": "lux-tty : un terminal SSH façon MobaXterm, en Rust"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-awakening-of-mono",
+      "titre": "Awakening of Mono : Shadow of the Colossus devient un portage natif PC"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-tunarr",
+      "titre": "Tunarr : des jetons d'accès récupérables sans authentification"
+     },
+     {
+      "id": "sh-nginx-ui",
+      "titre": "nginx-ui : une SSRF dans le test de santé, corrigée en 2.9.0"
+     },
+     {
+      "id": "sh-proxmenux",
+      "titre": "ProxMenux : injection de commandes root via la destination Borg"
+     },
+     {
+      "id": "sh-2fauth-koillection",
+      "titre": "2FAuth et Koillection : deux autres correctifs à appliquer"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-linux75-ntfs3",
+      "titre": "Linux 7.5 : NTFS3 corrigé, zlib modernisé, mémoire plus rapide"
+     },
+     {
+      "id": "tech-gpu-linux-eoy",
+      "titre": "Fin 2026 : GeForce RTX 50, Radeon RX 9000 et Arc B face à face sous Linux"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-survivalists",
+      "titre": "Epic : The Survivalists gratuit jusqu'à aujourd'hui 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "ss : repérer les services TCP qui écoutent en IPv6"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "48 min — le temps qu'il a fallu au chercheur pour faire planter un serveur nginx Ubuntu 24.04 par défaut avec ConfusedTCP, d'une machine cloud à une autre"
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-29",
    "numero": 18,

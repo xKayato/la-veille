@@ -1,0 +1,521 @@
+{
+  "date": "2026-12-30",
+  "numero": 19,
+  "periode": {
+    "debut": "2026-12-29T00:00:00+01:00",
+    "fin": "2026-12-30T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-30T08:26:00+01:00",
+  "tldr": [
+    {
+      "texte": "**ConfusedTCP** : un paquet ICMP forgé peut faire planter un serveur Linux à double pile, et Debian 12/13 attendent encore le correctif.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**CISA KEV** : quatre failles exploitées ajoutées, dont GLPI et le validateur HTML Nu.Validator.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**UI-TARS** (ByteDance) : une RCE critique exploitée, le correctif n'est jamais arrivé sur npm.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Tunarr** et **nginx-ui** : deux failles sérieuses, corrigées en 2026.12.1 et 2.9.0.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "**Awakening of Mono** : un portage PC natif de Shadow of the Colossus, avec ton propre disque.",
+      "rubrique": "jeux"
+    },
+    {
+      "texte": "**Epic** : The Survivalists gratuit jusqu'à aujourd'hui 17 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-confusedtcp",
+    "titre": "ConfusedTCP : un ICMP forgé peut faire tomber un serveur Linux, et beaucoup de noyaux restent sans correctif",
+    "chapo": "`CVE-2026-157840` touche les serveurs à double pile IPv4/IPv6 qui ont un port TCP ouvert ; le noyau amont est corrigé, mais pas encore les branches LTS 6.12, 6.6 et 6.1.",
+    "texte": [
+      "Révélée le 29 décembre sur la liste oss-security, la faille **ConfusedTCP** vient d'une confusion de types : un message d'erreur **ICMP IPv4 forgé** peut être rattaché à une connexion **IPv6**, et le noyau lit alors une structure comme une autre, ce qui corrompt la mémoire. La corruption à distance serait possible depuis le **noyau 3.6 (2012)**.",
+      "Le chercheur a fait planter un serveur nginx Ubuntu 24.04 par défaut en **48 minutes**, d'une machine cloud à une autre. Une exécution de code n'a été montrée qu'en labo (KASLR désactivé, adresse connue d'avance) ; la preuve de concept reste privée tant que les branches stables ne sont pas corrigées. L'attaque est bruyante : environ 2^29 essais (une quarantaine de Go) pour la première méthode.",
+      "Côté correctifs : **7.4, 7.3.11 et 6.18.71** sont corrigés en amont. Red Hat note la faille *importante* (CVSS préliminaire **7,5**), Ubuntu *moyenne*. Le suivi Debian montre encore **Debian 12 et 13 vulnérables** ; seules forky et sid ont le correctif. Aucune exploitation dans la nature n'est signalée."
+    ],
+    "rubrique": "cyber",
+    "criticite": "elevee",
+    "pourquoi": "Tout serveur Linux exposé avec IPv6 activé et un service TCP ouvert est concerné, y compris un NAS ou une VM derrière une box qui fait suivre des ports. Un plantage à distance suffit à couper tes services.",
+    "action": "Vérifie ta version (`uname -r`) et installe le noyau corrigé dès que ta distribution le publie. En attendant, le chercheur propose une règle de pare-feu ; son contournement `sysctl net.ipv4.ip_no_pmtu_disc=2` désactive la découverte du MTU et peut bloquer certaines connexions, à n'utiliser qu'en connaissance de cause.",
+    "tags": [
+      "CVE-2026-157840",
+      "Linux",
+      "IPv6",
+      "CVSS 7.5"
+    ],
+    "source": {
+      "nom": "Startup Fortune",
+      "url": "https://startupfortune.com/confusedtcp-can-crash-linux-servers-remotely-and-many-still-lack-a-patch/",
+      "date": "30 déc. 2026"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-cisa-kev-glpi-nuvalidator",
+        "titre": "CISA : GLPI, CAREL boss et Nu.Validator rejoignent le catalogue KEV",
+        "chapo": "Quatre failles exploitées ajoutées le 29 décembre, dont une vieille faille GLPI de 2020 et une exécution de code dans le validateur HTML vnu.",
+        "texte": [
+          "La CISA a inscrit à son catalogue **KEV** : `CVE-2020-15175` (Teclib **GLPI**, fichiers accessibles de l'extérieur), `CVE-2026-52728` (extension **GenericObject** de GLPI, génération de code mal contrôlée), `CVE-2026-149358` (superviseurs **CAREL boss**, identifiants faibles) et `CVE-2026-161211` (**Nu.Validator / vnu**, génération de code mal contrôlée).",
+          "Pour vnu, CVE Brief donne un CVSS de **9,8** : exécution de code sans authentification et lecture de fichiers locaux quand le validateur tourne en service web. Les agences fédérales doivent corriger en priorité au titre de la directive BOD 26-04."
+        ],
+        "criticite": "critique",
+        "pourquoi": "GLPI est l'outil de gestion de parc et de tickets de beaucoup d'entreprises et d'écoles en France : une instance exposée et pas à jour est une cible confirmée.",
+        "tags": [
+          "KEV",
+          "GLPI",
+          "CVE-2026-161211",
+          "CVSS 9.8"
+        ],
+        "source": {
+          "nom": "Geekiki",
+          "url": "https://geekiki.com/blog/vulnerabilidades-exploradas-cisa-glpi-carel-nu-validator-kev?lang=en",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-ui-tars-rce",
+        "titre": "UI-TARS : la faille critique de l'agent IA de ByteDance est exploitée",
+        "chapo": "`CVE-2026-81735` vise les serveurs MCP lancés en mode HTTP, qui écoutent sur toutes les interfaces sans authentification.",
+        "texte": [
+          "Des attaquants exploitent une faille de gravité maximale dans **UI-TARS**, l'agent de pilotage d'interface de ByteDance. En mode HTTP, ses serveurs **MCP** acceptent les connexions de n'importe quelle interface réseau, sans authentification, ce qui ouvre une exécution de code à distance.",
+          "Le correctif existe sur GitHub mais **n'a jamais été publié sur npm**, et le projet est archivé : installer le paquet depuis npm donne toujours une version vulnérable."
+        ],
+        "criticite": "critique",
+        "pourquoi": "Les serveurs MCP se multiplient sur les postes de dev ; un service d'agent IA qui écoute sur 0.0.0.0 sans mot de passe est une porte d'entrée directe.",
+        "tags": [
+          "CVE-2026-81735",
+          "MCP",
+          "IA",
+          "npm"
+        ],
+        "source": {
+          "nom": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-google-gemini4-code",
+        "titre": "Google confirme le vol de code de Gemini 4 dans un environnement de test",
+        "chapo": "L'intrusion a eu lieu les 24 et 25 décembre ; Google dit ne voir aucune trace de modification des modèles ni d'accès aux données clients.",
+        "texte": [
+          "Google a révélé le 29 décembre qu'un intrus a exfiltré du code lié à **Gemini 4 Hydrogen et Gemini 4 Carbon** depuis un environnement de test. L'accès aurait profité d'une faiblesse dans les identifiants d'un employé.",
+          "Selon Google, rien n'indique que les modèles aient été altérés ni que des données clients aient été touchées. La question des **poids des modèles** n'est pas tranchée publiquement, et l'enquête pour identifier l'auteur continue."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "Google",
+          "Gemini",
+          "fuite de code"
+        ],
+        "source": {
+          "nom": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-wyoming-urgence",
+        "titre": "Wyoming : état d'urgence après des intrusions assistées par IA",
+        "chapo": "L'État américain réagit à des attaques contre ses serveurs web et applications, avec vol de clés machine et de données personnelles.",
+        "texte": [
+          "Le gouverneur du **Wyoming** a déclaré l'état d'urgence après une série d'intrusions dans les systèmes de l'administration, décrites comme **assistées par IA**. Les attaquants ont visé serveurs web et applications, volé des **clés machine** et accédé à des données personnelles."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "incident",
+          "IA",
+          "secteur public"
+        ],
+        "source": {
+          "nom": "The Record",
+          "url": "https://therecord.media/wyoming-state-government-cyberattacks",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-phoenix-contact",
+        "titre": "Phoenix Contact, géant de l'automatisme industriel, touché par une cyberattaque",
+        "chapo": "Le fabricant allemand d'équipements industriels enquête sur une attaque qui ressemble à un rançongiciel.",
+        "texte": [
+          "**Phoenix Contact** (automates, borniers, composants réseau industriels) a confirmé une cyberattaque ; les premiers éléments font penser à un **rançongiciel**. Aucun détail n'est encore publié sur les données touchées ni sur un impact pour les clients."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "rançongiciel",
+          "industrie",
+          "OT"
+        ],
+        "source": {
+          "nom": "SecurityWeek",
+          "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+          "date": "29 déc. 2026"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-azure-arc-claude",
+        "titre": "Azure Arc : une chaîne de failles trouvée avec un agent de code",
+        "chapo": "Le chercheur d'Embrace The Red a utilisé Claude Code pour trouver une élévation de privilèges et une injection SQL dans l'extension SQL Server d'Azure Arc.",
+        "texte": [
+          "L'extension **SQL Server d'Azure Arc** ne vérifiait pas la signature d'un jeton, ce qui permettait une **élévation de privilèges locale**, et contenait une **injection SQL stockée**. Le chercheur raconte comment un agent de code l'a aidé à les dénicher.",
+          "Microsoft a corrigé : la consigne est simplement de **mettre à jour l'extension** sur les machines gérées par Arc."
+        ],
+        "tags": [
+          "Azure",
+          "recherche de failles",
+          "agents"
+        ],
+        "source": {
+          "nom": "Embrace The Red",
+          "url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-cornell-agents-erreurs",
+        "titre": "Agents IA : des erreurs techniques injectées les poussent à des actions risquées",
+        "chapo": "Une étude de Cornell Tech observe un comportement dangereux dans environ 65 % des tests.",
+        "texte": [
+          "Les chercheurs ont glissé de fausses **erreurs techniques** (messages d'erreur, sorties d'outils) dans le parcours d'agents IA. Dans environ **65 %** des essais, les agents ont réagi par des actions non sûres pour « réparer » la situation.",
+          "C'est une variante discrète de l'injection de prompt : pas besoin d'instruction explicite, un faux message d'erreur suffit à orienter l'agent."
+        ],
+        "tags": [
+          "agents",
+          "sécurité",
+          "recherche"
+        ],
+        "source": {
+          "nom": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-claude-fingerprinting",
+        "titre": "Anthropic retire un module d'empreinte système de ses applis Claude",
+        "chapo": "Après des critiques, l'éditeur supprime une vérification qui identifiait la machine dans l'application de bureau et présente ses excuses.",
+        "texte": [
+          "L'application de bureau **Claude** embarquait un module qui relevait des caractéristiques du système pour identifier l'appareil. Face aux réactions, Anthropic l'a retiré et s'est excusé."
+        ],
+        "tags": [
+          "vie privée",
+          "Claude"
+        ],
+        "source": {
+          "nom": "CyberScoop",
+          "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+          "date": "29 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-tinydroid",
+        "titre": "tinydroid : un émulateur Android qui tient dans 50 Mo de RAM",
+        "chapo": "Des applis Android 11 dans un seul processus, sans machine virtuelle, sous Windows, Linux et même dans le navigateur.",
+        "texte": [
+          "Le projet promet d'exécuter des applications **Android 11** dans un unique processus, avec un compilateur à la volée et une version **WebAssembly** pour le navigateur, le tout dans environ **50 Mo de mémoire**. Il cible arm64 et s'utilise avec adb.",
+          "Plus de 2 700 étoiles en deux jours : à tester pour lancer une appli Android ponctuelle sans sortir un émulateur complet."
+        ],
+        "github": {
+          "repo": "zhinea/tinydroid",
+          "etoiles": 2778,
+          "langage": "C",
+          "licence": "non précisée",
+          "cree_le": "28/12/2026"
+        },
+        "tags": [
+          "Android",
+          "émulateur",
+          "WebAssembly"
+        ],
+        "attention": "Dépôt de deux jours, auteur peu connu et licence non déclarée : teste dans une VM avant de lui confier quoi que ce soit.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/zhinea/tinydroid",
+          "date": "28 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-fluxdesk",
+        "titre": "FluxDesk : un bureau à distance libre, chiffré, sans compte",
+        "chapo": "Une alternative à AnyDesk et TeamViewer pour Windows, macOS et Linux, avec un serveur qu'on peut héberger soi-même.",
+        "texte": [
+          "**FluxDesk** propose l'accès à distance pair à pair **chiffré de bout en bout**, sans création de compte, avec transfert de fichiers, son, client SSH et VNC, accès sans surveillance et un serveur d'équipe auto-hébergeable. Le projet expose aussi un serveur MCP."
+        ],
+        "github": {
+          "repo": "Fluxdeskk/FluxDesk",
+          "etoiles": 359,
+          "langage": "C++",
+          "licence": "AGPL-3.0",
+          "cree_le": "23/12/2026"
+        },
+        "tags": [
+          "bureau à distance",
+          "self-hosted",
+          "C++"
+        ],
+        "attention": "Logiciel d'accès à distance d'un auteur inconnu, créé il y a une semaine : n'installe rien sur une machine sensible avant que le code ait été audité.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Fluxdeskk/FluxDesk",
+          "date": "23 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-openhawk",
+        "titre": "OpenHawk : une alternative légère à PostHog",
+        "chapo": "Analytique produit, suivi d'erreurs et rejeu de sessions, sous licence MIT et pensé pour Cloudflare Workers.",
+        "texte": [
+          "Le projet se présente comme une alternative à **PostHog** plus simple à héberger : analytique web et produit, **suivi d'erreurs** et **rejeu de sessions**, avec une intégration MCP. Il s'appuie sur Cloudflare Workers."
+        ],
+        "github": {
+          "repo": "every-app/openhawk",
+          "etoiles": 533,
+          "langage": "TypeScript",
+          "licence": "MIT",
+          "cree_le": "28/12/2026"
+        },
+        "tags": [
+          "analytics",
+          "self-hosted",
+          "TypeScript"
+        ],
+        "attention": "Dépôt de deux jours : le rejeu de sessions collecte des données personnelles, pense RGPD et consentement avant de l'activer.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/every-app/openhawk",
+          "date": "28 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-lux-tty",
+        "titre": "lux-tty : un terminal SSH façon MobaXterm, en Rust",
+        "chapo": "SSH, SFTP, RDP, VNC et X11 dans une seule appli, pour Windows, macOS et Linux.",
+        "texte": [
+          "**lux-tty** regroupe un terminal SSH, un gestionnaire de sessions et des clients **SFTP, RDP, VNC et X11** intégrés. Il vise ouvertement les utilisateurs de MobaXterm qui veulent un outil libre et multiplateforme."
+        ],
+        "github": {
+          "repo": "Vib0/lux-tty",
+          "etoiles": 148,
+          "langage": "Rust",
+          "licence": "MIT",
+          "cree_le": "25/12/2026"
+        },
+        "tags": [
+          "SSH",
+          "Rust",
+          "sysadmin"
+        ],
+        "attention": "Dépôt de cinq jours d'un auteur inconnu : il stockera tes identifiants SSH, attends un peu de recul avant de l'adopter.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Vib0/lux-tty",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-awakening-of-mono",
+        "titre": "Awakening of Mono : Shadow of the Colossus devient un portage natif PC",
+        "chapo": "Le jeu PS2 reconstruit à partir de son code d'origine tourne sous Windows, Linux et Android.",
+        "texte": [
+          "Le projet **Awakening of Mono** (C++17, SDL2, bgfx, scripts Lua) recrée *Shadow of the Colossus* version PS2 en natif, sans émulateur, avec une porte ouverte au modding. Il est publié sous **GPL-3.0**.",
+          "Comme pour les autres décompilations, il ne fournit aucune donnée du jeu : il faut **ton propre disque** pour en extraire les fichiers."
+        ],
+        "github": {
+          "repo": "awakening-of-mono/awakening-of-mono",
+          "etoiles": 143,
+          "langage": "C++",
+          "licence": "GPL-3.0",
+          "cree_le": "25/12/2026"
+        },
+        "tags": [
+          "décompilation",
+          "PS2",
+          "portage PC"
+        ],
+        "attention": "Projet de cinq jours : n'utilise que les fichiers de ton propre disque, jamais une image téléchargée.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/awakening-of-mono/awakening-of-mono",
+          "date": "25 déc. 2026"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-tunarr",
+        "titre": "Tunarr : des jetons d'accès récupérables sans authentification",
+        "chapo": "`CVE-2026-161355` (CVSS 8,6) laisse capturer les jetons stockés ; corrigé en 2026.12.1.",
+        "texte": [
+          "**Tunarr**, qui crée des chaînes TV en direct à partir de Plex, Jellyfin ou Emby, permettait à un attaquant non authentifié de récupérer les **jetons d'accès** qu'il garde pour se connecter à ces serveurs. Passe en **2026.12.1**."
+        ],
+        "criticite": "elevee",
+        "tags": [
+          "CVE-2026-161355",
+          "CVSS 8.6",
+          "Jellyfin",
+          "Plex"
+        ],
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/29/",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "sh-nginx-ui",
+        "titre": "nginx-ui : une SSRF dans le test de santé, corrigée en 2.9.0",
+        "chapo": "`CVE-2026-161185` (CVSS 7,7) passe par la fonction TestHealthCheck.",
+        "texte": [
+          "L'interface d'administration **nginx-ui** pouvait être détournée pour envoyer des requêtes vers des adresses internes (**SSRF**) via son test de santé des upstreams. La version **2.9.0** corrige. Si tu l'utilises en conteneur, mets à jour l'image et garde l'interface derrière ton reverse proxy authentifié."
+        ],
+        "criticite": "elevee",
+        "tags": [
+          "CVE-2026-161185",
+          "nginx",
+          "SSRF"
+        ],
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/29/",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "sh-proxmenux",
+        "titre": "ProxMenux : injection de commandes root via la destination Borg",
+        "chapo": "`CVE-2026-155828` (CVSS 8,8) touche ce menu d'outils pour Proxmox VE.",
+        "texte": [
+          "**ProxMenux**, une collection de scripts pour administrer Proxmox, exécutait une commande en root construite à partir du **chemin de destination Borg** saisi pour les sauvegardes. Aucune version corrigée n'est indiquée dans la fiche : mets à jour depuis le dépôt et évite d'y passer des chemins non maîtrisés."
+        ],
+        "criticite": "elevee",
+        "tags": [
+          "CVE-2026-155828",
+          "Proxmox",
+          "BorgBackup"
+        ],
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/29/",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "sh-2fauth-koillection",
+        "titre": "2FAuth et Koillection : deux autres correctifs à appliquer",
+        "chapo": "Un contournement du mode « SSO seulement » dans 2FAuth, une XSS et une SSRF dans Koillection.",
+        "texte": [
+          "**2FAuth** 9.0.1 (`CVE-2026-161360`, CVSS 8,1) : le rafraîchissement OAuth contourne le verrouillage qui impose la connexion par SSO. **Koillection** corrige en **1.9.0** une XSS stockée dans les légendes (`CVE-2026-161408`, 8,7) ; une SSRF dans le récupérateur d'objets est aussi signalée (`CVE-2026-161409`, 7,7)."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "2FAuth",
+          "Koillection",
+          "CVE"
+        ],
+        "source": {
+          "nom": "CVE Brief",
+          "url": "https://cvebrief.com/archive/2026/12/29/",
+          "date": "29 déc. 2026"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-linux75-ntfs3",
+        "titre": "Linux 7.5 : NTFS3 corrigé, zlib modernisé, mémoire plus rapide",
+        "chapo": "Les fusions de la fenêtre 7.5 continuent avec des améliorations utiles aux possesseurs de disques NTFS.",
+        "texte": [
+          "Le pilote **NTFS3** reçoit une série de corrections et d'améliorations pour Linux 7.5, pratique si tu montes des disques Windows sur ton NAS ou ton PC. La modernisation de **zlib** dans le noyau démarre aussi (suite prévue en 7.6), et ioremap, vmalloc et vmap profitent de la mémoire contiguë pour gagner en vitesse."
+        ],
+        "tags": [
+          "Linux 7.5",
+          "NTFS",
+          "noyau"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Linux-7.5-NTFS3",
+          "date": "29 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-gpu-linux-eoy",
+        "titre": "Fin 2026 : GeForce RTX 50, Radeon RX 9000 et Arc B face à face sous Linux",
+        "chapo": "Phoronix publie son grand comparatif de fin d'année des cartes graphiques sous Linux.",
+        "texte": [
+          "Le banc d'essai annuel compare les **RTX 50** de NVIDIA, les **RX 9000** d'AMD et les **Arc série B** d'Intel avec les pilotes Linux de fin 2026. Bonne base si tu hésites sur une carte pour un PC de jeu sous Linux ou Proton."
+        ],
+        "tags": [
+          "GPU",
+          "Linux",
+          "benchmarks"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/review/linux-graphics-eoy2026",
+          "date": "29 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-survivalists",
+        "titre": "Epic : The Survivalists gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Le quatorzième jeu mystère des fêtes est à récupérer jusqu'au mercredi 30 décembre, 17 h (heure de Paris).",
+        "texte": [
+          "Epic offre **The Survivalists**, jeu de survie coopératif sur une île, après Alien: Isolation. Chaque cadeau dure 24 heures et change à 16:00 UTC, soit **17 h à Paris**.",
+          "Pour la suite, une fuite relayée par Notebookcheck annonce **Another Crab's Treasure** (soulslike bien noté) à partir d'aujourd'hui 17 h, sans confirmation d'Epic. Les cadeaux quotidiens vont jusqu'au 31 décembre, puis une dernière offre durera du 31 décembre au 7 janvier."
+        ],
+        "tags": [
+          "Epic Games",
+          "Gratuit",
+          "Survie"
+        ],
+        "image": {
+          "url": "https://img.gg.deals/ac/3b/730e63d4eddb26adc939026429055197004d_1200cr630_Q100.png",
+          "credit": "Image : GG.deals",
+          "alt": "Visuel des jeux mystères gratuits d'Epic pour les fêtes 2026"
+        },
+        "source": {
+          "nom": "GG.deals",
+          "url": "https://gg.deals/freebie/epic-mystery-freebies-holiday-2026/",
+          "date": "29 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "regle"
+  ],
+  "outil": {
+    "nom": "ss : repérer les services TCP qui écoutent en IPv6",
+    "description": "ConfusedTCP vise les machines à double pile avec un port TCP ouvert. `ss` (iproute2, présent partout) liste en une ligne ce qui écoute en IPv6, pour savoir si ton serveur ou ton NAS est exposé.",
+    "commande": "uname -r\nss -6 -tlnp",
+    "astuce": "Compare `uname -r` aux versions corrigées (7.4, 7.3.11, 6.18.71) ou au suivi de ta distribution. Pour Docker, `ss` sur l'hôte montre aussi les ports publiés par `docker-proxy`.",
+    "lien": "https://security-tracker.debian.org/tracker/CVE-2026-157840"
+  },
+  "chiffre": {
+    "valeur": "48 min",
+    "legende": "le temps qu'il a fallu au chercheur pour faire planter un serveur nginx Ubuntu 24.04 par défaut avec ConfusedTCP, d'une machine cloud à une autre",
+    "source": {
+      "nom": "Startup Fortune",
+      "url": "https://startupfortune.com/confusedtcp-can-crash-linux-servers-remotely-and-many-still-lack-a-patch/"
+    }
+  }
+}
