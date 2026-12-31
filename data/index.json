@@ -1,6 +1,109 @@
 {
- "mis_a_jour": "2026-12-30T08:20:26",
+ "mis_a_jour": "2026-12-31T08:18:37",
  "editions": [
+  {
+   "date": "2026-12-31",
+   "numero": 20,
+   "test": false,
+   "titre_une": "P-256 et Ed25519 : le NIST avancerait leur retraite à fin 2027 après les découvertes des IA",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-citrix-netscaler",
+      "titre": "Citrix NetScaler : une campagne massive exploite le contournement d'authentification"
+     },
+     {
+      "id": "cyber-zoho-fuite",
+      "titre": "Zoho confirme un vol de données clients via deux comptes d'employés"
+     },
+     {
+      "id": "cyber-apache-syncope",
+      "titre": "La fondation Apache piratée via une démo publique de Syncope"
+     },
+     {
+      "id": "cyber-p7-iphone",
+      "titre": "P7 : des milliers d'iPhone infectés, avec des serveurs cachés dans des logos"
+     },
+     {
+      "id": "cyber-rpg-stealer",
+      "titre": "RPG Stealer : un faux updater Chrome pour macOS vise aussi Claude Code et Copilot"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-halopsa-numa",
+      "titre": "HaloPSA : des attaquants assistés par IA abusaient de l'API 24 jours avant Halo2Shell"
+     },
+     {
+      "id": "ia-gnu-hurd",
+      "titre": "GNU Hurd reçoit ses premières contributions écrites avec l'IA"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-smooth",
+      "titre": "Smooth : une barre des tâches et un menu Démarrer en verre pour Windows 11"
+     },
+     {
+      "id": "gh-pocketnt",
+      "titre": "PocketNT : des programmes Windows sur Android, sans machine virtuelle"
+     },
+     {
+      "id": "gh-pontella",
+      "titre": "Pontella : emprunter les écrans, le clavier et la souris d'un autre PC sur le réseau"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-infamous-port",
+      "titre": "inFAMOUS (PS3) devient un jeu PC natif par recompilation statique"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-unifi-os",
+      "titre": "UniFi OS : Ubiquiti corrige 10 failles, dont trois critiques"
+     },
+     {
+      "id": "sh-hago",
+      "titre": "hago : Home Assistant réécrit en Go, en un seul binaire"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-nouveau-nvk",
+      "titre": "Nouveau + NVK atteignent environ 60 % des performances du pilote NVIDIA"
+     },
+     {
+      "id": "tech-nvidia-vaapi",
+      "titre": "NVIDIA publie un pilote VA-API libre bâti sur Vulkan Video"
+     },
+     {
+      "id": "tech-linux75-dentry",
+      "titre": "Linux 7.5 : jusqu'à 4,2 fois mieux grâce aux compteurs de dentry"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-crab",
+      "titre": "Epic : Another Crab's Treasure gratuit jusqu'à aujourd'hui 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "ssh-keygen et ssh -Q : faire l'inventaire de ses clés SSH"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "9 337 — boîtiers Citrix NetScaler sondés le 24 décembre par une seule campagne visant la faille CVE-2026-19490"
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-30",
    "numero": 19,

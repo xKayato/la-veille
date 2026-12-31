@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-31",
+  "numero": 20,
+  "periode": {
+    "debut": "2026-12-30T00:00:00+01:00",
+    "fin": "2026-12-31T08:30:00+01:00"
+  },
+  "genere_le": "2026-12-31T08:25:00+01:00",
+  "tldr": [
+    {
+      "texte": "**P-256 et Ed25519** : le NIST avancerait leur mise au rebut à fin 2027 pour les nouvelles signatures, huit ans plus tôt que prévu.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Citrix NetScaler** : une campagne massive vise `CVE-2026-19490` (CVSS 9.3), 94 sessions obtenues en quelques secondes.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**UniFi OS** : Ubiquiti corrige 10 failles dont trois critiques de contournement d'authentification. Mets à jour ta passerelle.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "**Zoho** et la **fondation Apache** confirment chacun une intrusion, par ingénierie sociale et par une démo publique.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**inFAMOUS** (PS3) devient un portage PC natif par recompilation statique, à partir de ta propre copie.",
+      "rubrique": "jeux"
+    },
+    {
+      "texte": "**Epic** : Another Crab's Treasure gratuit jusqu'à 17 h, puis le dernier jeu mystère de l'année, gardé une semaine.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-nist-p256-ed25519",
+    "rubrique": "cyber",
+    "criticite": "elevee",
+    "titre": "P-256 et Ed25519 : le NIST avancerait leur retraite à fin 2027 après les découvertes des IA",
+    "chapo": "Après un mois d'alertes de la NSA et de la CISA, le calendrier de sortie de la cryptographie à courbes elliptiques se resserre brutalement : huit ans de moins que prévu.",
+    "texte": [
+      "Selon The Hacker News (31 décembre), le **NIST** a classé **P-256** et **Ed25519** comme dépréciés et ne les autorisera plus pour de *nouvelles* signatures ni de nouveaux échanges de clés après le **31 décembre 2027**, soit huit ans plus tôt que le plan qu'il avait présenté fin octobre. Les signatures existantes restent vérifiables, et ces dates ne s'imposent à un système qu'à travers les lois, contrats ou référentiels de conformité qui reprennent la recommandation.",
+      "Ce virage conclut un mois agité : début décembre, la **NSA**, la **CISA** et le bureau cyber de la Maison-Blanche ont relayé des découvertes faites par des laboratoires d'IA touchant certaines cryptographies en service, et la NSA a demandé d'accélérer la migration vers le post-quantique. Le 3 décembre, **Chrome** a annoncé qu'il ne ferait plus confiance aux clés d'autorité de certification **ECDSA P-256** à partir du **15 mars 2027**.",
+      "Aucun détail public ne prouve à ce jour que P-256 est « cassé » : les éditeurs ont gardé les travaux confidentiels et la CISA parle d'une menace ni immédiate ni généralisée. Mais la direction est claire : algorithmes post-quantiques **ML-KEM** et **ML-DSA**, échange de clés hybride `X25519MLKEM768`, et inventaire de toutes les clés à longue durée de vie.",
+      "Pour un homelab, les premières concernées sont les clés **SSH ed25519**, les certificats d'une PKI interne en P-256 et les signatures de code ou de paquets. Rien ne casse demain, mais 2027 arrive vite."
+    ],
+    "pourquoi": "Ed25519 est la clé SSH par défaut de presque tout le monde et P-256 signe une grande partie du web : c'est la plus grosse migration cryptographique depuis l'abandon de SHA-1.",
+    "action": "Fais l'inventaire : `ls ~/.ssh/*.pub`, certificats internes (Traefik, step-ca), clés de signature. Vérifie que ton OpenSSH propose l'échange de clés hybride post-quantique (`ssh -Q kex | grep mlkem`) et note les clés à renouveler en 2027.",
+    "tags": [
+      "P-256",
+      "Ed25519",
+      "NIST",
+      "post-quantique",
+      "ML-KEM"
+    ],
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "date": "31 déc. 2026"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-citrix-netscaler",
+        "titre": "Citrix NetScaler : une campagne massive exploite le contournement d'authentification",
+        "criticite": "critique",
+        "chapo": "Plus de 9 000 boîtiers scannés pour `CVE-2026-19490`, corrigée depuis août, et 94 ont rendu une session valide.",
+        "texte": [
+          "SOCRadar a observé le 24 décembre une campagne qui a sondé **9 337** points d'accès NetScaler pour `CVE-2026-19490` (CVSS **9.3**), un contournement d'authentification touchant les boîtiers configurés en passerelle (VPN SSL, ICA Proxy…) ou en serveur virtuel AAA. **94** d'entre eux ont renvoyé un cookie de session valide, en l'espace de quelques secondes.",
+          "Le correctif existe depuis le **19 août 2026** et la faille figure déjà au catalogue KEV de la CISA : un boîtier encore vulnérable aujourd'hui est à considérer comme compromis."
+        ],
+        "pourquoi": "Les NetScaler sont la porte d'entrée de nombreux réseaux d'entreprise et une cible favorite des rançongiciels.",
+        "tags": [
+          "CVE-2026-19490",
+          "CVSS 9.3",
+          "KEV",
+          "Citrix"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-zoho-fuite",
+        "titre": "Zoho confirme un vol de données clients via deux comptes d'employés",
+        "criticite": "elevee",
+        "chapo": "Des attaquants ont piégé deux salariés par ingénierie sociale et copié des fiches clients.",
+        "texte": [
+          "L'éditeur indique que ni les mots de passe, ni les jetons, ni les données bancaires n'ont été touchés. En revanche, noms, coordonnées, adresses d'entreprise et détails d'abonnements, de factures et de contrats ont pu être copiés ; le nombre de clients concernés n'est pas publié.",
+          "Ce type de fuite nourrit surtout du **hameçonnage ciblé** : méfie-toi des fausses factures Zoho dans les semaines qui viennent."
+        ],
+        "tags": [
+          "Zoho",
+          "fuite",
+          "ingénierie sociale"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+          "date": "31 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-apache-syncope",
+        "titre": "La fondation Apache piratée via une démo publique de Syncope",
+        "criticite": "elevee",
+        "chapo": "Une instance de démonstration exposait des identifiants administrateur et a ouvert la voie à des systèmes internes et des sauvegardes.",
+        "texte": [
+          "L'intrus a exploité `CVE-2026-149407`, qui permet d'exécuter des commandes sur le serveur, pour atteindre certains systèmes internes et des **sauvegardes** de l'Apache Software Foundation. L'intrusion a été repérée le 8 décembre.",
+          "La fondation assure que le **code source et les versions publiées** des projets n'ont pas été modifiés, mais ne dit pas si des données ont été copiées."
+        ],
+        "pourquoi": "Une démo publique oubliée avec des identifiants admin : exactement l'erreur qu'on fait aussi sur un homelab.",
+        "tags": [
+          "Apache",
+          "Syncope",
+          "CVE-2026-149407"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-p7-iphone",
+        "titre": "P7 : des milliers d'iPhone infectés, avec des serveurs cachés dans des logos",
+        "criticite": "surveiller",
+        "chapo": "iVerify décrit un voleur de données présent dans plus de 90 pays, qui lit ses adresses de contrôle dans des images de marques.",
+        "texte": [
+          "La liste des serveurs de commande est dissimulée dans des logos Nike, Facebook et Telegram hébergés dans **25** espaces de stockage cloud. Le maliciel est relié à un kit d'exploitation dérivé de **DarkSword**.",
+          "Garde ton iPhone à jour : les kits de ce type visent des failles déjà corrigées sur les versions récentes d'iOS."
+        ],
+        "tags": [
+          "iPhone",
+          "iOS",
+          "stéganographie"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-rpg-stealer",
+        "titre": "RPG Stealer : un faux updater Chrome pour macOS vise aussi Claude Code et Copilot",
+        "criticite": "surveiller",
+        "chapo": "Jamf Threat Labs décrit un voleur qui récupère mots de passe, portefeuilles crypto et identifiants d'outils de code IA.",
+        "texte": [
+          "Le chargeur était signé avec un identifiant développeur qu'Apple a depuis révoqué. Outre les mots de passe des navigateurs, il cible les identifiants de **Claude Code**, **Codex** et **GitHub Copilot**, et peut ouvrir des sessions de navigateur cachées (HVNC).",
+          "Rappel : Chrome se met à jour tout seul, aucune page web ne doit te demander d'installer une « mise à jour »."
+        ],
+        "tags": [
+          "macOS",
+          "infostealer",
+          "IA"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+          "date": "30 déc. 2026"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-halopsa-numa",
+        "titre": "HaloPSA : des attaquants assistés par IA abusaient de l'API 24 jours avant Halo2Shell",
+        "chapo": "Fait nouveau sur le dossier Halo2Shell : Lupovis a retrouvé une activité pilotée par un agent IA dès le 3 décembre.",
+        "texte": [
+          "Selon Lupovis, une opération utilisant le harnais d'agent IA **Numa** a créé des tickets anonymes via l'API de HaloPSA le 3 décembre, **24 jours** avant la divulgation publique de Halo2Shell (traitée ici le 29 décembre). Les requêtes se présentaient comme des « évaluations autorisées ».",
+          "C'est un indice de plus que des agents automatisés repèrent et testent des surfaces d'attaque avant même la publication des failles."
+        ],
+        "tags": [
+          "HaloPSA",
+          "Halo2Shell",
+          "agent IA"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+          "date": "31 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-gnu-hurd",
+        "titre": "GNU Hurd reçoit ses premières contributions écrites avec l'IA",
+        "chapo": "Le rapport trimestriel du micro-noyau GNU note aussi qu'il tourne désormais sur trois systèmes d'init.",
+        "texte": [
+          "Le rapport d'activité du troisième trimestre 2026 de **GNU Hurd** mentionne l'arrivée de contributions assistées par IA, un sujet qui divise encore les projets libres. Le Hurd fonctionne désormais avec **trois systèmes d'init** différents.",
+          "Même les projets les plus discrets du libre voient arriver les agents de code : la question de leur acceptation se pose partout."
+        ],
+        "tags": [
+          "GNU Hurd",
+          "IA",
+          "libre"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/GNU-Hurd-Q3-2026",
+          "date": "30 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-smooth",
+        "titre": "Smooth : une barre des tâches et un menu Démarrer en verre pour Windows 11",
+        "chapo": "Un remplaçant complet de la barre des tâches, du menu Démarrer, d'Alt+Tab et des réglages rapides, écrit en Rust.",
+        "texte": [
+          "La barre est découpée en « îlots » (applis, météo, mémoire, GPU, réseau, activité GitHub…) qu'on réorganise à la souris, avec une pastille centrale qui s'agrandit pour la musique ou les notifications. Le tout est dessiné par le compositeur de Windows, sans moteur de navigateur ni service en arrière-plan.",
+          "Encore en version **0.7** : la commande `smooth --try` le lance à côté de la barre normale sans rien modifier."
+        ],
+        "github": {
+          "repo": "fursonek/smooth",
+          "etoiles": 13550,
+          "langage": "Rust",
+          "licence": "GPL-3.0",
+          "cree_le": "24/12/2026"
+        },
+        "tags": [
+          "Windows 11",
+          "Rust",
+          "personnalisation"
+        ],
+        "attention": "Dépôt d'une semaine, auteur peu connu, et il remplace le shell Windows : commence par `smooth --try`.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/fursonek/smooth",
+          "date": "24 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-pocketnt",
+        "titre": "PocketNT : des programmes Windows sur Android, sans machine virtuelle",
+        "chapo": "Un noyau NT en espace utilisateur qui charge les vrais programmes et DLL Windows, y compris x64 via le traducteur Prism.",
+        "texte": [
+          "Le code ARM64 tourne directement sur le processeur du téléphone ; les programmes x86 et x64 passent par **Prism**, le traducteur fourni avec Windows 11 pour Arm. La version **0.5.2** ajoute Direct3D 9 sur le GPU du téléphone, et des préversions Linux et macOS existent.",
+          "Il faut fournir ses propres fichiers Windows : le projet ne les distribue pas."
+        ],
+        "github": {
+          "repo": "everettjf/PocketNT",
+          "etoiles": 3618,
+          "langage": "C++",
+          "licence": "GPL-3.0",
+          "cree_le": "26/12/2026"
+        },
+        "tags": [
+          "Android",
+          "Windows",
+          "ARM64"
+        ],
+        "attention": "Dépôt de moins d'une semaine : installe l'APK uniquement depuis les releases officielles du dépôt.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/everettjf/PocketNT",
+          "date": "26 déc. 2026"
+        }
+      },
+      {
+        "id": "gh-pontella",
+        "titre": "Pontella : emprunter les écrans, le clavier et la souris d'un autre PC sur le réseau",
+        "chapo": "Un KVM logiciel libre pour Windows, Linux et macOS, chiffré en TLS 1.3, sans compte ni cloud.",
+        "texte": [
+          "Pontella partage écrans, clavier, souris, caméra et son entre machines du réseau local, avec la vidéo. Il gère **Wayland** nativement et propose des paquets pour Windows, Ubuntu et Arch.",
+          "Toujours en développement (0.3.2) : une alternative à surveiller à Barrier ou Input Leap si tu jongles entre un PC fixe et un portable."
+        ],
+        "github": {
+          "repo": "paell0/pontella",
+          "etoiles": 120,
+          "langage": "C++",
+          "licence": "GPL-3.0",
+          "cree_le": "27/12/2026"
+        },
+        "tags": [
+          "KVM",
+          "Wayland",
+          "Qt"
+        ],
+        "attention": "Dépôt récent d'un auteur peu connu : il prend la main sur clavier et souris, teste-le d'abord entre deux machines de test.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/paell0/pontella",
+          "date": "27 déc. 2026"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-infamous-port",
+        "titre": "inFAMOUS (PS3) devient un jeu PC natif par recompilation statique",
+        "chapo": "Le premier inFAMOUS tourne sous Windows et Linux sans émulateur, jusqu'en 4K avec DLSS, FSR et visée à la souris.",
+        "texte": [
+          "Le programme d'installation recompile **ta propre copie** du jeu PS3 sur ton PC pour en faire un exécutable natif. Le portage annonce le 21:9 et 32:9, n'importe quelle fréquence d'images, la prise en charge des manettes et une compatibilité avec les processeurs sans AVX2 ; une version Linux et Steam Deck est proposée.",
+          "Rappel : il faut posséder le jeu et extraire ses fichiers toi-même, le dépôt n'en fournit aucun."
+        ],
+        "github": {
+          "repo": "SamiEnazi/infamous-port",
+          "etoiles": 112,
+          "langage": "C",
+          "licence": "MIT",
+          "cree_le": "29/12/2026"
+        },
+        "tags": [
+          "recompilation",
+          "PS3",
+          "Linux"
+        ],
+        "attention": "Dépôt de deux jours d'un auteur inconnu : télécharge uniquement depuis ses releases et analyse l'archive.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/SamiEnazi/infamous-port",
+          "date": "29 déc. 2026"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-unifi-os",
+        "titre": "UniFi OS : Ubiquiti corrige 10 failles, dont trois critiques",
+        "criticite": "critique",
+        "chapo": "Passerelles, routeurs et pare-feu UniFi sont concernés par des contournements d'authentification notés jusqu'à 9.6.",
+        "texte": [
+          "Les trois failles critiques sont `CVE-2026-162355` (CVSS **9.6**), `CVE-2026-162356` (**9.6**) et `CVE-2026-162357` (**9.0**), cette dernière liée à l'isolation des sessions et permettant de contourner l'authentification. Aucune exploitation n'est signalée pour l'instant.",
+          "Si ton réseau maison tourne sur une UDM, une passerelle Cloud ou un UniFi OS Server, applique la mise à jour depuis la console et n'expose pas l'interface d'administration sur Internet."
+        ],
+        "pourquoi": "La passerelle est la pièce la plus exposée d'un homelab : une prise de contrôle ouvre tout le réseau derrière.",
+        "tags": [
+          "Ubiquiti",
+          "UniFi",
+          "CVE-2026-162355",
+          "CVSS 9.6"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "sh-hago",
+        "titre": "hago : Home Assistant réécrit en Go, en un seul binaire",
+        "chapo": "Une réimplémentation de Home Assistant Core qui reprend ta configuration existante et l'interface officielle.",
+        "texte": [
+          "`hago` lit les dossiers `/config` existants (YAML, `.storage`, modèles Jinja2, base du recorder) et parle les API WebSocket, REST et Auth de Home Assistant, avec l'interface officielle embarquée. Il suit la version **2026.12.4** et revendique moins de 150 Mo de RAM et une charge processeur divisée par dix.",
+          "Avant tout essai, `hago check-config <dossier>` indique si ta configuration est compatible. À tester sur une copie, pas sur ta domotique de production."
+        ],
+        "github": {
+          "repo": "gonzalop/hago",
+          "etoiles": 11,
+          "langage": "Go",
+          "licence": "Apache-2.0",
+          "cree_le": "26/12/2026"
+        },
+        "tags": [
+          "Home Assistant",
+          "Go",
+          "domotique"
+        ],
+        "attention": "Projet de quelques jours, non officiel : travaille sur une copie de ta configuration.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/gonzalop/hago",
+          "date": "26 déc. 2026"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-nouveau-nvk",
+        "titre": "Nouveau + NVK atteignent environ 60 % des performances du pilote NVIDIA",
+        "chapo": "Le bilan de fin d'année de Phoronix compare la pile libre au pilote propriétaire R620 sur RTX 50 et RTX 40.",
+        "texte": [
+          "Sur les cartes **Blackwell** (RTX 50) et **Ada** (RTX 40), le duo noyau Nouveau + pilote Vulkan Mesa **NVK** plafonne autour de 60 % des performances du pilote NVIDIA R620.",
+          "Pour jouer sous Linux avec une GeForce, le pilote propriétaire reste nettement devant ; la pile libre progresse mais n'est pas encore une option pour le jeu exigeant."
+        ],
+        "tags": [
+          "NVIDIA",
+          "Mesa",
+          "Linux"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/review/nvidia-nouveau-eoy2026",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-nvidia-vaapi",
+        "titre": "NVIDIA publie un pilote VA-API libre bâti sur Vulkan Video",
+        "chapo": "Le décodage vidéo matériel via VA-API, utilisé par Firefox ou ffmpeg, passe par les interfaces Vulkan Video.",
+        "texte": [
+          "NVIDIA a développé une implémentation **VA-API** open source qui s'appuie sur **Vulkan Video**. Sous Linux, beaucoup d'applications attendent VA-API pour l'accélération matérielle, alors que NVIDIA privilégiait jusqu'ici ses propres interfaces.",
+          "Utile notamment pour le décodage vidéo dans les navigateurs et pour le transcodage dans Jellyfin ou Plex."
+        ],
+        "tags": [
+          "NVIDIA",
+          "VA-API",
+          "Vulkan"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan",
+          "date": "30 déc. 2026"
+        }
+      },
+      {
+        "id": "tech-linux75-dentry",
+        "titre": "Linux 7.5 : jusqu'à 4,2 fois mieux grâce aux compteurs de dentry",
+        "chapo": "Des correctifs de passage à l'échelle fusionnés en fin de fenêtre de développement.",
+        "texte": [
+          "Les modifications sur les compteurs de références des **dentry** (le cache des noms de fichiers du noyau) affichent jusqu'à **4,2 fois** de gain dans les tests. Linux 7.5 apporte aussi jusqu'à 5 fois plus de débit en lecture pour **Ceph**.",
+          "Gains surtout visibles sur les machines à beaucoup de cœurs et les charges riches en accès fichiers."
+        ],
+        "tags": [
+          "Linux 7.5",
+          "noyau",
+          "performances"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts",
+          "date": "30 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-crab",
+        "titre": "Epic : Another Crab's Treasure gratuit jusqu'à aujourd'hui 17 h",
+        "chapo": "Le soulslike sous-marin d'Aggro Crab est offert, puis place au dernier jeu mystère des fêtes.",
+        "texte": [
+          "**Another Crab's Treasure** (29,99 $ d'habitude) est à récupérer sur l'Epic Games Store jusqu'au **31 décembre à 17 h** (heure de Paris). C'est le dernier cadeau quotidien de l'opération.",
+          "Le jeu mystère révélé à **17 h** aujourd'hui restera gratuit une semaine, jusqu'au **7 janvier 2027**, avant le retour au rythme hebdomadaire."
+        ],
+        "image": {
+          "url": "https://comicbook.com/wp-content/uploads/sites/4/2024/12/Epic-Games-Store-1.jpg?resize=2000,1125",
+          "credit": "Image : ComicBook",
+          "alt": "Logo de l'Epic Games Store"
+        },
+        "tags": [
+          "Epic",
+          "gratuit",
+          "PC"
+        ],
+        "source": {
+          "nom": "ComicBook",
+          "url": "https://comicbook.com/gaming/news/epic-games-store-launcher-egs-free-game-december-30-2026/",
+          "date": "30 déc. 2026"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "regle"
+  ],
+  "outil": {
+    "nom": "ssh-keygen et ssh -Q : faire l'inventaire de ses clés SSH",
+    "description": "Avec la dépréciation annoncée d'Ed25519 et de P-256, commence par savoir quelles clés tu utilises et si ton OpenSSH propose déjà l'échange de clés post-quantique.",
+    "commande": "for f in ~/.ssh/*.pub; do ssh-keygen -l -f \"$f\"; done\nssh -Q kex | grep -i mlkem",
+    "astuce": "La première commande affiche la taille, l'empreinte et le type (ED25519, ECDSA, RSA) de chaque clé publique. Si la seconde ne renvoie rien, ton OpenSSH est trop ancien pour l'échange hybride `mlkem768x25519-sha256` (OpenSSH 9.9 et plus).",
+    "lien": "https://man.openbsd.org/ssh-keygen"
+  },
+  "chiffre": {
+    "valeur": "9 337",
+    "legende": "boîtiers Citrix NetScaler sondés le 24 décembre par une seule campagne visant la faille CVE-2026-19490",
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+    }
+  }
+}
