@@ -5,7 +5,7 @@
     "debut": "2026-12-31T00:00:00+01:00",
     "fin": "2027-01-01T08:30:00+01:00"
   },
-  "genere_le": "2027-01-01T08:24:00+01:00",
+  "genere_le": "2027-01-01T08:17:00+01:00",
   "tldr": [
     {
       "texte": "**ZeroTier** piraté via une 0-day de son ancienne console : recréez vos réseaux hébergés chez eux.",
@@ -44,7 +44,7 @@
       "ZeroTier a changé tous ses secrets, corrigé la faille et redéployé de nouveaux serveurs. Restent **hors de cause**, selon lui : les serveurs racine, les **contrôleurs auto-hébergés**, le client ZeroTier One, le protocole et le contenu chiffré qui transite sur les réseaux."
     ],
     "pourquoi": "ZeroTier est très utilisé en homelab pour joindre son NAS ou ses conteneurs depuis l'extérieur : une machine ajoutée en douce à ton réseau virtuel se retrouve sur ton LAN.",
-    "action": "Si ton réseau est géré sur my.zerotier.com : recrée-le et migre tes appareils, réinitialise et réenrôle la double authentification, puis vérifie la liste des membres, des administrateurs et des routes. Un contrôleur auto-hébergé n'est pas concerné.",
+    "action": "Si ton réseau est géré par le contrôleur hébergé de ZeroTier (Central) : recrée-le et migre tes appareils, réinitialise et réenrôle la double authentification, puis vérifie la liste des membres, des administrateurs et des routes. Un contrôleur auto-hébergé n'est pas concerné.",
     "tags": [
       "ZeroTier",
       "0-day",
