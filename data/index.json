@@ -1,6 +1,93 @@
 {
- "mis_a_jour": "2026-12-31T08:18:37",
+ "mis_a_jour": "2027-01-01T08:18:33",
  "editions": [
+  {
+   "date": "2027-01-01",
+   "numero": 21,
+   "test": false,
+   "titre_une": "ZeroTier piraté via une 0-day : les réseaux hébergés chez eux sont à recréer",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-trellix-hx",
+      "titre": "Trellix HX : trois failles enchaînées pour prendre la main sans compte"
+     },
+     {
+      "id": "cyber-vcenter-papercut-kev",
+      "titre": "vCenter et PaperCut : les failles corrigées en décembre sont désormais exploitées"
+     },
+     {
+      "id": "cyber-github-actions",
+      "titre": "GitHub Actions : une faille du plan de contrôle corrigée en urgence"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-crypto-nsa-cisa",
+      "titre": "Cryptographie et découvertes des IA : Washington publie la liste des urgences"
+     },
+     {
+      "id": "ia-anthropic-attaque",
+      "titre": "Anthropic a aussi repoussé une attaque, après le vol du code de Gemini 4"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-trapman",
+      "titre": "Trapman : un labyrinthe sans fin pour piéger les agents d'attaque IA"
+     },
+     {
+      "id": "gh-toysrust",
+      "titre": "ToysRust : les utilitaires PowerToys réécrits en Rust, en un seul processus"
+     },
+     {
+      "id": "gh-second-seat",
+      "titre": "second-seat : deux joueurs sur le même PC Windows 11, chacun son écran"
+     },
+     {
+      "id": "gh-system-lens",
+      "titre": "SystemLens : comprendre ce que fait son PC Windows, avec aperçu et annulation"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-wnfp",
+      "titre": "Wine Native File Picker : les vraies boîtes de dialogue Linux dans Wine et Proton"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-bloodstat",
+      "titre": "Bloodstat : une alternative à PostHog en un seul binaire de 2 Mo"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-android-pq-tls",
+      "titre": "Android passe au TLS post-quantique et se méfie de P-256"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-epic-payday3",
+      "titre": "Epic : PAYDAY 3 gratuit jusqu'au jeudi 7 janvier, 17 h"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "openssl s_client -groups : tester le TLS post-quantique d'un serveur"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "8 — failles activement exploitées ajoutées d'un coup au catalogue KEV de la CISA (Trellix HX, vCenter, PaperCut), dont six à corriger avant le 2 janvier"
+     }
+    ]
+   }
+  },
   {
    "date": "2026-12-31",
    "numero": 20,

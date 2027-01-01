@@ -1,0 +1,437 @@
+{
+  "date": "2027-01-01",
+  "numero": 21,
+  "periode": {
+    "debut": "2026-12-31T00:00:00+01:00",
+    "fin": "2027-01-01T08:30:00+01:00"
+  },
+  "genere_le": "2027-01-01T08:24:00+01:00",
+  "tldr": [
+    {
+      "texte": "**ZeroTier** piraté via une 0-day de son ancienne console : recréez vos réseaux hébergés chez eux.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "La CISA ajoute **8 failles exploitées** (Trellix HX, vCenter, PaperCut) au KEV, échéance dès demain.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "GitHub a corrigé en urgence une faille du plan de contrôle d'**Actions**, sans action requise.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "NSA, CISA et NIST classent DSA et les groupes DH 22 à 24 comme **à remplacer immédiatement**.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "Android passe à l'échange de clés post-quantique **X25519MLKEM768** en TLS 1.3.",
+      "rubrique": "tech"
+    },
+    {
+      "texte": "**PAYDAY 3** gratuit sur Epic jusqu'au jeudi 7 janvier, 17 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-zerotier",
+    "rubrique": "selfhosted",
+    "criticite": "critique",
+    "titre": "ZeroTier piraté via une 0-day : les réseaux hébergés chez eux sont à recréer",
+    "chapo": "Des attaquants sont restés quatre jours dans l'infrastructure de ZeroTier et ont pu approcher les clés des contrôleurs hébergés.",
+    "texte": [
+      "ZeroTier a révélé qu'une faille encore inconnue (**0-day** présumée) de sa plateforme *Legacy Central* a permis une intrusion du **18 au 22 décembre 2026**. Les attaquants ont touché le réseau interne, des bases de données, une partie des données de facturation et peut-être des dépôts de code. Aucune CVE n'a été publiée et le nombre de clients touchés n'est pas communiqué.",
+      "Le point sensible : les intrus auraient pu accéder aux **clés des contrôleurs hébergés par ZeroTier**, qui servent à modifier la configuration d'un réseau, par exemple pour y ajouter une machine. L'éditeur dit ne pas avoir de preuve que ces clés ont été lues, mais ne peut pas l'exclure.",
+      "ZeroTier a changé tous ses secrets, corrigé la faille et redéployé de nouveaux serveurs. Restent **hors de cause**, selon lui : les serveurs racine, les **contrôleurs auto-hébergés**, le client ZeroTier One, le protocole et le contenu chiffré qui transite sur les réseaux."
+    ],
+    "pourquoi": "ZeroTier est très utilisé en homelab pour joindre son NAS ou ses conteneurs depuis l'extérieur : une machine ajoutée en douce à ton réseau virtuel se retrouve sur ton LAN.",
+    "action": "Si ton réseau est géré sur my.zerotier.com : recrée-le et migre tes appareils, réinitialise et réenrôle la double authentification, puis vérifie la liste des membres, des administrateurs et des routes. Un contrôleur auto-hébergé n'est pas concerné.",
+    "tags": [
+      "ZeroTier",
+      "0-day",
+      "VPN",
+      "homelab"
+    ],
+    "image": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKwIBLoVFPJQfW-Txeu4HEKZ0ieC2oBKZ0VlVUgDAtxZPtKfxiKN8KKqzTnp4snEHaKuxqkRpGvI7LupC99XHoTUagF8y0UaRpwwkqPccxIxEukWY4jWYjX9Gfde6gnIftp6kzVhmkqV8Vr3mqxj53sxUr_xtsVZWohBVyfva0gpbMfVzZgGUR9YelNEWZ/s1600/zero.jpg",
+      "credit": "Image : The Hacker News",
+      "alt": "Illustration de l'article sur l'intrusion chez ZeroTier"
+    },
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "date": "31 déc. 2026"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-trellix-hx",
+        "criticite": "critique",
+        "titre": "Trellix HX : trois failles enchaînées pour prendre la main sans compte",
+        "chapo": "La CISA confirme l'exploitation d'une chaîne qui mène à l'exécution de code sur la console de la solution EDR de Trellix.",
+        "texte": [
+          "Trois failles de la console **Trellix HX** entrent au catalogue KEV : deux contournements d'authentification (`CVE-2026-107101`, via un en-tête Host forgé, et `CVE-2026-107105`, qui permet de déposer des fichiers dans le dossier des mises à jour de contenu), tous deux notés **9.2**, et une SSRF dans un point d'accès de génération de PDF non authentifié, `CVE-2026-13403`, notée **10.0**.",
+          "Enchaînées, elles donnent l'exécution de code sans identifiants. Trellix avait indiqué début décembre qu'elles avaient servi comme 0-day contre un petit nombre de clients ; les correctifs datent du 7 décembre. Échéance fédérale américaine : **2 janvier 2027**."
+        ],
+        "pourquoi": "Une console EDR compromise donne une vue et souvent un levier sur tout le parc qu'elle protège.",
+        "tags": [
+          "CVE-2026-13403",
+          "CVSS 10.0",
+          "KEV",
+          "Trellix"
+        ],
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTq-onfBza4MAOVAg05MLtcZU5PkIxwRYlaIul8_TW487RJ5UqR_8aj8bQKoJ-qKRAtMYtcxJBEohflLpI9a3UcUcFZDxbNms5H-a-oalcsQzxZWEm30SRhlDS7h3VND1Lp7EjmxY1WPWmanbwkMc9nHOgPNuEmHByFfewqjx6tBEXD-f5pd85IpHgq7e4/s1600/vm-tre-paper.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur les failles ajoutées au catalogue KEV"
+        },
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+          "date": "31 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-vcenter-papercut-kev",
+        "criticite": "elevee",
+        "titre": "vCenter et PaperCut : les failles corrigées en décembre sont désormais exploitées",
+        "chapo": "Troisième faille vCenter exploitée en deux mois, et quatre failles PaperCut officiellement au KEV après les attaques signalées cette semaine.",
+        "texte": [
+          "`CVE-2026-149566` (CVSS **7.2**) est une injection de commandes dans le flux *sendmail* de **VMware vCenter** ; elle demande un accès administrateur. Broadcom l'a corrigée le 17 décembre (vCenter **9.1.2.0100**, **9.0.2.0400** et **8.0 U3n**, sans contournement possible) et ne disait alors rien d'une exploitation. C'est la troisième faille vCenter ajoutée au KEV en deux mois.",
+          "**Fait nouveau pour PaperCut**, dont nous parlions le 29 décembre : la CISA inscrit quatre failles de PaperCut NG/MF au KEV, dont `CVE-2026-94182` (9.3, jeton d'authentification obtenu sans compte) et `CVE-2026-160619` (9.2, désérialisation, MF seulement). Échéance au 2 janvier pour ces deux-là, au 13 janvier pour les deux autres."
+        ],
+        "pourquoi": "Ces deux logiciels sont présents dans beaucoup d'entreprises, et les serveurs PaperCut exposés sur Internet sont déjà attaqués.",
+        "tags": [
+          "CVE-2026-149566",
+          "CVE-2026-94182",
+          "KEV",
+          "vCenter",
+          "PaperCut"
+        ],
+        "source": {
+          "nom": "SecurityWeek",
+          "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+          "date": "31 déc. 2026"
+        }
+      },
+      {
+        "id": "cyber-github-actions",
+        "criticite": "surveiller",
+        "titre": "GitHub Actions : une faille du plan de contrôle corrigée en urgence",
+        "chapo": "Le correctif a ralenti Actions le 30 décembre ; GitHub dit qu'aucune action n'est demandée aux utilisateurs.",
+        "texte": [
+          "GitHub a traité un problème de sécurité dans le **plan de contrôle** d'Actions qui aurait pu permettre de compromettre certains workflows. Ni CVE ni détail technique pour l'instant, et aucune exploitation n'est évoquée. Le déploiement du correctif a provoqué des retards au démarrage des jobs (runners hébergés et auto-hébergés) le 30 décembre.",
+          "Le directeur technique de GitHub affirme que la correction est terminée et qu'Actions fonctionne normalement. Un rapport détaillé est promis, sans date."
+        ],
+        "pourquoi": "Les pipelines CI/CD manipulent des secrets de déploiement : un rapport détaillé dira si des journaux sont à relire.",
+        "tags": [
+          "GitHub Actions",
+          "CI/CD",
+          "supply chain"
+        ],
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhR84uk7_7F9BI0Fzr16wLLGmmOUPgYYXLMRaYYb6ECnOxQtLhmvx37-61pcXj-ZsWiEgD4OrvNCDgKtVOeiyGujk1ixvq0645vU-CyRGaYb0i3La3EHpPh-VNp2FhEH6S21utGDlcxI0-Ct3rmwC7xOpFj25A_TphjTvvmD1zMi1aZwRkkhQ4E6cpsn9dG/s1600/github-actions-flaw.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur la faille de GitHub Actions"
+        },
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+          "date": "31 déc. 2026"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-crypto-nsa-cisa",
+        "criticite": "elevee",
+        "titre": "Cryptographie et découvertes des IA : Washington publie la liste des urgences",
+        "chapo": "Après le calendrier du NIST vu hier, NSA, CISA, NIST, ODNI et ONCD disent quoi remplacer en premier.",
+        "texte": [
+          "**Ce qui a changé depuis hier** : la déclaration commune des agences américaines classe trois familles comme à traiter **immédiatement** : DSA, les groupes Diffie-Hellman dépréciés (groupes IKE **22, 23 et 24**) et la cryptographie à couplages sur courbes elliptiques. P-256, Ed25519 et les autres courbes de corps premier (hors P-384 et P-521) passent en transition accélérée.",
+          "Le texte attribue le risque à des découvertes mathématiques de laboratoires d'IA américains, sans les nommer ni décrire d'attaque sur un système réel. Ordre conseillé : d'abord les trois familles urgentes, puis séparer ce qui *signe* en P-256/Ed25519 (coupure fin 2027) de ce qui se contente de *vérifier*, et viser ML-KEM et ML-DSA ou SLH-DSA."
+        ],
+        "pourquoi": "Les groupes DH 22 à 24 traînent encore dans des configurations VPN IPsec : c'est un audit faisable dès maintenant.",
+        "tags": [
+          "NIST",
+          "ML-KEM",
+          "post-quantique",
+          "Ed25519"
+        ],
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQbqt77OhwCGxuGimqJlbPN53vt-v2XsTxhqGXnD-Q8VLt0t56h8IKxSKkxucGI9prjoeYzuQR_8t_Hq4JPpihiyiHw9EYHum6yFeMTxHwKAAT44DcgY_CmY9vz-vlBxgzX1PInzRSIKEivj0yyTtczOT_kR3KenR1cFrxGuj6aC0bjGF8vSXSJ9UO2LE/s1600/nsa-2.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur l'avis des agences américaines"
+        },
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+          "date": "31 déc. 2026"
+        }
+      },
+      {
+        "id": "ia-anthropic-attaque",
+        "titre": "Anthropic a aussi repoussé une attaque, après le vol du code de Gemini 4",
+        "chapo": "Selon Reuters, les tentatives d'intrusion ont été bloquées et aucune donnée ni aucun modèle n'a été dérobé.",
+        "texte": [
+          "Anthropic a détecté et bloqué des tentatives d'intrusion dans ses systèmes. D'après l'article, ni code source, ni données de clients ou d'employés, ni poids de modèles n'ont été touchés. Dario Amodei a reconnu l'incident et fait de la sécurité la priorité de la nouvelle année.",
+          "Le contexte : Google a confirmé que du code de Gemini 4 avait été volé les 24 et 25 décembre dans un environnement de test, et Mistral a signalé en novembre un incident sur des bacs à sable Vibe. Rien ne dit encore si un même acteur est derrière ces attaques."
+        ],
+        "tags": [
+          "Anthropic",
+          "Google",
+          "laboratoires IA"
+        ],
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzs3XHq0IhYwcT0H6_jH-BB8VhjiBQk84lWMgaCLjsN17LEw2HJq_nsZ7OZO2yjLehV5Ivn3b7lEYb8NenP80p5U8IzGYl1VAfwRU1MiuVgPwAEW4IKYSXwan5cJMaDOyDau2FIZ9fuy8eGE1QJz8QAISWvbK1FCCmN02GC9s9r4ymSR5QrXyFmvbTWD1l/s1600/claude-ai-attack.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur la tentative d'attaque contre Anthropic"
+        },
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+          "date": "31 déc. 2026"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-trapman",
+        "titre": "Trapman : un labyrinthe sans fin pour piéger les agents d'attaque IA",
+        "chapo": "Un pot de miel qui fait perdre du temps et des jetons aux agents offensifs, en leur donnant toujours une piste de plus.",
+        "texte": [
+          "Trapman simule le réseau d'une entreprise de fret inventée. Chaque service laisse fuiter un indice (une adresse, un jeton peu privilégié, une note) qui ouvre un service de plus, **sans fin**. Il n'y a ni shell ni vrai système derrière : c'est un pot de miel à faible interaction qui sert de *tarpit*.",
+          "Il tourne avec **Node 20** et rien d'autre, sans dépendance ni connexion sortante, et propose un tableau de bord des visiteurs. Cloudflare n'est nécessaire que pour l'exposer publiquement."
+        ],
+        "tags": [
+          "honeypot",
+          "sécurité",
+          "agents IA"
+        ],
+        "github": {
+          "repo": "colombo-77/Trapman",
+          "etoiles": 1535,
+          "langage": "JavaScript",
+          "licence": "Apache-2.0",
+          "cree_le": "28/12/2026"
+        },
+        "attention": "Dépôt créé il y a quelques jours : à tester sur une machine isolée avant de l'exposer.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/colombo-77/Trapman",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "gh-toysrust",
+        "titre": "ToysRust : les utilitaires PowerToys réécrits en Rust, en un seul processus",
+        "chapo": "42 outils, les mêmes raccourcis et fichiers de réglages, pour quelques mégaoctets de mémoire.",
+        "texte": [
+          "ToysRust reprend les utilitaires de **PowerToys** en Rust et lit leurs fichiers de réglages : on ferme l'un, on ouvre l'autre. Le projet annonce **3,6 Mo** de mémoire avec 15 utilitaires actifs contre 255 Mo pour PowerToys, un seul processus en arrière-plan et 6 Mo sur disque.",
+          "Il vise Windows 11 x64 et ARM64 et existe en 16 langues, dont le français. Ces chiffres sont ceux du projet, non vérifiés."
+        ],
+        "tags": [
+          "Windows",
+          "Rust",
+          "PowerToys"
+        ],
+        "github": {
+          "repo": "iagoesteevezz/toysRust",
+          "etoiles": 236,
+          "langage": "Rust",
+          "licence": "MIT",
+          "cree_le": "27/12/2026"
+        },
+        "attention": "Auteur inconnu et dépôt de moins d'une semaine : un outil qui capte clavier et presse-papiers mérite de lire le code avant d'installer un binaire.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/iagoesteevezz/toysRust",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "gh-second-seat",
+        "titre": "second-seat : deux joueurs sur le même PC Windows 11, chacun son écran",
+        "chapo": "Une alternative libre à ASTER qui s'appuie sur les sessions enfants intégrées à Windows.",
+        "texte": [
+          "Chaque personne a son écran, son clavier, sa souris, son son et son compte Windows, avec **une seule carte graphique** et sans pilote ni fichier système modifié. L'outil utilise les *child sessions* de Windows et fait passer l'image, l'entrée et le son par des chemins plus rapides que le Bureau à distance local.",
+          "Environ 1 700 lignes de code, publiées « telles quelles » ; le fichier FINDINGS.md qui détaille ce que les auteurs ont découvert est sans doute le plus instructif."
+        ],
+        "tags": [
+          "Windows 11",
+          "multiseat",
+          "C#"
+        ],
+        "github": {
+          "repo": "cziberpv/second-seat",
+          "etoiles": 294,
+          "langage": "C#",
+          "licence": "MIT",
+          "cree_le": "26/12/2026"
+        },
+        "attention": "Dépôt très récent d'un auteur peu connu.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/cziberpv/second-seat",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "gh-system-lens",
+        "titre": "SystemLens : comprendre ce que fait son PC Windows, avec aperçu et annulation",
+        "chapo": "Un tableau de bord local qui explique processus, services et stockage en langage clair.",
+        "texte": [
+          "SystemLens lance **12 vérifications** (plantages, santé des disques, pression mémoire, écran sous sa fréquence maximale…) et montre pour chacune ce qui a été vu et comment le vérifier soi-même. Il suit aussi processeur, mémoire, disques, GPU et réseau sur 24 heures, et analyse un disque pour trouver les plus gros fichiers et les doublons.",
+          "Tout reste sur la machine, sans compte ni télémétrie. Chaque changement est prévisualisé et annulable ; les auteurs préviennent que les builds ne sont pas signées."
+        ],
+        "tags": [
+          "Windows",
+          "diagnostic",
+          "C#"
+        ],
+        "github": {
+          "repo": "Itskorrah/system-lens",
+          "etoiles": 439,
+          "langage": "C#",
+          "licence": "Apache-2.0",
+          "cree_le": "27/12/2026"
+        },
+        "attention": "Builds non signées d'un auteur inconnu, et l'outil peut déplacer des fichiers : sauvegarde d'abord.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Itskorrah/system-lens",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-wnfp",
+        "titre": "Wine Native File Picker : les vraies boîtes de dialogue Linux dans Wine et Proton",
+        "chapo": "Les jeux et logiciels Windows ouvrent enfin le sélecteur de fichiers de ton bureau au lieu de celui de Wine.",
+        "texte": [
+          "WNFP remplace les fenêtres *Ouvrir*, *Enregistrer* et *Choisir un dossier* de Wine par celles du bureau via **XDG Desktop Portal**, et « Ouvrir dans l'Explorateur » lance le gestionnaire de fichiers Linux. Il suffit de préfixer la commande par `wnfp` (ou `wnfp %command%` dans les options de lancement Steam).",
+          "Il s'installe sans root et s'appuie sur **Bubblewrap** pour superposer ses fichiers à ceux de Wine, le temps d'une application. Version **0.2.0 bêta**, testée seulement sous Arch ; Ubuntu 24.04 et plus récent bloque ce mécanisme."
+        ],
+        "tags": [
+          "Wine",
+          "Proton",
+          "Linux"
+        ],
+        "github": {
+          "repo": "Camstraps/wine-native-file-picker",
+          "etoiles": 74,
+          "langage": "C",
+          "licence": "LGPL-2.1",
+          "cree_le": "25/12/2026"
+        },
+        "attention": "Projet en bêta d'un auteur inconnu, créé il y a une semaine.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/Camstraps/wine-native-file-picker",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-bloodstat",
+        "titre": "Bloodstat : une alternative à PostHog en un seul binaire de 2 Mo",
+        "chapo": "Analytique produit auto-hébergée, compatible avec le SDK PostHog, qui tient dans un processus et un dossier.",
+        "texte": [
+          "Bloodstat reprend les usages de **PostHog** (pages vues, événements, replays de sessions, entonnoirs, feature flags, tests A/B, requêtes SQL) et se branche en changeant deux lignes du SDK existant. Les données restent dans un dossier local, avec une copie possible vers son propre Postgres.",
+          "Le projet annonce 4 Mo de mémoire au repos face aux ~50 conteneurs d'un PostHog auto-hébergé ; des chiffres de l'auteur, à vérifier. Il est écrit dans un langage récent, Blood."
+        ],
+        "tags": [
+          "analytics",
+          "PostHog",
+          "auto-hébergement"
+        ],
+        "github": {
+          "repo": "ogentoai/bloodstat",
+          "etoiles": 257,
+          "langage": "JavaScript",
+          "licence": "MIT",
+          "cree_le": "31/12/2026"
+        },
+        "attention": "Créé le 31 décembre par un auteur inconnu ; l'installation passe par un `curl | sh` : lis le script avant, ou teste dans un conteneur.",
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/ogentoai/bloodstat",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-android-pq-tls",
+        "titre": "Android passe au TLS post-quantique et se méfie de P-256",
+        "chapo": "L'échange de clés hybride X25519MLKEM768 devient le choix par défaut en TLS 1.3 sur Android 12 et plus.",
+        "texte": [
+          "Google déploie **X25519MLKEM768** (X25519 combiné à ML-KEM-768) comme échange de clés préféré en TLS 1.3 sur les appareils Android 12+ compatibles, avec repli sur P-384, X25519 puis P-256. Android ajoute aussi ML-DSA et prévoit de retirer sa confiance aux autorités publiques en ECDSA **P-256** peu après la bascule de Chrome du **15 mars 2027**.",
+          "Pour les développeurs : vérifier que serveurs, CDN et équilibreurs gèrent un ClientHello sur plusieurs paquets, éviter les chaînes de certificats en P-256, ne pas épingler de racine et mettre à jour OkHttp, Cronet et Conscrypt."
+        ],
+        "tags": [
+          "Android",
+          "TLS 1.3",
+          "ML-KEM"
+        ],
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4kBDc1L0uVWQcckRU5kBguwkkiYcZHGaSCRpElmkmdkR9wgzD6qlUCFQywVDQEdlSbVqZCtrNrU_56KmizjvaPNDdcYMEyj8mrPWDcGX8FFi3UglUdw-KV67l33U6pnZz3F_YaiQGCoFNyfw_ymU4lA0sAE6_SGGXOofoq64aVHcZlGMUKrs11rDhzcGJ/s1600/android-google.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de l'article sur le TLS post-quantique d'Android"
+        },
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+          "date": "31 déc. 2026"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-epic-payday3",
+        "titre": "Epic : PAYDAY 3 gratuit jusqu'au jeudi 7 janvier, 17 h",
+        "chapo": "Le dernier jeu mystère des fêtes sur l'Epic Games Store est un FPS de braquage en coopération.",
+        "texte": [
+          "**PAYDAY 3** est à récupérer gratuitement sur l'Epic Games Store jusqu'au **jeudi 7 janvier 2027 à 17 h** (heure de Paris, 10 h heure du Centre américain selon GameRant). Une fois ajouté au compte, il reste acquis.",
+          "C'est le 16e et dernier cadeau de l'opération de fin d'année ; Epic reprend ensuite son rythme d'un jeu gratuit par semaine."
+        ],
+        "tags": [
+          "Epic Games",
+          "gratuit",
+          "FPS"
+        ],
+        "image": {
+          "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Epic-Games-Store-final-mystery-game-revealed.jpg",
+          "credit": "Image : Notebookcheck",
+          "alt": "Visuel de l'offre PAYDAY 3 sur l'Epic Games Store"
+        },
+        "source": {
+          "nom": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Epic-Games-Store-reveals-final-mystery-free-game-of-the-holiday-season-and-it-s-a-co-op-first-person-shooter.1493157.0.html",
+          "date": "1 janv. 2027"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "regle"
+  ],
+  "outil": {
+    "nom": "openssl s_client -groups : tester le TLS post-quantique d'un serveur",
+    "description": "Avec OpenSSL 3.5 ou plus récent, on peut forcer l'échange de clés hybride X25519MLKEM768 pour voir si un serveur (ton reverse proxy Traefik, par exemple) le négocie, comme le fera bientôt Android.",
+    "commande": "openssl s_client -connect exemple.fr:443 -groups X25519MLKEM768 -brief </dev/null",
+    "astuce": "Si la poignée de main échoue, le serveur ne gère pas encore ML-KEM. OpenSSL 3.0 (Ubuntu 24.04) ne connaît pas ce groupe : utilise une image récente, par exemple un conteneur Alpine à jour.",
+    "lien": "https://docs.openssl.org/3.5/man1/openssl-s_client/"
+  },
+  "chiffre": {
+    "valeur": "8",
+    "legende": "failles activement exploitées ajoutées d'un coup au catalogue KEV de la CISA (Trellix HX, vCenter, PaperCut), dont six à corriger avant le 2 janvier",
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+    }
+  }
+}
