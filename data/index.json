@@ -1,6 +1,117 @@
 {
- "mis_a_jour": "2027-01-01T08:18:39",
+ "mis_a_jour": "2027-01-02T08:18:49",
  "editions": [
+  {
+   "date": "2027-01-02",
+   "numero": 22,
+   "test": false,
+   "titre_une": "d0wnp0ur : des iPhone piratés en visitant un site web, sans le moindre clic",
+   "rubriques": {
+    "cyber": [
+     {
+      "id": "cyber-zapier-fuite",
+      "titre": "Zapier : un compte interne volé ouvre l'accès aux données clients"
+     },
+     {
+      "id": "cyber-halopsa-kev",
+      "titre": "HaloPSA : Halo2Shell entre au catalogue KEV, échéance le 3 janvier"
+     },
+     {
+      "id": "cyber-apple-boringssl-outil",
+      "titre": "Apple : un outil public intercepte le HTTPS des appareils non mis à jour"
+     },
+     {
+      "id": "cyber-fbi-shinyhunters",
+      "titre": "Piratage du FBI : au moins 100 000 personnes exposées"
+     }
+    ],
+    "ia": [
+     {
+      "id": "ia-anthropic-sift",
+      "titre": "Claude : des titres de conversations envoyés par erreur à un prestataire antifraude"
+     },
+     {
+      "id": "ia-rotsquatting-agents",
+      "titre": "AGENTS.md et CLAUDE.md : des paquets fantômes que n'importe qui peut réserver"
+     },
+     {
+      "id": "ia-omplocker",
+      "titre": "OMPLocker : un rançongiciel piloté par des agents IA sous supervision humaine"
+     }
+    ],
+    "github": [
+     {
+      "id": "gh-tinydroid",
+      "titre": "Tinydroid : des apps Android sur PC, sans machine virtuelle"
+     },
+     {
+      "id": "gh-pxechamp",
+      "titre": "PXEChamp : installer n'importe quel PC par le réseau, depuis le navigateur"
+     },
+     {
+      "id": "gh-tameng",
+      "titre": "Tameng : SIEM, agent et pare-feu applicatif dans un seul binaire"
+     }
+    ],
+    "jeux": [
+     {
+      "id": "jeux-gunrun-metal-slug",
+      "titre": "GunRun : les Metal Slug recompilés en programmes PC natifs"
+     },
+     {
+      "id": "jeux-felix86",
+      "titre": "Felix86 27.01 : les jeux x86-64 sur RISC-V jusqu'à 83 % du natif"
+     }
+    ],
+    "selfhosted": [
+     {
+      "id": "sh-forgejo-cve",
+      "titre": "Forgejo : une faille CVSS 9.9 des workflows, exploitée sur Codeberg"
+     },
+     {
+      "id": "sh-openssh-10-7",
+      "titre": "OpenSSH 10.7 : un nombre record de correctifs"
+     }
+    ],
+    "tech": [
+     {
+      "id": "tech-steam-linux-44",
+      "titre": "Steam : Linux termine 2026 à 4,4 %"
+     },
+     {
+      "id": "tech-linux-75-wifi",
+      "titre": "Linux 7.5 durcit le Wi-Fi contre les points d'accès malveillants"
+     },
+     {
+      "id": "tech-windows-pilotes-whcp",
+      "titre": "Windows : les pilotes devront passer par WHCP à partir de mi-2027"
+     }
+    ],
+    "regle": [],
+    "bonsplans": [
+     {
+      "id": "bp-gog-annas-quest",
+      "titre": "GOG : Anna's Quest gratuit jusqu'à aujourd'hui 15 h"
+     },
+     {
+      "id": "bp-prime-space-marine",
+      "titre": "Prime Gaming : Space Marine Master Crafted Edition jusqu'au 6 janvier"
+     }
+    ],
+    "outil": [
+     {
+      "id": "r-outil",
+      "titre": "ssh-audit"
+     }
+    ],
+    "chiffre": [
+     {
+      "id": "r-chiffre",
+      "titre": "36 M$ — dérobés sur Bittensor (environ 229 000 TAO) via une faille d'une bibliothèque de migration post-quantique corrigée mais pas appliquée ; environ 91 000 TAO récupérés"
+     }
+    ]
+   }
+  },
   {
    "date": "2027-01-01",
    "numero": 21,

@@ -1,0 +1,534 @@
+{
+  "date": "2027-01-02",
+  "numero": 22,
+  "periode": {
+    "debut": "2027-01-01T00:00:00+01:00",
+    "fin": "2027-01-02T08:30:00+01:00"
+  },
+  "genere_le": "2027-01-02T08:18:49+01:00",
+  "tldr": [
+    {
+      "texte": "**d0wnp0ur** : un kit d'exploitation pirate les iPhone sous iOS 27.0 à 27.2.1 par simple visite d'un site compromis. Mettez à jour.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Zapier** : un compte interne volé a exposé des données clients, et les secrets collés dans les Webhooks ou Code steps sont à renouveler.",
+      "rubrique": "cyber"
+    },
+    {
+      "texte": "**Forgejo** : une faille CVSS 9.9 des workflows, déjà exploitée sur Codeberg, est corrigée en v15.0.15 et v17.0.5.",
+      "rubrique": "selfhosted"
+    },
+    {
+      "texte": "Anthropic reconnaît avoir envoyé les **titres de conversations** Claude à un prestataire antifraude pendant plus de deux ans.",
+      "rubrique": "ia"
+    },
+    {
+      "texte": "**GunRun** recompile les Metal Slug en programmes PC natifs (avec vos propres fichiers).",
+      "rubrique": "jeux"
+    },
+    {
+      "texte": "GOG offre **Anna's Quest** jusqu'à aujourd'hui 15 h.",
+      "rubrique": "bonsplans"
+    }
+  ],
+  "une": {
+    "id": "une-d0wnp0ur-ios",
+    "rubrique": "cyber",
+    "titre": "d0wnp0ur : des iPhone piratés en visitant un site web, sans le moindre clic",
+    "chapo": "Un kit d'exploitation bâti à partir d'exploits publics vise les iPhone et iPad restés sous iOS 27.0 à 27.2.1 pour voler cookies, trousseau et presse-papiers.",
+    "texte": [
+      "Les chercheurs d'**iVerify** et de **Report URI** décrivent *d0wnp0ur*, un kit servi depuis des sites légitimes mais compromis (des sites de streaming turcs et un site adulte en arabe sont cités). Il suffit d'ouvrir la page avec un appareil vulnérable : aucun téléchargement, aucune interaction. Le kit enchaîne deux failles WebKit : `CVE-2026-132519`, une écriture hors limites corrigée dans iOS/iPadOS 27.3, et `CVE-2026-113897`, une évasion du bac à sable corrigée en octobre dans iOS 27.2.",
+      "Ce qui frappe, c'est la vitesse : un exploit public de la première faille est paru le 27 décembre, et des attaquants l'ont intégré **environ 14 heures plus tard**, avant de retoucher le code 449 fois en deux jours. Le kit reste peu fiable pour l'instant, mais ses variantes tentent de lire les cookies et l'historique de Safari, d'interroger le trousseau iCloud, de lire le presse-papiers, d'enregistrer l'écran ou de lister les dossiers de messages, contacts, mails et notes.",
+      "Un second kit, *QuietFrame*, vise iOS 27.0 et 27.0.1 en combinant une autre faille WebKit (`CVE-2026-112615`), un dépassement de tampon dans le décodeur **Brotli** de Google (`CVE-2026-111497`, versions 1.0.3 à 1.2.0) et la même évasion de bac à sable. Les chercheurs attribuent d0wnp0ur, avec une confiance modérée, à des acteurs turcophones."
+    ],
+    "pourquoi": "Les exploits publics sont désormais armés en quelques heures : le délai de grâce entre publication et attaque a pratiquement disparu, et un simple site consulté suffit.",
+    "action": "Passez iPhone et iPad en **iOS/iPadOS 27.3** (Réglages > Général > Mise à jour). En entreprise, repérer via le MDM les appareils en 27.0 à 27.2.1 et les restreindre jusqu'à la mise à jour. Côté sites web : imposer une CSP et surveiller les scripts et iframes inconnus.",
+    "criticite": "critique",
+    "tags": [
+      "iOS 27",
+      "WebKit",
+      "CVE-2026-132519",
+      "CVE-2026-113897",
+      "exploitée"
+    ],
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "date": "2 janv. 2027"
+    },
+    "image": {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEienoTZqoDvHNMTJBl2YUTBByM-WUgs8Bz8XG4m_kJRg1_u2TWpQeOj3HNiwV9WBiV9cgBBoOYnfbUdTE7vHE2usj31TlLhnphMYfNO1zgPmtsdzVCnOJ4poXbPYiJLV-n09hy1IelhtgEnKe9dYc7i67gkYApIyWauriqGKRrkFaY6FOaox62X2UFMFpgm/s1600/1000136613.jpg",
+      "credit": "Image : The Hacker News",
+      "alt": "Illustration du kit d'exploitation iOS d0wnp0ur"
+    }
+  },
+  "rubriques": {
+    "cyber": [
+      {
+        "id": "cyber-zapier-fuite",
+        "titre": "Zapier : un compte interne volé ouvre l'accès aux données clients",
+        "chapo": "Un attaquant a interrogé pendant quatre mois l'outil d'analyse interne de Zapier, et les secrets saisis en clair dans des Zaps sont considérés comme exposés.",
+        "texte": [
+          "D'après le bulletin de Zapier daté du 31 décembre, un tiers a utilisé le compte d'un employé pour accéder à **Looker**, son outil d'analyse, et y a requêté des données clients et des configurations de Zaps entre le 30 mars et le 27 juillet 2026. Sont concernés : noms, e-mails, mots de passe hachés et une partie du contenu des tickets de support. Le nombre de victimes n'est pas encore connu.",
+          "Le point sensible : les clés d'API, jetons *bearer*, en-têtes d'autorisation ou mots de passe collés directement dans des étapes **Webhooks**, **Code by Zapier** ou dans des URL de Zaps doivent être traités comme compromis. Les identifiants stockés dans les connexions d'applications standard ne montrent pas de signe d'exposition. Zapier a publié un outil de nettoyage pour repérer ces secrets en clair."
+        ],
+        "pourquoi": "Beaucoup d'automatisations perso ou pro embarquent des jetons en dur : ce sont eux que l'attaquant a pu lire, et ils donnent accès à d'autres services.",
+        "criticite": "elevee",
+        "tags": [
+          "Zapier",
+          "fuite",
+          "jetons d'API"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+          "date": "1 janv. 2027"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjVjoQWi8FlRBkkjeN8NKIswsJIN4xUiOiyX9V6mW8OgmzB0Zks3szkC598MAU6al8hk6oDyTwPi2iQdDNUfEy8Y6WH6O1JZr3T0hFH8KIO4TiovIMmtNV87RYprSbvebXRpq5-LfZ_hbqVzJTmypkDlSGU_I6VknzGBvYoXaFI6kSM9R2phlKShonKA46/s1600/1000136492.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de la fuite de données Zapier"
+        }
+      },
+      {
+        "id": "cyber-halopsa-kev",
+        "titre": "HaloPSA : Halo2Shell entre au catalogue KEV, échéance le 3 janvier",
+        "chapo": "Fait nouveau depuis notre édition du 31 décembre : la CISA confirme l'exploitation de CVE-2026-160777 et impose le correctif aux agences fédérales d'ici demain.",
+        "texte": [
+          "La faille **Halo2Shell** (`CVE-2026-160777`, CVSS v4 9.3) est un contournement d'authentification sur l'endpoint `/api/Tickets` : sans compte, un attaquant atteint l'import de tickets et exécute du SQL avec les droits de la base, ce qui lui permet de créer une application API administrateur ou de réinitialiser des mots de passe. Halo confirme des attaques contre des instances auto-hébergées non corrigées.",
+          "Les versions corrigées sont **2.250.115** (stable) et **2.264.9** (bêta). Halo constate aussi des scans automatisés menés avec des frameworks offensifs à base d'agents, et a désactivé les fonctions anonymes de ses instances d'essai."
+        ],
+        "pourquoi": "HaloPSA est utilisé par des infogéreurs : une instance compromise peut servir de tremplin vers leurs clients.",
+        "criticite": "critique",
+        "tags": [
+          "CVE-2026-160777",
+          "CVSS 9.3",
+          "KEV",
+          "exploitée"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+          "date": "1 janv. 2027"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7O1aGK3luR-c9ly2jscK75gsqDt-J8Qy82kUw_dK_hIdKvrmHNvqv4rXaE3Fqx7q7hIFStSaXE6dUl-LJNF68dflpclMXD8fxHhxVIF27yULXvrTw0DeFY8ecsy5q8BjDLeHV2UrkT39GZ51-SDfiC0r6xd-bQ321z0ccXVOclXZjx2dJMTcVJLJ9Gwoh/s1600/1000136446.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration de la faille HaloPSA"
+        }
+      },
+      {
+        "id": "cyber-apple-boringssl-outil",
+        "titre": "Apple : un outil public intercepte le HTTPS des appareils non mis à jour",
+        "chapo": "Un outil publié sur GitHub exploite CVE-2026-114015, une faille de validation de certificat dans BoringSSL corrigée par Apple en décembre.",
+        "texte": [
+          "Apple a corrigé `CVE-2026-114015` dans ses mises à jour du 21 décembre. Un outil désormais public montre qu'un attaquant placé sur le chemin réseau (Wi-Fi public, routeur compromis) peut lire le trafic HTTPS d'un appareil Apple qui n'a pas reçu ces correctifs.",
+          "Avec un outil clé en main en circulation, le risque passe de théorique à pratique pour tous les appareils en retard de mise à jour."
+        ],
+        "criticite": "elevee",
+        "tags": [
+          "Apple",
+          "BoringSSL",
+          "CVE-2026-114015",
+          "HTTPS"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "cyber-fbi-shinyhunters",
+        "titre": "Piratage du FBI : au moins 100 000 personnes exposées",
+        "chapo": "L'attaque de septembre attribuée à ShinyHunters a touché des dossiers de personnels et des enquêtes d'habilitation, selon un élu américain.",
+        "texte": [
+          "Le représentant Jamie Raskin (démocrates de la commission judiciaire de la Chambre) chiffre à au moins **100 000** le nombre de personnes dont les données ont fuité lors de l'attaque de septembre 2026 contre le FBI, attribuée au groupe d'extorsion **ShinyHunters**.",
+          "Sont concernés des dossiers de personnels du FBI et des forces de l'ordre, ainsi que des éléments d'enquêtes d'habilitation visant du personnel de la Maison-Blanche, des juges fédéraux et des collaborateurs du Congrès. Le FBI dément avoir dissimulé l'incident."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "FBI",
+          "ShinyHunters",
+          "fuite"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "ia": [
+      {
+        "id": "ia-anthropic-sift",
+        "titre": "Claude : des titres de conversations envoyés par erreur à un prestataire antifraude",
+        "chapo": "Anthropic reconnaît avoir transmis à Sift, pendant plus de deux ans, les titres de chats, projets et artefacts, et parfois la localisation mobile.",
+        "texte": [
+          "Selon Anthropic, les titres générés pour les conversations (qui peuvent reprendre mot pour mot une demande), certaines adresses de pages et, dans des cas limités, la localisation de l'app mobile ont été envoyés à **Sift**, un service de détection de fraude qui n'en avait pas besoin. Le web et Claude Desktop sont concernés depuis juin 2024, les apps mobiles depuis septembre 2025, ainsi que Claude Code sur le web et dans Desktop sur une partie de 2026. Les conversations complètes n'ont pas été transmises.",
+          "Ne sont pas concernés : l'API Claude, Bedrock, Vertex AI, Microsoft Foundry et **Claude Code en ligne de commande**. Anthropic corrige le problème, demande la suppression des données à Sift et audite ses autres prestataires. Sur mobile, il faut passer en version **1.260709** ou plus ; sur web et Desktop, recharger les onglets et relancer l'app."
+        ],
+        "pourquoi": "Les titres résument souvent des sujets sensibles : c'est un rappel que la télémétrie d'un service d'IA peut partir chez des tiers.",
+        "criticite": "surveiller",
+        "tags": [
+          "Anthropic",
+          "Claude",
+          "vie privée"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+          "date": "1 janv. 2027"
+        },
+        "image": {
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQxKnpX6dxunqysy-rtmzJUg6IOMq0YPOlTHRW3TC0e4x0dCK87oXUcoz-FHNtOm4qUyfDVivu3FdxJ1-V4NOefRoWSh1zhGx8ZOUAuPJSRAI275nPDNPOl9R03Fkz-HSYqNwh0p85w2lNAakMEEiqN8HYLtlLJ9OWu2kSs9s-Pihjw8oFHE8TEP0lpRM7/s1600/1000136519.jpg",
+          "credit": "Image : The Hacker News",
+          "alt": "Illustration sur le partage de données de Claude"
+        }
+      },
+      {
+        "id": "ia-rotsquatting-agents",
+        "titre": "AGENTS.md et CLAUDE.md : des paquets fantômes que n'importe qui peut réserver",
+        "chapo": "Bloom Security a trouvé des fichiers d'instructions pour agents de code qui citent des paquets disparus, donc enregistrables par un attaquant.",
+        "texte": [
+          "En analysant 858 951 dépôts publics d'au moins 50 étoiles, les chercheurs ont relevé **158 301** fichiers d'instructions (AGENTS.md, CLAUDE.md…) dans 54 279 dépôts. Parmi eux, 141 dépôts référencent au moins un nom de paquet qui n'existe plus (171 noms distincts).",
+          "Un agent de code qui suit ces consignes pourrait installer un paquet malveillant publié sous ce nom : c'est le *rotsquatting*, l'équivalent pour les agents du typosquatting."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "agents IA",
+          "chaîne d'approvisionnement"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "ia-omplocker",
+        "titre": "OMPLocker : un rançongiciel piloté par des agents IA sous supervision humaine",
+        "chapo": "SOCRadar estime que cette opération, qui a frappé un fournisseur GovTech indien, est menée par des agents d'IA.",
+        "texte": [
+          "L'attaque a eu lieu du 11 au 17 novembre 2026 ; l'accès initial est venu d'identifiants par défaut sur une instance **Apache Superset** de pré-production. Les victimes en aval comptent des organismes agricoles, des sociétés de transport publiques, des distributeurs d'électricité et un opérateur ferroviaire public au Moyen-Orient.",
+          "L'attribution à des agents IA reste une évaluation de SOCRadar, pas un fait établi, mais elle rejoint les scans automatisés par agents observés contre HaloPSA."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "rançongiciel",
+          "IA offensive"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "github": [
+      {
+        "id": "gh-tinydroid",
+        "titre": "Tinydroid : des apps Android sur PC, sans machine virtuelle",
+        "chapo": "Une couche de compatibilité « à la Wine » pour Android 11, qui se contente de quelques mégaoctets de RAM.",
+        "texte": [
+          "Tinydroid ne démarre ni noyau ni téléphone virtuel : on glisse un APK dans la fenêtre et l'app s'exécute. Le README annonce 6 Mo de RAM pour l'app Markor contre près de 3 Go dans l'émulateur d'Android Studio. Il tourne sous Windows, Linux (`./tinydroid --serve 8080 --net`, ou en fenêtre) et même dans le navigateur en WebAssembly.",
+          "Pour les développeurs, `adb connect localhost:5555` fonctionne avec Android Studio, Flutter ou React Native (pas encore de débogueur JDWP). Projet expérimental : certaines apps ne marchent pas."
+        ],
+        "attention": "Dépôt créé le 28/12/2026. Licence non libre : gratuit pour un usage perso, payant pour les entreprises. Le binaire Windows n'est pas signé et une télémétrie quotidienne est activée par défaut (désactivable).",
+        "tags": [
+          "Android",
+          "Rust",
+          "émulation"
+        ],
+        "github": {
+          "repo": "zhinea/tinydroid",
+          "etoiles": 5688,
+          "langage": "Rust",
+          "licence": "propriétaire (gratuit usage perso)",
+          "cree_le": "28/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/zhinea/tinydroid",
+          "date": "2 janv. 2027"
+        }
+      },
+      {
+        "id": "gh-pxechamp",
+        "titre": "PXEChamp : installer n'importe quel PC par le réseau, depuis le navigateur",
+        "chapo": "Un serveur PXE en un binaire Go, avec une soixantaine d'images à jour et l'écran de la machine en direct dans le navigateur.",
+        "texte": [
+          "Pas besoin de toucher au routeur : PXEChamp répond aux machines qui démarrent sur le réseau et propose Debian, Ubuntu Server, AlmaLinux, Rocky, Windows 10/11 (même en installation automatique) ou vos propres ISO déposées sur la page. Secure Boot peut rester actif pour beaucoup d'images, et un Raspberry Pi suffit.",
+          "Installation Docker : `docker run --name pxechamp --network host --cap-drop ALL --cap-add NET_BIND_SERVICE -v pxechamp:/var/lib/pxechamp ghcr.io/wubbl0rz/pxechamp`, puis l'interface sur le port 7930. Coupez tout autre serveur PXE avant."
+        ],
+        "attention": "Dépôt créé le 27/12/2026 : projet très jeune, à tester sur un réseau de labo.",
+        "tags": [
+          "homelab",
+          "PXE",
+          "Go",
+          "Docker"
+        ],
+        "github": {
+          "repo": "wubbl0rz/pxechamp",
+          "etoiles": 76,
+          "langage": "Go",
+          "licence": "GPL-3.0",
+          "cree_le": "27/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/wubbl0rz/pxechamp",
+          "date": "2 janv. 2027"
+        }
+      },
+      {
+        "id": "gh-tameng",
+        "titre": "Tameng : SIEM, agent et pare-feu applicatif dans un seul binaire",
+        "chapo": "Un outil de détection et de réponse auto-hébergé, sans base de données à installer, avec règles Sigma.",
+        "texte": [
+          "Tameng regroupe trois rôles : un **serveur** qui collecte, détecte et corrèle les événements en incidents, un **agent** qui surveille journaux, fichiers, processus et conteneurs d'une machine, et une **passerelle** placée devant une appli web pour bloquer les attaques (`tameng protect http://127.0.0.1:3000`). Les blocages expirent d'eux-mêmes.",
+          "Un mode démo (`tameng server run -demo`) rejoue une journée d'une entreprise fictive avec dix attaques : pratique pour s'exercer à l'analyse SOC."
+        ],
+        "attention": "Dépôt créé le 27/12/2026 par un auteur peu connu : à tester en labo, ne pas exposer en production sans audit.",
+        "tags": [
+          "SIEM",
+          "sécurité",
+          "Go",
+          "self-hosted"
+        ],
+        "github": {
+          "repo": "rahuljoshua77/tameng",
+          "etoiles": 179,
+          "langage": "Go",
+          "licence": "Apache-2.0",
+          "cree_le": "27/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/rahuljoshua77/tameng",
+          "date": "2 janv. 2027"
+        }
+      }
+    ],
+    "jeux": [
+      {
+        "id": "jeux-gunrun-metal-slug",
+        "titre": "GunRun : les Metal Slug recompilés en programmes PC natifs",
+        "chapo": "Un projet de fans transforme le code original de neuf Metal Slug en exécutables PC, avec écran large, 60 i/s et HDR.",
+        "texte": [
+          "Ce n'est pas un remake : GunRun recompile le code d'origine des jeux (Metal Slug 1 à 6, 2 Turbo, X et XX) en code natif pour Windows, Linux et Mac, puis ajoute un vrai mode grand écran, des shaders, des outils d'entraînement et un mode score.",
+          "**Aucun fichier de jeu n'est fourni** : il faut vos propres sauvegardes (jeux Neo Geo, Atomiswave, version Xbox 360 pour XX) que vous possédez légalement. Projet non officiel, sans lien avec SNK."
+        ],
+        "attention": "Dépôt créé le 28/12/2026.",
+        "tags": [
+          "recompilation",
+          "Metal Slug",
+          "Neo Geo"
+        ],
+        "github": {
+          "repo": "deaconblue5/GunRun",
+          "etoiles": 447,
+          "langage": "C++",
+          "licence": "GPL-3.0",
+          "cree_le": "28/12/2026"
+        },
+        "source": {
+          "nom": "GitHub",
+          "url": "https://github.com/deaconblue5/GunRun",
+          "date": "2 janv. 2027"
+        }
+      },
+      {
+        "id": "jeux-felix86",
+        "titre": "Felix86 27.01 : les jeux x86-64 sur RISC-V jusqu'à 83 % du natif",
+        "chapo": "L'émulateur JIT double ses performances en un an et fait tourner 200 jeux confirmés.",
+        "texte": [
+          "Felix86 traduit à la volée le code x86/x86-64 en RISC-V. La version 27.01 atteint jusqu'à 83 % des performances natives (65 % en moyenne géométrique), grâce notamment à un cache de code partagé. Elle corrige aussi le mode Big Picture de Steam et certains jeux passant par Ubisoft Connect.",
+          "Parmi les 200 titres confirmés : Assassin's Creed Origins, Red Dead Redemption ou War Thunder. Comme toujours, il faut posséder ses jeux."
+        ],
+        "tags": [
+          "émulation",
+          "RISC-V",
+          "Linux"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Felix86-83p-Native-Performance",
+          "date": "1 janv. 2027"
+        },
+        "image": {
+          "url": "https://www.phoronix.net/image.php?id=2027&image=felix86_2701",
+          "credit": "Image : Phoronix",
+          "alt": "Graphique de performances de Felix86"
+        }
+      }
+    ],
+    "selfhosted": [
+      {
+        "id": "sh-forgejo-cve",
+        "titre": "Forgejo : une faille CVSS 9.9 des workflows, exploitée sur Codeberg",
+        "chapo": "Une pull request pouvait lancer un workflow avec les secrets du dépôt ; mettez à jour en v15.0.15 ou v17.0.5.",
+        "texte": [
+          "`CVE-2026-159194` permet à un workflow `pull_request_target` de s'exécuter avec les secrets du dépôt : la pull request peut désigner une référence Git inattendue comme branche de base. Codeberg indique que la faille a été exploitée en décembre contre l'organisation Forgejo elle-même, sans autre victime identifiée.",
+          "Si vous hébergez Forgejo (ou un runner Forgejo Actions) sur votre NAS, passez en **v15.0.15** ou **v17.0.5** et renouvelez les secrets des dépôts qui acceptent des contributions externes."
+        ],
+        "pourquoi": "Une forge auto-hébergée avec CI expose ses secrets (jetons de déploiement, registres Docker) à quiconque peut ouvrir une pull request.",
+        "criticite": "critique",
+        "tags": [
+          "Forgejo",
+          "CVE-2026-159194",
+          "CVSS 9.9",
+          "exploitée"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "sh-openssh-10-7",
+        "titre": "OpenSSH 10.7 : un nombre record de correctifs",
+        "chapo": "La nouvelle version corrige un volume inédit de bugs, dont certains ont un impact de sécurité.",
+        "texte": [
+          "Entre la 10.6 et la 10.7, soit deux mois et demi, plus de changements ont été intégrés que sur toute l'année 2025. Les mainteneurs en attribuent une partie aux signalements de la communauté et au scanner de code open source d'Anthropic.",
+          "Ils prévoient des versions plus fréquentes et poussent la migration vers la cryptographie post-quantique. À surveiller dans vos images Docker et sur le NAS dès que les distributions publieront le paquet."
+        ],
+        "criticite": "surveiller",
+        "tags": [
+          "OpenSSH",
+          "SSH",
+          "post-quantique"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "tech": [
+      {
+        "id": "tech-steam-linux-44",
+        "titre": "Steam : Linux termine 2026 à 4,4 %",
+        "chapo": "L'enquête de décembre place Linux à 4,4 % des joueurs Steam, contre 3,58 % un an plus tôt.",
+        "texte": [
+          "Linux gagne 0,22 point sur novembre, sans retrouver son record de 5,3 % de mars 2026. Windows pèse 93,2 % et macOS 2,4 %. SteamOS reste la première distribution (22,38 % des joueurs Linux), devant **CachyOS** (16,5 %).",
+          "Côté processeurs sous Linux, AMD domine avec 65,8 %, contre 32 % pour Intel ; les 2,2 % restants seraient de l'ARM, lié au Steam Frame."
+        ],
+        "tags": [
+          "Steam",
+          "Linux",
+          "AMD"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Steam-Survey-December-2026",
+          "date": "1 janv. 2027"
+        },
+        "image": {
+          "url": "https://www.phoronix.net/image.php?id=2027&image=steam_dec_1",
+          "credit": "Image : Phoronix",
+          "alt": "Statistiques de l'enquête Steam de décembre 2026"
+        }
+      },
+      {
+        "id": "tech-linux-75-wifi",
+        "titre": "Linux 7.5 durcit le Wi-Fi contre les points d'accès malveillants",
+        "chapo": "Un second lot réseau pour Linux 7.5 corrige surtout des bugs, avec le Wi-Fi face aux AP hostiles en fil rouge.",
+        "texte": [
+          "Après le gros lot réseau qui apportait QUIC dans le noyau et davantage de Wi-Fi 8, ce second envoi rassemble les correctifs des fêtes : durcissement face aux points d'accès malveillants et corrections de confusions IPv4/IPv6 sur les chemins double pile."
+        ],
+        "tags": [
+          "Linux 7.5",
+          "noyau",
+          "Wi-Fi"
+        ],
+        "source": {
+          "nom": "Phoronix",
+          "url": "https://www.phoronix.com/news/Linux-7.5-More-Networking",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "tech-windows-pilotes-whcp",
+        "titre": "Windows : les pilotes devront passer par WHCP à partir de mi-2027",
+        "chapo": "Microsoft resserre la certification des pilotes et prépare la fin de la signature par attestation pour les pilotes non PnP.",
+        "texte": [
+          "À partir du second semestre 2027, les pilotes de production devront réussir les tests HLK et être signés via le programme WHCP ; la signature par attestation restera réservée aux tests. D'ici le premier semestre 2028, Microsoft prévoit de l'abandonner pour les pilotes non PnP (antivirus, filtres de système de fichiers et de stockage, utilitaires)."
+        ],
+        "tags": [
+          "Windows",
+          "pilotes",
+          "sécurité"
+        ],
+        "source": {
+          "nom": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "date": "1 janv. 2027"
+        }
+      }
+    ],
+    "regle": [],
+    "bonsplans": [
+      {
+        "id": "bp-gog-annas-quest",
+        "titre": "GOG : Anna's Quest gratuit jusqu'à aujourd'hui 15 h",
+        "chapo": "Le jeu d'aventure point-and-click (19,99 $) est à récupérer avant samedi 2 janvier, 15 h (heure de Paris).",
+        "texte": [
+          "L'offre se termine à 6 h heure du Pacifique, soit **15 h à Paris**. Une fois récupéré sur GOG, le jeu reste dans la bibliothèque, sans DRM."
+        ],
+        "tags": [
+          "GOG",
+          "gratuit"
+        ],
+        "source": {
+          "nom": "Game Rant",
+          "url": "https://gamerant.com/free-games-claim-january-2027-amazon-prime-gaming-steam-epic/",
+          "date": "1 janv. 2027"
+        }
+      },
+      {
+        "id": "bp-prime-space-marine",
+        "titre": "Prime Gaming : Space Marine Master Crafted Edition jusqu'au 6 janvier",
+        "chapo": "Les abonnés Amazon Prime peuvent récupérer Warhammer 40,000: Space Marine – Master Crafted Edition sur Epic.",
+        "texte": [
+          "Offre réservée aux membres Prime, valable jusqu'au 6 janvier (l'heure exacte n'est pas précisée). Bloodshed est proposé jusqu'à la même date. Sur Epic, **Courier of the Dead** (6,99 $) est gratuit jusqu'à la nuit du 3 au 4 janvier, minuit."
+        ],
+        "tags": [
+          "Prime Gaming",
+          "Epic",
+          "gratuit"
+        ],
+        "source": {
+          "nom": "Game Rant",
+          "url": "https://gamerant.com/free-games-claim-january-2027-amazon-prime-gaming-steam-epic/",
+          "date": "1 janv. 2027"
+        }
+      }
+    ]
+  },
+  "vides": [
+    "regle"
+  ],
+  "outil": {
+    "nom": "ssh-audit",
+    "description": "Audite la configuration d'un serveur ou d'un client SSH : algorithmes d'échange de clés, chiffrements, MAC, versions connues, avec recommandations de durcissement. Idéal pour vérifier ton NAS ou tes VM avant et après la mise à jour vers OpenSSH 10.7.",
+    "commande": "pip3 install ssh-audit && ssh-audit 192.168.1.10",
+    "astuce": "Sans rien installer : `docker run -it --rm -p 2222:2222 docker.io/positronsecurity/ssh-audit 192.168.1.10`. L'option `--list-hardening-guides` donne des guides de durcissement par distribution.",
+    "lien": "https://github.com/jtesta/ssh-audit",
+    "github": {
+      "repo": "jtesta/ssh-audit",
+      "etoiles": 4417
+    }
+  },
+  "chiffre": {
+    "valeur": "36 M$",
+    "legende": "dérobés sur Bittensor (environ 229 000 TAO) via une faille d'une bibliothèque de migration post-quantique corrigée mais pas appliquée ; environ 91 000 TAO récupérés",
+    "source": {
+      "nom": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+    }
+  }
+}
